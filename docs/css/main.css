@@ -512,6 +512,20 @@ body.modal-open { overflow: hidden; }
   width: 100%; display: block;
   border-radius: var(--radius-2xl);
 }
+.screenshot-wrap img.window-overview-shot {
+  width: 258px;
+  max-width: 100%;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: contain;
+}
+.window-overview-shot {
+  width: 258px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 .screenshot-caption {
   text-align: center;
   margin-top: var(--space-6);

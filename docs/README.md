@@ -1,6 +1,6 @@
 # Sorana: Desktop AI Knowledge Workspace & Agent Harness That Never Forgets
 
-> Sorana is a personal desktop AI knowledge workspace and agent harness: it learns from your documents, conversations, and actions and uses that memory to chat, dispatch AI agents, manage email and calendar, browse the web, analyze Git history and system logs, and run local models all in one private workspace. Give it a goal and the harness plans the steps, dispatches specialized subagents, acts with 90+ tools, and reviews its own work. Agent Sync links agents so their memory, documents, and chat sessions stay in step, on demand or on a schedule. It runs entirely on your machine and never forgets a project, preference, or decision.
+> Sorana is a personal desktop AI knowledge workspace and agent harness: it learns from your documents, conversations, and actions and uses that memory to chat, dispatch autonomous AI agents, manage email and calendar, browse the web, and run local models all in one private workspace. Give it a goal and the harness plans the steps, dispatches specialized subagents, acts with 90+ tools and the integrations you can activate, such as Gmail and Google Calendar, Spotify, TMDB, CoinGecko and many more, and reviews its own work. It runs on your machine and never forgets a project, preference, or decision. Multi-source workspace: many folders, one canvas. Currently available sources: folders, Spotify, ListenBrainz, YouTube Music, Apple Music, Last.fm, Git repositories, logs, Polymarket markets and Open windows on Windows. Agent Sync links agents so their memory, documents, and chat sessions stay in step, on demand or on a schedule.
 >
 > **Start for $0**, OpenRouter's free tier gives you a free API key (no subscription, no credits) and auto-picks the best free model for every request. Pair it with Sorana and put the agentic AI to work before adding anything else.
 
@@ -10,7 +10,7 @@
 
 Sorana is a personal desktop AI knowledge workspace and agent harness for Windows, Linux, and MacOS. It learns from your documents, conversations, and actions, building a lasting memory of your projects, files, and thinking style. Open it tomorrow and it already knows where you left off. Assign any model to eight roles, from Primary and Quick to Memory, Grouping, Embed, Vision, Reviewer, and Judge, so routine work can use smaller models and keep paid cloud API costs down. When a task needs it, the harness dispatches specialized subagents to work in parallel then reviews the results before answering. Unlike chatbots that answer one question and stop, Sorana follows through on goals.
 
-Visualize your entire knowledge base on a spatial 2D canvas. Chat with any document in plain language. Let your AI handle repetitive tasks. Classify and group files and music archives, analyze Git history and system logs, research topics, manage emails and your calendar, all without leaving your workspace.
+Visualize your entire knowledge base on a spatial 2D canvas. Chat with any document in plain language. Let your AI handle repetitive tasks. Classify and group files and music archives, research topics, manage email and calendar, all without leaving your workspace.
 
 **Everything runs on your machine. Your data stays yours.**
 
@@ -49,7 +49,7 @@ Sorana quietly learns from every conversation, project, and preference. Next tim
 ### Your AI talks but can't act
 Tell Sorana what to do in plain language. It organizes files, searches the web, and manages Gmail and Google Calendar, all from one conversation.
 
-- Connect Google Drive, GitHub, Gmail, read, write, search, and manage from chat
+- Connect Google Drive, Gmail, Google Calendar, read, write, search, and manage from chat
 - Read, write, move, search, edit via chat
 - Web search that shows its sources
 
@@ -445,11 +445,11 @@ Setup is one step: add CoinGecko from the marketplace and enable it for the agen
 
 ### ToolForest (marketplace, new)
 
-ToolForest is a hosted MCP aggregator that gives you 30+ toolkits over a single remote connection, with nothing to install. Add your API key, authorize the toolkits you want at [app.toolforest.io](https://app.toolforest.io), and Sorana discovers the available tools step by step before calling them. ToolForest tools are separate from the built-in Gmail, Calendar, ListenBrainz and Spotify servers above.
+ToolForest is a hosted MCP aggregator that gives you 30+ toolkits over a single remote connection, with nothing to install. Add your API key, authorize the toolkits you want at [app.toolforest.io](https://app.toolforest.io), and Sorana discovers the available tools step by step before calling them. ToolForest tools are separate from the built-in Gmail, Google Calendar, ListenBrainz and Spotify servers above.
 
 Toolkits grouped in domains:
 
-- **Google Workspace** — Docs, Sheets, Slides, Gmail, Calendar, Tasks, Drive
+- **Google Workspace** — Docs, Sheets, Slides, Gmail, Google Calendar, Tasks, Drive
 - **Music** — ListenBrainz, MusicBrainz, Last.fm, Apple Music
 - **Health & Fitness** — Fitbit, Oura Ring, Google Health
 - **Prediction Markets** — Kalshi, Polymarket, Gemini, Metaculus, Rothera
