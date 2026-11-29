@@ -1,4 +1,4 @@
-🚀 Sorana: The Desktop AI Workspace That Never Forgets 🚀
+🚀 Sorana: The Desktop AI spatial Workspace That Never Forgets 🚀
 
 Stop talking to strangers. Sorana is a visual AI workspace that replaces amnesiac chat boxes with a persistent, spatial 2D canvas. It semantically arranges your files, automates tasks via an MCP server, and processes documents with OCR.
 

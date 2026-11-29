@@ -1,6 +1,6 @@
-# Sorana: Desktop AI Knowledge Workspace & Agent Harness That Never Forgets
+# Sorana: Desktop AI spatial Workspace & Agent Harness That Never Forgets
 
-> Sorana is a personal desktop AI knowledge workspace and agent harness: it learns from your documents, conversations, and actions and uses that memory to chat, dispatch autonomous AI agents, manage email and calendar, browse the web, and run local models all in one private workspace. Give it a goal and the harness plans the steps, dispatches specialized subagents, acts with 90+ tools and the integrations you can activate, such as Gmail and Google Calendar, Spotify, TMDB, CoinGecko and many more, and reviews its own work. It runs on your machine and never forgets a project, preference, or decision. Multi-source workspace: many folders, one canvas. Currently available sources: folders, Spotify, ListenBrainz, YouTube Music, Apple Music, Last.fm, Git repositories, logs, Polymarket markets and Open windows on Windows. Agent Sync links agents so their memory, documents, and chat sessions stay in step, on demand or on a schedule.
+> Sorana is a personal desktop AI spatial Workspace and agent harness: it learns from your documents, conversations, and actions and uses that memory to chat, dispatch autonomous AI agents, manage email and calendar, browse the web, and run local models all in one private workspace. Give it a goal and the harness plans the steps, dispatches specialized subagents, acts with 90+ tools and the integrations you can activate, such as Gmail and Google Calendar, Spotify, TMDB, CoinGecko and many more, and reviews its own work. It runs on your machine and never forgets a project, preference, or decision. Multi-source workspace: many folders and sources, one canvas. Currently available sources: folders, Spotify, ListenBrainz, YouTube Music, Apple Music, Last.fm, Git repositories, logs, Polymarket markets and Open windows on Windows. Agent Sync links agents so their memory, documents, and chat sessions stay in step, on demand or on a schedule.
 >
 > **Start for $0**, OpenRouter's free tier gives you a free API key (no subscription, no credits) and auto-picks the best free model for every request. Pair it with Sorana and put the agentic AI to work before adding anything else.
 
@@ -8,7 +8,7 @@
 
 ## What Is Sorana?
 
-Sorana is a personal desktop AI knowledge workspace and agent harness for Windows, Linux, and MacOS. It learns from your documents, conversations, and actions, building a lasting memory of your projects, files, and thinking style. Open it tomorrow and it already knows where you left off. Assign any model to eight roles, from Primary and Quick to Memory, Grouping, Embed, Vision, Reviewer, and Judge, so routine work can use smaller models and keep paid cloud API costs down. When a task needs it, the harness dispatches specialized subagents to work in parallel then reviews the results before answering. Unlike chatbots that answer one question and stop, Sorana follows through on goals.
+Sorana is a personal desktop AI spatial Workspace and agent harness for Windows, Linux, and MacOS. It learns from your documents, conversations, and actions, building a lasting memory of your projects, files, and thinking style. Open it tomorrow and it already knows where you left off. Assign any model to eight roles, from Primary and Quick to Memory, Grouping, Embed, Vision, Reviewer, and Judge, so routine work can use smaller models and keep paid cloud API costs down. When a task needs it, the harness dispatches specialized subagents to work in parallel then reviews the results before answering. Unlike chatbots that answer one question and stop, Sorana follows through on goals.
 
 Visualize your entire knowledge base on a spatial 2D canvas. Chat with any document in plain language. Let your AI handle repetitive tasks. Classify and group files and music archives, research topics, manage email and calendar, all without leaving your workspace.
 
@@ -111,6 +111,8 @@ Each board keeps its own classification and grouping, so a desktop scan no longe
 Open a Spotify export folder through Open Workspace and it behaves like any other folder. Sorana reads the zips where they are, keeps every artist rather than only the first sample, consolidates and classifies them, and lays the groups out on the canvas. A ListenBrainz history archive opens from its folder the same way. Review the categories before grouping, compare them with the original findings, and rename or drop what does not fit. The board belongs to that folder, so you can drag it, edit groups, and reopen it later. When a folder already holds a board, choose Rebuild or Update, and an Update keeps the names you reviewed. A Spotify import also becomes a listening history you can question in plain language, answered from the archive itself with no account to connect.
 
 ### Multi-source Workspace
+Multi-source workspace puts many folders and sources on one semantic spatial canvas. Each source keeps its own board, groups, grid, and taxonomy, while shared context lets you compare and connect items without merging or overwriting sources.
+
 Open Workspace now holds more than one folder at a time. Add folder... puts another folder beside the root, and every visible folder is drawn as its own frame on the same canvas. Each frame is a complete board with its own groups, grid, agent cards, grouping context and intel, so nothing is merged, copied or overwritten. Folders that really sit inside one another are joined by a folder connector, and the layer map jumps to any frame. Composition view keeps every frame on screen with one shared camera, and whole groups and agent cards can be dragged inside any writable frame. Open layer gives that folder its own full view, and the Graph button opens the whole composition as one 3D graph with layer nodes and inter-layer links, or a single layer's own graph.
 
 ### Agent Budgets & Limits
@@ -170,7 +172,7 @@ Monitor system health, model status, and AI performance at a glance. Each card o
 A Report A Bug button on the top bar opens a dialog with four ways to send it: an anonymous report, a prefilled GitHub issue, copy to clipboard, or Discord. Recent log diagnostics are attached, so the report arrives with the evidence.
 
 ### Obsidian Export
-Use Sorana as your AI workspace, then export spatial groupings and graph relationships straight into your Obsidian vault.
+Use Sorana as your AI spatial Workspace, then export spatial groupings and graph relationships straight into your Obsidian vault.
 
 ### Agent guardrails
 Oversee and control what your agent can do. Set permissions for tasks like writing files, reading data, or sending email, so the AI stays within the boundaries you define.
@@ -555,4 +557,4 @@ Formatted responses can include headings, emphasis, links, and comparison tables
 
 ---
 
-Developed by **Tetramatrix** | Your desktop AI knowledge workspace and agent harness | Portable and private
+Developed by **Tetramatrix** | Your desktop AI spatial Workspace and agent harness | Portable and private
