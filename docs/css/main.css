@@ -383,7 +383,7 @@ body.modal-open { overflow: hidden; }
   color: var(--color-primary);
 }
 .hero-sub {
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   color: var(--color-text-muted);
   max-width: 680px;
   margin: 0 auto var(--space-10);
@@ -1496,6 +1496,12 @@ body.modal-open { overflow: hidden; }
 .ci-cta:hover .ci-key-btn {
   background: #b29de0;
 }
+/* Fit the CheaperInference CTA inside 2-column problem cards */
+.problem-card .ci-cta { font-size: var(--text-xs); padding: 8px 12px; }
+.problem-card .ci-cta .ci-model { font-size: var(--text-xs); padding: 4px 10px; }
+.problem-card .ci-cta .ci-model-tag { font-size: 9px; }
+.problem-card .ci-cta .ci-provider { font-size: var(--text-xs); }
+.problem-card .ci-cta .ci-key-btn { font-size: var(--text-xs); padding: 5px 12px; }
 /* ── OpenRouter CTA pill ────────────────────────────────────────────────── */
 .or-cta {
   display: inline-flex;
