@@ -679,16 +679,16 @@
 <section class="section section-alt" id="why-sorana">
   <div class="section-header">
     <h2>Why Sorana? Because <em>your workspace should know you.</em></h2>
-    <p>Common AI frustrations and how Sorana solves them.</p>
+    <p>Common AI problems, and what Sorana gives you.</p>
   </div>
   <div class="problem-grid">
     <div class="problem-card large">
-      <h3>Your AI can't think strategically</h3>
-      <p>Most AI does one thing at a time. Sorana breaks a goal into steps and dispatches specialized subagents, research, code, and fact-check when needed all from one workspace, with full review of the results.</p>
+      <h3>Agent harness: parallel subagents with budgets</h3>
+      <p>Most AI does one thing at a time. Sorana breaks a goal into steps, then dispatches specialized subagents to work in parallel from one workspace, research, code analysis, fact-check, and special tools when needed, each with its own budget. The workspace reviews the results before you see the answer.</p>
     </div>
     <div class="problem-card">
       <h3>You re-explain yourself every day</h3>
-      <p>Sorana learns from every conversation, project, and preference. Next time you open it, you pick up exactly where you left off.</p>
+      <p>Sorana learns from every conversation, project, and preference. Next time you open it, you pick up exactly where you left off. When you decline a proposed action, it remembers the pattern and adapts future suggestions instead of repeating it.</p>
     </div>
     <div class="problem-card">
       <h3>Your AI talks but can't act</h3>
@@ -707,15 +707,16 @@
       </div>
     <div class="problem-card">
       <h3>Half your knowledge is locked in PDFs and images</h3>
-      <p>Built-in OCR and vision AI make scanned documents, screenshots, and images searchable and ready to discuss.</p>
+      <p>Built-in OCR and vision AI make scanned documents, screenshots, and images searchable. Ask questions about PDFs, documents, scans, and images in plain language; Sorana finds the useful information inside and makes your whole archive easier to search.</p>
     </div>
     <div class="problem-card">
       <h3>Your AI is a black box</h3>
-      <p>Sorana makes its work visible: see what it searched, what it found, and why it reached an answer. You stay informed instead of treating the result like a black box.</p>
+      <p>Sorana makes its work visible: see what it searched, what it found, and why it reached an answer. Web results list which pages were actually used; document answers show which files were retrieved; sources are filtered by relevance. You stay informed instead of treating the result like a black box.</p>
     </div>
     <div class="problem-card">
       <h3>Make the AI work your way</h3>
       <p><strong>Do not spend a powerful model on simple steps.</strong> One agent runs several model roles in a single request, and you can assign any model to eight independent role slots: Primary (writes the final answer), Quick (fast; planning, tool rounds including MCP and special tools, and small steps), Memory (extracts and reviews memories), Classify &amp; group (classifies files and groups them), Embed (indexes documents for search), Vision (reads images and scans), Reviewer (PASS/FAIL on the finished answer, one retry), and Judge (scores the answer 1 to 5, does not block). Give each role its own model, or assign one model to multiple roles; roles are curated by capability and cost. Put a smaller, carefully selected model on Quick, Memory, Classify &amp; group, and Embed to make routine work faster and cheaper to run, including lower bills when those roles use paid cloud services, and keep a stronger model on Primary, Reviewer, or Judge where quality matters. Add a Backup to the roles you rely on plus one global Spare, and Sorana fails over automatically. Change any slot whenever the task changes.</p>
+          <p><strong>Provider failover.</strong> When a provider hits its limit or goes down mid-chat, Sorana switches to a healthy alternative automatically and benches dead free tiers until they reset.</p>
     </div>
     <div class="problem-card">
       <h3>Tor routing: per category, fail closed <span class="model-tag free">NEW</span></h3>
@@ -740,19 +741,10 @@
         <h3>Know what your AI can do</h3>
         <p>Check whether a model can handle images, audio, or deeper reasoning before you depend on it. Choose with confidence instead of discovering limitations halfway through a task.</p>
       </div>
-        <div class="problem-card" style="align-self: stretch;">
-          <h3>Ask about any file</h3>
-          <p>Ask questions about PDFs, documents, scans, and images in plain language. Sorana finds the useful information inside and makes your whole archive easier to search.</p>
-        </div>
+        
     </div>
-      <div class="problem-card">
-        <h3>Every answer shows its sources</h3>
-        <p>Web search results list which pages were actually used. Document answers show which files were retrieved. Sources are filtered by relevance so you only see what mattered, not noise.</p>
-      </div>
-    <div class="problem-card" style="align-self: stretch;">
-      <h3>Agent harness: parallel subagents with budgets</h3>
-      <p>When a task needs it, Sorana's harness loop dispatches specialized subagents, web research, code analysis, and fact-check to work in parallel, each with its own budget. The workspace reviews the results before you see the answer.</p>
-    </div>
+      
+    
     <div class="problem-card" style="align-self: stretch;">
       <h3>Answers grounded in your knowledge</h3>
       <p>Bring together documents, notes, and web pages in one searchable knowledge base. Sorana finds the right context automatically, so answers are based on your information, not guesswork.</p>
@@ -765,14 +757,8 @@
       <h3>Budget &amp; limits</h3>
       <p>Set a daily usage limit per agent and track it in real time. Leave the field blank to use the app default, or set 0 for no per-agent limit. Usage refreshes automatically and spend resets at local midnight.</p>
     </div>
-    <div class="problem-card">
-      <h3>Learns your preferences</h3>
-      <p>When you decline a proposed action, the agent remembers the pattern and adapts future suggestions to your preferences instead of repeating them.</p>
-    </div>
-    <div class="problem-card">
-      <h3>A provider dies? Keep working.</h3>
-      <p>Assign a backup model per role and one global spare. When a provider hits its limit or goes down mid-chat, Sorana switches to a healthy alternative automatically and benches dead free tiers until they reset.</p>
-    </div>
+    
+    
     <!-- COST: FREE TIER + BYOK -->
     <div class="problem-card" style="grid-column: span 2;">
       <h3>Free tier first. Very cheap when you pay.</h3>
@@ -799,6 +785,19 @@
             </a>
       </div>
       <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-3);margin-bottom:0;"><sub>* All numbers with free-tier Sorana in beta phase.</sub></p>
+    </div>
+
+
+    <!-- THREE KINDS OF AGENTS + AGENT SYNC -->
+    <div class="problem-card">
+      <h3>Three kinds of agents: isolated, then connected</h3>
+      <p><strong>You do not need a project to start.</strong> Most harnesses offer one global agent; Sorana adds isolated scopes so you can keep work separate, then share it on purpose.</p>
+      <ul>
+        <li><strong>System Agent.</strong> One always-ready general agent for quick conversation; no workspace or project card needed. Uses shared global memory, documents, and chats.</li>
+        <li><strong>Workspace agent.</strong> An agent card on the spatial canvas, isolated from other workspaces, with its own RAG/library, memories, chat history, and tools. Open a fresh workspace to start from scratch.</li>
+        <li><strong>Project agent.</strong> A project-scoped agent on the Projects board, isolated from other projects, with its own library, memories, and chats. Start from scratch per project.</li>
+      </ul>
+      <p><strong>Isolated by default, connected when you choose.</strong> Each agent keeps its own knowledge; with <strong>Agent Sync</strong>, every agent is listed and can be linked into a constellation. Pick an anchor and members, share memory, documents, and chat sessions, Push/Pull/Both, run now or on a schedule. Members are not linked to each other.</p>
     </div>
 
   </div>
