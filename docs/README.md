@@ -4,6 +4,8 @@
 >
 > **Start for $0**, OpenRouter's free tier gives you a free API key (no subscription, no credits) and auto-picks the best free model for every request. Pair it with Sorana and put the agentic AI to work before adding anything else.
 
+**Open windows is a source on Windows.** It reads the visible windows, classifies and groups them, then applies the arrangement back. The tray Window Overview keeps the saved board on top so you can navigate a messy desktop and bring any window to the front.
+
 ---
 
 ## What Is Sorana?
