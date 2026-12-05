@@ -117,6 +117,8 @@ Multi-source workspace puts many folders and sources on one semantic spatial can
 
 Open Workspace now holds more than one folder at a time. Add folder... puts another folder beside the root, and every visible folder is drawn as its own frame on the same canvas. Each frame is a complete board with its own groups, grid, agent cards, grouping context and intel, so nothing is merged, copied or overwritten. Folders that really sit inside one another are joined by a folder connector, and the layer map jumps to any frame. Composition view keeps every frame on screen with one shared camera, and whole groups and agent cards can be dragged inside any writable frame. Open layer gives that folder its own full view, and the Graph button opens the whole composition as one 3D graph with layer nodes and inter-layer links, or a single layer's own graph.
 
+Sources other than folders open the same way. The Open menu also holds a Google Calendar range, an agent's Library documents, an agent's whole chat history and the browser tabs that are open now, and a single chat session can be read into a board of its own. Each source is read when you ask for it, classified and grouped like a folder, and saved as a managed board that Session History can reopen, rescan or remove. A board belongs to its source, so refreshing one keeps the cards, frames and groups you arranged instead of laying them out again, a saved calendar board stays on the range it was made for, and a board whose saved layout is damaged is reported and left visible rather than rewritten as a plain folder.
+
 ### Agent Budgets & Limits
 Set a daily usage limit per agent from the Health Dashboard through a guided wizard, and track it in real time. Leave the field blank to use the app default or set 0 for no per-agent limit. Usage refreshes automatically and spend resets at local midnight, and withheld calls are reported honestly rather than silently truncated.
 
@@ -265,6 +267,11 @@ Real things you can say to Sorana. No special syntax, no prompts to craft.
 - "Switch to composition view and drag a group between frames"
 - "Open the composition graph to see every layer and its links"
 - "Jump to any frame from the layer map"
+- "Open this week's Google Calendar events as a board and group them by theme"
+- "Put my Library documents on a canvas and group them by topic"
+- "Read my whole chat history into one board and group the sessions"
+- "Show my open browser tabs as a board and group them by project"
+- "Switch the calendar board to next month and keep the groups I made"
 
 ### Agent Sync
 - "Link the System Agent to my project agent and sync memory both ways"
