@@ -5,7 +5,35 @@
     <link>https://tetramatrix.github.io/Sorana/</link>
     <description>Release notes for Sorana, the free desktop AI knowledge workspace and agent harness for Windows, Linux, and MacOS, with Agent Sync, eight model roles, Git repositories, system logs, music archives, and local models.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0100</lastBuildDate>
+    <item>
+      <title>Sorana 1.1.21</title>
+      <link>https://github.com/Tetramatrix/Sorana/releases</link>
+      <guid isPermaLink="false">sorana-1.1.21</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0100</pubDate>
+      <description>Chat history, browser tabs, Google Calendar events and Library documents now open as their own boards, each keeping its own layout and the arrangement you made when it refreshes. Project chats stay in their project folder, with a reversible migration for the older shared store. The Library, Memory and Chats panels get one grouped actions menu, workspace graph nodes open details on a click, and a Tor circuit rotation now works on a Tor Browser install. Model discovery finds the port the server actually uses, a configured model the catalog does not list still has a row, and the quota rows on the health dashboard stay live.</description>
+    </item>
+    <item>
+      <title>Sorana 1.1.20</title>
+      <link>https://github.com/Tetramatrix/Sorana/releases</link>
+      <guid isPermaLink="false">sorana-1.1.20</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0100</pubDate>
+      <description>Open windows as a source: read the visible windows into cards, classify and group them on the canvas, and write the finished arrangement back to the real desktop, with a Window Overview in the tray that keeps the saved board in view. Desktop icon management now works on Linux for GNOME with Desktop Icons NG and XFCE. The Model Manager can download a managed model without activating it, window cards and the workspace graph size by real footprint, and window positions can be recaptured while the saved groups are kept.</description>
+    </item>
+    <item>
+      <title>Sorana 1.1.19</title>
+      <link>https://github.com/Tetramatrix/Sorana/releases</link>
+      <guid isPermaLink="false">sorana-1.1.19</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0100</pubDate>
+      <description>A download now waits for the build of the same edition instead of taking whichever run finished last, and it checks the display name and version that build claims before the file is used.</description>
+    </item>
+    <item>
+      <title>Sorana 1.1.18</title>
+      <link>https://github.com/Tetramatrix/Sorana/releases</link>
+      <guid isPermaLink="false">sorana-1.1.18</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0100</pubDate>
+      <description>An agent permissions card on the Advanced tab shows what an agent may do without asking, from its autonomy level to its saved allow and deny rules, and lets you edit them there. Grouping runs report their progress, name the stage that failed, and offer to start the managed model server when it is stopped. Desktop group frames keep their distance, vision follows the model you bound, your writing style rules are found even when older than the newest ten, and every spelling of the reasoning off setting works.</description>
+    </item>
     <item>
       <title>Sorana 1.1.17</title>
       <link>https://github.com/Tetramatrix/Sorana/releases</link>
