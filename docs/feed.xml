@@ -42,11 +42,32 @@
       <description>Agent Sync Constellation: link one anchor agent to other agents and keep their memories, documents, and chat sessions in sync. Choose memory, documents, chats, or any combination per link, and push to the members, pull into the anchor, or run both ways. Run it by hand with Run now, preview it with Dry run, or sync automatically every 5 minutes, 15 minutes, hour, 6 hours, or once a day while Sorana is open. Closing the Agent Sync window does not stop the schedule, every run reports copied, updated, skipped, and error counts, and a moved workspace can be relinked. This release also gives long answers their full 120 second window, keeps the files a code answer read last, retries memory extraction after a formatting slip, and no longer counts the same model call twice.</description>
     </item>
     <item>
+      <title>Sorana 1.1.16</title>
+      <link>https://github.com/Tetramatrix/Sorana/releases</link>
+      <guid isPermaLink="false">sorana-1.1.16</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0100</pubDate>
+      <description>A finished answer is judged on the answer itself: the citation and coverage blocks the app appends are no longer counted as the reply, style instructions are no longer turned into coverage dimensions, path labels follow a plain language request, a malformed verdict reply no longer becomes a score, and a refusal notice no longer replaces the turn quality while a withheld draft is re-scored and sealed.</description>
+    </item>
+    <item>
+      <title>Sorana 1.1.15</title>
+      <link>https://github.com/Tetramatrix/Sorana/releases</link>
+      <guid isPermaLink="false">sorana-1.1.15</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0100</pubDate>
+      <description>Apple Music, YouTube Music and Last.fm archives are importable beside Spotify and ListenBrainz. A Git workspace can be scanned from a remote address with a stop control, saved boards can be rescanned or removed from a session history dialog, and grouping runs are traced end to end. Logs open as event kind boards with a source and preset dialog, tools load on demand by domain to keep the prompt smaller, and every outbound call follows a routing policy you control, direct, Tor or blocked per category, with host rules and a circuit check before the health status reports OK.</description>
+    </item>
+    <item>
       <title>Sorana 1.1.14</title>
       <link>https://github.com/Tetramatrix/Sorana/releases</link>
       <guid isPermaLink="false">sorana-1.1.14</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0100</pubDate>
       <description>Multi-source workspaces with composition view: add another folder beside the root and every folder becomes its own frame on one canvas, joined by folder connectors with a layer map, composition or single views and graphs. Music archives open like folders: Spotify exports and ListenBrainz history archives group their artists on the canvas, with a review step before grouping and listening history you can query in chat. Git repositories, local or remote, and platform system logs now open as their own grouped boards, with history and event kinds queryable in chat.</description>
+    </item>
+    <item>
+      <title>Sorana 1.1.13</title>
+      <link>https://github.com/Tetramatrix/Sorana/releases</link>
+      <guid isPermaLink="false">sorana-1.1.13</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0100</pubDate>
+      <description>A turn that finishes just as the deadline arrives keeps its full answer instead of being replaced by a short notice, and a stopped turn says it was cancelled after delivery. Publication limitations are published as their own messages, leading reasoning text no longer leaks into the delivered reply, a replayed round keeps its reasoning, and a bare domain is no longer treated as a file to open.</description>
     </item>
     <item>
       <title>Sorana 1.1.12</title>
