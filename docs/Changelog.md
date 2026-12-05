@@ -1,5 +1,41 @@
 📋 Changelog 📋
 
+📅 06.12.26 - Version 1.1.21
+
+🆕 New Features
+🆕 Chat History As A Source: an agent's whole chat history opens as a board beside folders and archives, with the same preflight, classify and update modes, History reopen, rescan and removal. Each board names its own source, so folder, desktop, window, browser and collection boards no longer share one cache entry.
+🆕 A Browser Board: open browser tabs become cards through the browser bridge instead of the old embedded view, with a toolbar, a tab store and a health check that no longer reports a stale connection as connected.
+🆕 Calendar And Library Boards: Google Calendar events and an agent's Library documents open as managed boards with classification, grouping and History rows; one chat session can be read into a grouped board too, and reopening it asks rebuild or update instead of replacing your groups.
+🆕 Project Chats Stay In Their Project: project chats are scoped to the project folder, a one time relocation carries the older shared rows over while keeping the session ids, one migration batch can be reversed from its journal, and attachments travel with a migrated session.
+🆕 One Actions Menu Per Panel: Library, Memory and Chats collapse their flat button bars into one grouped menu with a tooltip per row; uploading, vision and adding files or folders sit behind one Upload / Process trigger, and Refresh stays in the bar because it is the only control that re-reads work another window wrote.
+
+🔄 Improvements & Changes
+🔄 A Saved Source Board Keeps Your Arrangement: a refresh merges the new read into the layout you made instead of resetting cards and frames.
+🔄 Calendar Boards Keep Their Window: a historical board stays on its saved anchor, a range change keeps it, and Today is the only control that returns to the current date. Reads wait for Start, and the setup card names why it is showing.
+🔄 Graph Details Open On A Click: workspace graph nodes open details in a resizable inspector that remembers its width per graph, a double click opens the wider dialog, and the memory and agent sync graphs use the same frame.
+🔄 A Refused Answer Can Be Redeemed: a refused answer stays available, and a folder you name outranks one remembered from an earlier turn.
+🔄 The Chat Read Reports Its Cap: a cut list says so instead of looking complete.
+🔄 A Chat Session Board Survives An Update: update and rescan keep your groups instead of rebuilding over them.
+🔄 Explorer Indexing Asks For The Workspace: reading a project asks for the folder before it indexes it.
+🔄 Two Projects Copy At Once: project chat migration no longer blocks other projects behind one slow first read.
+
+🐛 Bug Fixes
+🐛 The Model Manager Lists A Configured Model: a model the catalog does not list now has its own row, once, shown as unavailable.
+🐛 Discovery Finds The Port The Server Uses: model discovery checked a saved port while the server ran on another, so a family of models was missing. It now resolves the port first and rewrites the saved endpoints with it.
+🐛 A Model Seen Under Two Providers Is Listed Once: the duplicate is gone, and promoting a discovered model reaches the request instead of stopping at the catalog.
+🐛 Health Cards Follow The Live Quota Ledger: the quota pause and tip rows froze after their first read and now update.
+🐛 Process Documents Stays In The Menu: the row disappeared when the Library was opened from the rail without an agent. It is now listed in every scope and disabled with the reason where it cannot run.
+🐛 A Chat Store With Only Messages Now Migrates: the migration stopped before it reached those stores, so a kept message was rolled back. Both now work.
+🐛 Stale Refusals Are Dropped: a server that stopped answering no longer refuses a working tool. A reviewer fail stays visible on every ship path, a discovered tool stays in its conversation, and two things with the same name are told apart before the answer.
+🐛 A Failed Market Fetch Names The Route And The Block: the notice says which address answered and what blocked it instead of a bare refusal.
+🐛 The Window Map's Apply Button Hides With The Window Controls
+
+🛡️ Security & Stability
+🛡️ Circuit Rotation Works On A Tor Browser Install: rotation now completes the cookie handshake that control port offers, the control port the app will use is shown, and a fetch is refused with that reason instead of failing silently.
+🛡️ A Tool Checks Its Arguments Before It Asks For Approval: a tool missing one free text argument is deferred and asked again on the next turn instead of being called with a guess.
+🛡️ The Explorer Folder Confirmation Is A Switch In The Agent Card: it used to need a config file edit, and asking first stays the default.
+🛡️ Replay Is Limited: a discovered tool from an older turn is not replayed, edit and collection starts refuse replay, and every tool is annotated for whether a repeat is safe.
+
 📅 29.11.26 - Version 1.1.20
 
 🆕 New Features
