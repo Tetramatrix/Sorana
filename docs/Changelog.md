@@ -3,35 +3,47 @@
 📅 06.12.26 - Version 1.1.21
 
 🆕 New Features
-🆕 Chat History As A Source: an agent's whole chat history opens as a board beside folders and archives, with the same preflight, classify and update modes, History reopen, rescan and removal. Each board names its own source, so folder, desktop, window, browser and collection boards no longer share one cache entry.
-🆕 A Browser Board: open browser tabs become cards through the browser bridge instead of the old embedded view, with a toolbar, a tab store and a health check that no longer reports a stale connection as connected.
-🆕 Calendar And Library Boards: Google Calendar events and an agent's Library documents open as managed boards with classification, grouping and History rows; one chat session can be read into a grouped board too, and reopening it asks rebuild or update instead of replacing your groups.
-🆕 Project Chats Stay In Their Project: project chats are scoped to the project folder, a one time relocation carries the older shared rows over while keeping the session ids, one migration batch can be reversed from its journal, and attachments travel with a migrated session.
-🆕 One Actions Menu Per Panel: Library, Memory and Chats collapse their flat button bars into one grouped menu with a tooltip per row; uploading, vision and adding files or folders sit behind one Upload / Process trigger, and Refresh stays in the bar because it is the only control that re-reads work another window wrote.
+🆕 Chat History As A Source: an agent's whole chat history opens as a board beside folders and archives, and can be grouped, reopened from history, rescanned or removed like any other source. Every board now names the source it belongs to, so a folder, desktop, window, browser or collection board no longer inherits the saved layout another board wrote last.
+🆕 A Browser Board: open browser tabs become cards on a board through the browser integration instead of the old embedded view, with a toolbar, a tab list and a connection check that no longer reports a closed connection as live.
+🆕 Calendar And Library Boards: Google Calendar events and an agent's Library documents open as managed boards with classification, grouping and history rows.
+🆕 A Chat Session As A Board: one chat session can be read into a grouped board too, and opening it again asks rebuild or update instead of replacing the groups you arranged.
+🆕 Project Chats Stay In Their Project: project chats are scoped to the project folder, a one time relocation carries the older shared rows over while keeping the session ids, a migration can be undone from its record, and attachments travel with the migrated session.
+🆕 One Actions Menu Per Panel: Library, Memory and Chats collapse their flat button bars into one grouped menu with a tooltip per row; uploading, vision and adding files or folders sit behind one Upload / Process trigger, and Refresh stays in the bar because it is the only control that reads again the work another window wrote.
 
 🔄 Improvements & Changes
 🔄 A Saved Source Board Keeps Your Arrangement: a refresh merges the new read into the layout you made instead of resetting cards and frames.
-🔄 Calendar Boards Keep Their Window: a historical board stays on its saved anchor, a range change keeps it, and Today is the only control that returns to the current date. Reads wait for Start, and the setup card names why it is showing.
-🔄 Graph Details Open On A Click: workspace graph nodes open details in a resizable inspector that remembers its width per graph, a double click opens the wider dialog, and the memory and agent sync graphs use the same frame.
-🔄 A Refused Answer Can Be Redeemed: a refused answer stays available, and a folder you name outranks one remembered from an earlier turn.
-🔄 The Chat Read Reports Its Cap: a cut list says so instead of looking complete.
+🔄 Calendar Boards Keep Their Window: a historical board stays on its saved anchor, a range change keeps it, and Today is the only control that returns to the current date. Reads wait for Start, and a saved connection is checked before a run, so a revoked or failing sign in is reported instead of an empty board, with the setup notice naming the route your build shows.
+🔄 A Large Codebase Index Resumes: a workspace over the file limit, or an index build that ran out of time, no longer starts over. A finished index is reused, a stopped build keeps the files it finished, and a result says whether it covered the whole workspace.
+🔄 Graph Details Open On A Click: workspace graph nodes open their details in a resizable panel that keeps its width per graph, a double click opens the wider dialog, a hub memory opens from the memory graph the same way, and the agent sync graph shares the panel.
+🔄 A Refused Answer Can Be Redeemed: a refused answer stays available, a pasted article no longer arms an edit grant, and a folder you name outranks one remembered from an earlier turn.
+🔄 The Chat Read Reports Its Cap: a cut read says so, the board and the history row keep the count (500 of 1,200 messages), and a rescan reuses the cap the board was built with.
 🔄 A Chat Session Board Survives An Update: update and rescan keep your groups instead of rebuilding over them.
+🔄 Chat Cards Say What They Are: a tool step names the tool it ran, a chat job no longer borrows the archive wording, and every job badge carries its own phase.
 🔄 Explorer Indexing Asks For The Workspace: reading a project asks for the folder before it indexes it.
 🔄 Two Projects Copy At Once: project chat migration no longer blocks other projects behind one slow first read.
+🔄 Session History Opens Faster: the workspace list is read from a saved index instead of walking every workspace on each request.
 
 🐛 Bug Fixes
-🐛 The Model Manager Lists A Configured Model: a model the catalog does not list now has its own row, once, shown as unavailable.
-🐛 Discovery Finds The Port The Server Uses: model discovery checked a saved port while the server ran on another, so a family of models was missing. It now resolves the port first and rewrites the saved endpoints with it.
-🐛 A Model Seen Under Two Providers Is Listed Once: the duplicate is gone, and promoting a discovered model reaches the request instead of stopping at the catalog.
+🐛 The Model Manager Lists A Configured Model: a model left out of the provider's model list now has its own row, once, shown as unavailable.
+🐛 Model Discovery Finds The Port The Server Uses: discovery checked a saved port while the server ran on another, so a family of models was missing. It now resolves the port first and rewrites the saved endpoints with it.
+🐛 A Model Seen Under Two Providers Is Listed Once: the duplicate is gone, pinning a model twice cannot list it twice, and promoting a discovered model reaches the request instead of stopping at the list.
+🐛 A Model The Provider Does Not Serve Is Held: one refused link used to be retried on every call of the turn. The binding is now held for 15 minutes, and the fallback notice names the memory, reviewer and judge chains when no link answered.
 🐛 Health Cards Follow The Live Quota Ledger: the quota pause and tip rows froze after their first read and now update.
 🐛 Process Documents Stays In The Menu: the row disappeared when the Library was opened from the rail without an agent. It is now listed in every scope and disabled with the reason where it cannot run.
 🐛 A Chat Store With Only Messages Now Migrates: the migration stopped before it reached those stores, so a kept message was rolled back. Both now work.
-🐛 Stale Refusals Are Dropped: a server that stopped answering no longer refuses a working tool. A reviewer fail stays visible on every ship path, a discovered tool stays in its conversation, and two things with the same name are told apart before the answer.
+🐛 A Stale Refusal Is Dropped: a server that stopped answering no longer refuses a tool that works.
+🐛 A Reviewer Fail Stays Visible: it is no longer cleared on the ship path that shows the answer.
+🐛 A Discovered Tool Stays In Its Conversation: the record is scoped to the conversation the turn belongs to instead of one shared bucket.
+🐛 Two Things With The Same Name Are Told Apart: the question names the candidates before the answer.
+🐛 An Undecided Approval Stays On Screen: a bulk answer that was refused for one row no longer clears the whole dialog, and the row keeps the name you were asked about.
+🐛 Definition Lookup Finds The Definition: the lookup no longer answers with the wider search result.
+🐛 An I Ching Reading That Never Ran Is Refused: a draw that returned nothing is no longer published as a reading, and the owed draw stays available for one more turn.
+🐛 Labels You Can Read: the Open menu icons render, the nameless global agent is called System Agent instead of its raw id, and folder library titles and MCP server names are no longer blank.
 🐛 A Failed Market Fetch Names The Route And The Block: the notice says which address answered and what blocked it instead of a bare refusal.
 🐛 The Window Map's Apply Button Hides With The Window Controls
 
 🛡️ Security & Stability
-🛡️ Circuit Rotation Works On A Tor Browser Install: rotation now completes the cookie handshake that control port offers, the control port the app will use is shown, and a fetch is refused with that reason instead of failing silently.
+🛡️ Circuit Rotation Works On A Tor Browser Install: rotation now completes the cookie handshake that control port offers, so the switch is no longer silent. The control port the app will use is shown, and a fetch is refused with that reason instead of failing without one.
 🛡️ A Tool Checks Its Arguments Before It Asks For Approval: a tool missing one free text argument is deferred and asked again on the next turn instead of being called with a guess.
 🛡️ The Explorer Folder Confirmation Is A Switch In The Agent Card: it used to need a config file edit, and asking first stays the default.
 🛡️ Replay Is Limited: a discovered tool from an older turn is not replayed, edit and collection starts refuse replay, and every tool is annotated for whether a repeat is safe.
