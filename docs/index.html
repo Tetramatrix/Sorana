@@ -192,6 +192,14 @@
         },
         {
           "@type": "Question",
+          "name": "Is there an installed version for Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Microsoft Store offers a signed package that installs Sorana like a normal Windows app: it appears in the Start menu and in Apps and features, and it updates itself. It is the same application as the portable executable. Choose the portable .exe when you want to run Sorana from any folder or from a USB stick with no installation. Get the installed build from the Microsoft Store."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What models are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -208,18 +216,10 @@
         },
         {
           "@type": "Question",
-          "name": "What happens to long conversations?",
+          "name": "Is Sorana really an autonomous AI agent?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sorana quietly condenses older parts of a conversation while keeping the important context, so conversations that span weeks or months stay fast and easy to continue."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Sorana an agent harness?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. A harness is the runtime that turns a model into an agent: it reads files, runs tools, keeps a plan, and keeps working. Sorana is a private desktop harness — give it a goal and it plans the steps, dispatches specialized subagents in parallel with per-agent budgets, acts across files, web, email and calendar with 90+ tools, and reviews its own work. It is model-agnostic (25+ cloud providers plus local models) and everything runs on your machine."
+            "text": "Yes. Give Sorana a goal and it plans the steps, picks the right tools, and works through them on its own. Reading files, searching the web, and querying your knowledge base happen automatically. Writes to your filesystem and external actions like email and calendar pause for your approval first, and you decide per action, and you can set persistent allow/deny rules. Every step is traceable in the agent trace, and nothing leaves your machine unless you connect a provider."
           }
         },
         {
@@ -232,26 +232,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can I check crypto prices in chat?",
+          "name": "Is Sorana an agent harness?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Add the CoinGecko server from the MCP Marketplace and then ask in plain language: \"What is bitcoin's price in USD right now?\" or \"What is Bitcoin Cash trading at right now?\". It needs no account and no API key. It covers prices, market caps, trading volumes and coin metadata for Bitcoin, Bitcoin Cash, Ethereum and thousands of coins besides."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I look up movies and TV shows in chat?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Add the TMDB server from the MCP Marketplace and ask in plain language: \"What is trending this week?\" or \"Where can I stream Dune Part Two in Germany?\". It searches movies, shows and people and returns cast and crew, ratings, trailers and recommendations, discovers titles by genre, date or rating, and tells you where a title streams in your region. Setup needs a free TMDB read access token from the TMDB settings page and Node.js 24 or newer."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is Sorana really an autonomous AI agent?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Give Sorana a goal and it plans the steps, picks the right tools, and works through them on its own. Reading files, searching the web, and querying your knowledge base happen automatically. Writes to your filesystem and external actions like email and calendar pause for your approval first, and you decide per action, and you can set persistent allow/deny rules. Every step is traceable in the agent trace, and nothing leaves your machine unless you connect a provider."
+            "text": "Yes. A harness is the runtime that turns a model into an agent: it reads files, runs tools, keeps a plan, and keeps working. Sorana is a private desktop harness — give it a goal and it plans the steps, dispatches specialized subagents in parallel with per-agent budgets, acts across files, web, email and calendar with 90+ tools, and reviews its own work. It is model-agnostic (25+ cloud providers plus local models) and everything runs on your machine."
           }
         },
         {
@@ -259,7 +243,7 @@
           "name": "How do I chat with my music history?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open a Spotify export through Open Workspace and it becomes a local listening history to answer from, imported alongside its artist classification and grouping. Ask for top artists, now-playing, or recent listens directly. For a full ListenBrainz history, enable the built-in server and paste your ListenBrainz user token in the Configure dialog, then ask for an export: Sorana queues it as a background job, imports the archive locally, and answers across years of listening. Each archive stays its own board on the canvas, so several listening histories coexist in composition view."
+            "text": "Open a Spotify export through Open Workspace and it becomes a local listening history to answer from, imported alongside its artist classification and grouping. Ask for top artists, now-playing, or recent listens directly. For a full ListenBrainz history, enable the built-in server and paste your ListenBrainz user token in the Configure dialog, then ask for an export: Sorana queues it as a background job, imports the archive locally, and answers across years of listening."
           }
         },
         {
@@ -267,7 +251,7 @@
           "name": "Can I open a music archive in Sorana?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Point Open Workspace at a Spotify export and Sorana reads the zips where they are, keeps every artist, classifies them, and lays the groups out on the workspace canvas. A ListenBrainz history archive opens from its folder the same way. You can drag the board, rename groups, compare and edit the categories before grouping, and reopen it later; an Update keeps the names you reviewed. The same Spotify import becomes a listening history you can query in plain language, such as \"Who are my top 20 artists this year?\" or \"Show my listening and skip statistics for the last month.\" Each archive becomes its own frame on the shared canvas, so several archives and folders coexist in composition view, each as its own board."
+            "text": "Yes. Point Open Workspace at a Spotify export and Sorana reads the zips where they are, keeps every artist, classifies them, and lays the groups out on the workspace canvas. A ListenBrainz history archive opens from its folder the same way. You can drag the board, rename groups, compare and edit the categories before grouping, and reopen it later; an Update keeps the names you reviewed. The same Spotify import becomes a listening history you can query in plain language, such as \"Who are my top 20 artists this year?\" or \"Show my listening and skip statistics for the last month.\""
           }
         },
         {
@@ -299,7 +283,23 @@
           "name": "What does ToolForest add?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ToolForest is a hosted MCP aggregator with 30+ toolkits over a single connection — Google Workspace, prediction markets like Polymarket, global news via GDELT, Reddit, X, fitness trackers, flashcards and more. Add your API key, authorize toolkits at app.toolforest.io, and ask normally. Its tools are separate from Sorana's built-in Gmail, Google Calendar, and ListenBrainz servers. Sorana also ships a separate Polymarket server that needs no account or API key."
+            "text": "ToolForest is a hosted MCP aggregator with 30+ toolkits over a single connection — Google Workspace, prediction markets like Polymarket, global news via GDELT, Reddit, X, fitness trackers, flashcards and more. Add your API key, authorize toolkits at app.toolforest.io, and ask normally. Its tools are separate from Sorana's built-in Gmail, Google Calendar, and ListenBrainz servers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I check crypto prices in chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Add the CoinGecko server from the MCP Marketplace and then ask in plain language: \"What is bitcoin's price in USD right now?\" or \"What is Bitcoin Cash trading at right now?\". It needs no account and no API key. It covers prices, market caps, trading volumes and coin metadata for Bitcoin, Bitcoin Cash, Ethereum and thousands of coins besides."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I look up movies and TV shows in chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Add the TMDB server from the MCP Marketplace and ask in plain language: \"What is trending this week?\" or \"Where can I stream Dune Part Two in Germany?\". It searches movies, shows and people and returns cast and crew, ratings, trailers and recommendations, discovers titles by genre, date or rating, and tells you where a title streams in your region. Setup needs a free TMDB read access token from the TMDB settings page and Node.js 24 or newer."
           }
         },
         {
@@ -312,10 +312,18 @@
         },
         {
           "@type": "Question",
+          "name": "What happens to long conversations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sorana quietly condenses older parts of a conversation while keeping the important context, so conversations that span weeks or months stay fast and easy to continue."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What does an Agent Sync link connect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A constellation joins one anchor agent to one or more members. The System Agent and every project agent are listed automatically, and a workspace agent joins once you point at its folder. Content moves between the anchor and each member; members are not linked to each other. If a workspace folder moves, relink it and the saved constellation stays in place."
+            "text": "A link joins one anchor agent to one or more members: the System Agent and every project agent are listed automatically, and a workspace agent joins once you point at its folder. Members are not linked to each other."
           }
         },
         {
@@ -323,7 +331,7 @@
           "name": "What are streams, and which way do they flow?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A link carries up to three streams: memory (the brain), documents (the library), and chat sessions (conversations). Enable any one, any two, or all three, with Memory only as the recommended default. A stream can push from the anchor to its members, pull from a member into the anchor, or run both ways, and each member can override the direction for a stream."
+            "text": "A link can carry memory, documents, and chat sessions, in any combination, with memory as the recommended default. Each stream pushes from the anchor to its members, pulls from a member into the anchor, or runs both ways, and a member can override the direction."
           }
         },
         {
@@ -331,7 +339,7 @@
           "name": "How do manual and scheduled syncs work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run now syncs a link immediately, and Dry run shows what would move without writing anything. Turn on Sync automatically to keep a link current every 5 minutes, 15 minutes, hour, 6 hours, or once a day. The schedule runs in the background while Sorana is open, so closing the Agent Sync window does not stop it, and a due link is queued shortly after startup. Every run reports copied, updated, skipped, and error counts."
+            "text": "Run now syncs a link immediately and Dry run previews what would move. Sync automatically keeps it current every 5 minutes up to once a day in the background, even with the Agent Sync window closed, and every run reports copied, updated, skipped, and error counts."
           }
         }
       ]
@@ -2167,6 +2175,10 @@
       <p>Yes. Sorana is a portable executable. Run it directly. No installation, no registry changes, no admin rights required.</p>
     </details>
     <details class="faq-item">
+      <summary>Is there an installed version for Windows?</summary>
+      <p>Yes. The Microsoft Store offers a signed package that installs Sorana like a normal Windows app: it appears in the Start menu and in Apps and features, and it updates itself. It is the same application as the portable executable. Choose the portable .exe when you want to run Sorana from any folder or from a USB stick with no installation. Get the installed build from the <a href="https://apps.microsoft.com/detail/9n8c43pzc1rn" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.</p>
+    </details>
+    <details class="faq-item">
       <summary>What models are supported?</summary>
       <p>25+ providers including OpenAI, Grok, OpenRouter, Mistral, DeepSeek, Nvidia, Google, Meta, Alibaba, and more. Local models run through Lemonade, Ollama, Llama.cpp, or LM Studio. Assign any model to eight roles: Primary, Quick, Memory, Grouping, Embed, Vision, Reviewer, and Judge, with a Backup per role and one global Spare for automatic failover. The Model Manager lets you browse, favorite, and probe models to discover their capabilities.</p>
     </details>
@@ -2230,6 +2242,18 @@
     <details class="faq-item">
       <summary>What happens to long conversations?</summary>
       <p>Sorana quietly condenses older parts of a conversation while keeping the important context, so conversations that span weeks or months stay fast and easy to continue.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What does an Agent Sync link connect?</summary>
+      <p>A link joins one anchor agent to one or more members: the System Agent and every project agent are listed automatically, and a workspace agent joins once you point at its folder. Members are not linked to each other.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What are streams, and which way do they flow?</summary>
+      <p>A link can carry memory, documents, and chat sessions, in any combination, with memory as the recommended default. Each stream pushes from the anchor to its members, pulls from a member into the anchor, or runs both ways, and a member can override the direction.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do manual and scheduled syncs work?</summary>
+      <p>Run now syncs a link immediately and Dry run previews what would move. Sync automatically keeps it current every 5 minutes up to once a day in the background, even with the Agent Sync window closed, and every run reports copied, updated, skipped, and error counts.</p>
     </details>
   </div>
 </section>
