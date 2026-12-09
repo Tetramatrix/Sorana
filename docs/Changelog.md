@@ -23,6 +23,8 @@
 
 🛡️ Security & Stability
 🛡️ A Grouping Run Holds A Dead Model For The Whole Run: a model that failed is skipped for the rest of the run instead of being tried again on the next batch, so a long grouping run cannot spend its time on a model that already failed.
+
+
 📅 06.12.26 - Version 1.1.21
 
 🆕 New Features
