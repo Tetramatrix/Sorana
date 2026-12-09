@@ -1,5 +1,28 @@
 📋 Changelog 📋
 
+📅 09.12.26 - Version 1.1.22
+
+🆕 New Features
+🆕 Taskbar Icons As A Source (Windows only): the icons pinned to the Windows taskbar open as cards on the canvas and can be grouped like any other source. The order dialog previews the full order as read row by row from the live pin list, asks for a confirmation before it writes, and then writes that order back to the taskbar, where the app restarts to take it. Only the last three backups stay, older backups are removed at startup and after an apply, and a backup can be restored from the same dialog. The dialog also shows health facts: when the list was read, when it was last written, and how many backups are kept.
+🆕 A Window Board That Shows Its State: the windows board now reports whether it is live, stale or held, asks before an apply, and mirrors board edits to the real desktop on the next tick, including the front to back order of the windows. The mirror chip hides while the desktop mirror is switched off, and Applying is shown in that state instead of looking idle.
+🆕 The Reasoning Bubble Rests As The Setting Says: the resting state of the reasoning bubble in chat now follows the setting you chose.
+
+🔄 Improvements & Changes
+🔄 Group Frames Follow The Front Card: whole groups paint in a single order, and a windows board frame is sized and placed from its front card, so frames no longer cover cards that belong to another group.
+🔄 Grouping Walks To A Backup Model: when the model that answers a grouping call fails, the walk continues with the backup and spare models, credits the model that actually answered, and stops at once when you cancel. A dead model stays marked for the whole run, and the run warns you when no useful backup model is left. Embedding walks to its backup model on a server error the same way, and a call can carry a time budget so it stops instead of running on.
+🔄 A Saved Board Opens At Startup From The Cache: saved source boards reopen from the cache at startup, so opening the app no longer needs a folder scan to show them.
+🔄 Every Board Names Its Source: a saved board carries the source it belongs to, so a taskbar board, a window board and a folder board keep their own saved layout and cannot take over each others layout.
+
+🐛 Bug Fixes
+🐛 The Taskbar Pins Are Rebuilt From The Layout File: after the pins are cleared, the apply rebuilds them from the layout file as clean named copies and drops the old numbered shortcuts, so the taskbar shows the same order the canvas shows. When the policy value refuses the write, the layout file is kept instead of being lost.
+🐛 The Order An Apply Wrote Is The Order It Reads Back: an apply now records the order it just wrote, so the next preview and the health facts start from what is on the taskbar and not from an older read.
+🐛 Old Taskbar Backups Are Removed Even When A Pinned Folder Is Read Only: a backup folder the prune cannot remove is logged and retried at the next prune, and an old backup is renamed first so a later restart still cleans it up. The taskbar board also reloads when a grouping job for it finishes, so it shows the new grouping without a reopen.
+🐛 A Chat Keeps Working After The Checkpoint Store Moves: child graphs are isolated from the inherited sync durability, so a chat store that mounts under a new parent folder keeps working instead of failing its checkpoint writes.
+🐛 Configured Models Stay In The Backend Wizard: a model you configured stays visible in the wizard, and the managed models are loaded before the capability check runs.
+🐛 The Apply Prompt Stays When Mirroring Is Off: the prompt to apply the windows board is no longer dismissed by switching the desktop mirror off.
+
+🛡️ Security & Stability
+🛡️ A Grouping Run Holds A Dead Model For The Whole Run: a model that failed is skipped for the rest of the run instead of being tried again on the next batch, so a long grouping run cannot spend its time on a model that already failed.
 📅 06.12.26 - Version 1.1.21
 
 🆕 New Features
