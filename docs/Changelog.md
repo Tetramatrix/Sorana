@@ -1,5 +1,21 @@
 📋 Changelog 📋
 
+📅 10.12.26 - Version 1.1.23
+
+🆕 New Features
+🆕 A Notice For Missing Data: when chat or an I Ging tool cannot start because its data is missing, you now get a clear notice that names the missing data. The notice stays in place, and the open debt for that turn is closed, so the same failure is not reported again. The reinstall notice for a coded failure also stays in place past the fresh window.
+
+🔄 Improvements & Changes
+🔄 Pending Approvals Survive A Busy File: pending approvals are now written safely by two running instances on the same file, and the writes are serialized across processes. A save that is refused for a moment is retried, and a save that cannot be written ends with a clean refusal and no leftover temp file. A failure in the log no longer stops the pending approvals from being read.
+🔄 Web Search Limits Are Held At Every Entry Point: the limits for a web search are now checked and corrected at every entry point of a turn, and writer turns that use the web are marked as such.
+🔄 The Build Fails When Required Data Is Missing: a packaged build now stops with an error when a required data file is missing, instead of shipping without it.
+
+🐛 Bug Fixes
+🐛 A Late Answer Is Delivered As Late: an answer that arrives after the watchdog has stopped is now defined and delivered as a late answer. A repaired checkpoint no longer shows as degraded.
+🐛 The Memory Words File Is Read From The Shipped Copy: the app reads the memory words file that ships with the build. If the file fails to load, you now get a warning.
+🐛 The I Ging Data Ships In The Packaged Build: the I Ging data folder is now part of the packaged build, so the tools no longer start with an empty data set. A failed owed draw with no data now shows an honest notice.
+
+
 📅 09.12.26 - Version 1.1.22
 
 🆕 New Features
