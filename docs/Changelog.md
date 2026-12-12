@@ -1,5 +1,24 @@
 📋 Changelog 📋
 
+📅 12.12.26 - Version 1.1.24
+
+🆕 New Features
+🆕 Your Installed Apps On One Board: Sorana now reads the apps installed on your computer on Windows, Linux and MacOS. Open the board from the canvas menu or the toolbar and it groups your apps for you. The graph shows each app by the size it takes on disk, and the inspector lets you act on an app from the graph.
+🆕 Tray App Icons On One Board: a new board reads the icons in your tray area. You can back up the current order, check that the icons belong together, and move them into a new order in an order dialog. You can apply the new order or restore the old one.
+🆕 Search Deeper In The Workspace Graph: graph search now also looks inside nested node data. A right click in the graph shows the shared app menu, and hover, click and menu now pick the hub near your pointer.
+🆕 Asked Before A Source Read: when a saved board already exists for a source, Sorana asks before it reads the source again. App boards also get a fallback menu.
+
+🐛 Bug Fixes
+🐛 Plain Answers Stay Answers: a plain answer written inside a code fence now stays an answer again. A streamed answer is kept, and a good short answer is no longer refused.
+🐛 Named Documents Stay In A Writer Answer: when you ask for a CV or a letter with named documents, those documents are loaded and ranked, and every loaded document is recorded. Writer turns now stay on your library and pasted requests stay in their scope.
+🐛 Agent Cards Stay Off Other Boards: project agent cards no longer leak onto layout, windows, taskbar, tray or installed apps boards. The old Projects board chat store is retired from chat routes and writes.
+🐛 App Groups Fit Their Frames: app group titles stay inside their frames. Groups are spaced evenly and damaged boards are repaired, the fixed card size survives a save, and the card menu uses the folder path.
+🐛 Tray And Taskbar Order Is Clear: missing cards are listed and the rest still applies. The order dialog shows each error and each backup path once, live icons are found in every shell form, and each live record moves to its canvas slot.
+🐛 Saved Groups Are Reused On Update: every board, apps, taskbar, tray, windows, collections, git, calendar, library, chat, logs and polymarket, now reuses your saved groups on an update instead of grouping from scratch.
+
+🔄 Improvements & Changes
+🔄 One Grouping For Many Boards: tray, taskbar and windows boards now share one saved grouping lookup and the same label helpers, so an update reads and writes groups the same way everywhere.
+
 📅 10.12.26 - Version 1.1.23
 
 🆕 New Features
