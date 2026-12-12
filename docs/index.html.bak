@@ -959,7 +959,7 @@
       </div>
       <hr style="border:0;border-top:1px solid var(--color-border);margin:var(--space-4) 0;">
 <h4>Open a music archive like a folder</h4>
-      <p><strong>A Spotify export now opens through Open Workspace and behaves like any other folder.</strong> A ListenBrainz history archive opens the same way. Sorana reads the zips where they are, imports every artist, classifies them, and lays the groups out on the workspace canvas. Manually fix wrong artist and edit groups. Before grouping you review the categories, compare them with the original findings, and drop or rename what does not fit. If the folder already holds a board, choose Rebuild or Update, and an Update keeps the names you reviewed.</p>
+      <p><strong>A Spotify export now opens through Open Workspace and behaves like any other folder.</strong> A ListenBrainz history archive opens the same way. Sorana reads the zips where they are, imports every artist, classifies them, and lays the groups out on the workspace canvas.  Before grouping you review the categories, compare them with the original findings, and drop or rename what does not fit. If the folder already holds a board, choose Rebuild or Update, and an Update keeps the names you reviewed.</p>
       <p>The export also becomes a listening history you can question in plain language. The answers come from the archive itself, so there is no account to connect and nothing to sync:</p>
       <ul class="card-examples">
         <li>"Who are my top 20 artists this year?"</li>
@@ -1317,7 +1317,7 @@
         </svg>
       </div>
     <h3>Your Spotify archive, grouped and queryable <span class="model-tag free">NEW</span></h3>
-    <p><strong>Spotify exports open straight from their folder now.</strong> Point Open Workspace at a Spotify export and Sorana reads the zips where they are, keeps every artist, classifies them, and lays the groups out on the workspace canvas. Manually fix an artist and drag it and rename groups. Before grouping you review the categories, and an Update keeps the names you reviewed.</p>
+    <p><strong>Spotify exports open straight from their folder now.</strong> Point Open Workspace at a Spotify export and Sorana reads the zips where they are, keeps every artist, classifies them, and lays the groups out on the workspace canvas. Manually fix an artist and edit groups. Before grouping you review the categories, and an Update keeps the names you reviewed.</p>
     <p>The import also turns those plays into a listening history you can question in plain language. The answers come from the export itself, so there is no account to connect and nothing to sync:</p>
     <ul class="card-examples">
         <li>"Who are my top 20 artists this year?"</li>

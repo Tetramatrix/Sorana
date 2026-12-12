@@ -6,6 +6,8 @@
 
 **Open windows is a source on Windows.** It reads the visible windows, classifies and groups them, then applies the arrangement back. The tray Window Overview keeps the saved board on top so you can navigate a messy desktop and bring any window to the front.
 
+**Installed apps is a source on Windows, Linux and MacOS.** Sorana reads the apps installed on your computer, groups them on a board from the canvas menu or the toolbar, and shows each app in the graph by the size it takes on disk. **Tray app icons is a source too.** It reads the icons in your tray area onto a board where you can back up the current order, move icons into a new order in an order dialog, apply it, or restore the old one.
+
 ---
 
 ## What Is Sorana?
@@ -110,7 +112,19 @@ A second canvas beside your Workspace board. Every project gets its own card, it
 Each board keeps its own classification and grouping, so a desktop scan no longer wipes a folder's categories and forces a full rebuild. Start an update or a rebuild straight from the Desktop tab, watch live progress while it runs, and read the item and group counts in the toolbar for the board you are looking at.
 
 ### Music Archive Classification and Grouping
-Open a Spotify export folder through Open Workspace and it behaves like any other folder. Sorana reads the zips where they are, keeps every artist, consolidates and classifies them, and lays the groups out on the canvas. A ListenBrainz history archive opens from its folder the same way. Review the categories before grouping, compare them with the original findings, and rename or drop what does not fit. Manually fix artists and edit groups. When a folder already holds a board, choose Rebuild or Update, and an Update keeps the names you reviewed. A Spotify import also becomes a listening history you can question in plain language, answered from the archive itself with no account to connect.
+Open a Spotify export folder through Open Workspace and it behaves like any other folder. Sorana reads the zips where they are, keeps every artist, consolidates and classifies them, and lays the groups out on the canvas. A ListenBrainz history archive opens from its folder the same way. Review the categories before grouping, compare them with the original findings, and rename or drop what does not fit. When a folder already holds a board, choose Rebuild or Update, and an Update keeps the names you reviewed. A Spotify import also becomes a listening history you can question in plain language, answered from the archive itself with no account to connect.
+
+### Installed Apps Classification and Grouping
+
+Sorana reads the apps installed on your computer on Windows, Linux and MacOS. Open the board from the canvas menu or the toolbar and it groups your apps for you. The graph shows each app by the size it takes on disk, you can filter by name, publisher or size, and the inspector lets you act on an app from the graph.
+
+![Sorana Workspace Graph of installed apps: 183 apps in 8 groups, node size by disk size](installed_apps.png)
+
+### Tray App Icons Classification and Grouping
+
+A new board reads the icons in your tray area and groups them on a canvas. You can back up the current order, check that the icons belong together, and move them into a new order in an order dialog. You can apply the new order or restore the old one.
+
+![Sorana canvas with tray app icons grouped into 8 groups](tray_apps.png)
 
 ### Multi-source Workspace
 Multi-source workspace puts many folders and sources on one semantic spatial canvas. Each source keeps its own board, groups, grid, and taxonomy, while shared context lets you compare and connect items without merging or overwriting sources.
@@ -130,6 +144,13 @@ See your files arranged by topic on a 2D canvas. Drag, drop, resize, and generat
 
 ### 3D Knowledge Graph
 Draw a grouped folder, or your agent memory, as a 3D scene with one hub per category and everything shaded from its hub. Dim what does not match a text or category filter, reshape the scene with size, runtime and age filters, and click any item to open an inspector. The graph reads the saved grouping and never moves anything on the board.
+
+Every source also shows as a 3D graph. The same classify and group board becomes a scene you can rotate, zoom and pan on all axes, with one hub per group and links that follow the source. The graph adds source facts to each node, such as file size and age for folders, listening history for a music archive, or history counts for Git, and the sidebar or inspector shows the hub and node details. Folders, music archives, Git repositories, logs, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons all open in the same graph. Filter by group, size or age, click a hub or a node to inspect it in the sidebar, and double click a file or folder to open it.
+
+![Sorana composition 3D graph: every visible folder layer in one graph, 24 groups and 73 items, hubs per group with file nodes shaded by size and age](composition_graph.png)
+![Sorana 3D graph of a Spotify and ListenBrainz archive: 6 groups and 3560 artists, sidebar open on the Jam and Funk group](graph_spotify.png)
+![Sorana 3D graph inspector for one artist: Progressive Rock group with listening history, albums, top tracks and recent plays from the archive](graph_spotify_2.png)
+![Sorana 3D graph of a remote Git repository: 12 groups and 521 history items, one hub per area of work, node size by storage and link colour by age](remote_git_log_graph.png)
 
 ### Chat with Documents & OCR
 Extract text from PDFs, documents, and images with built-in OCR. Chat with any document to get answers and make your whole archive searchable. Double-click a document in the Library to read its text; Show Content and View Details are separate actions in the context menu.
@@ -271,6 +292,8 @@ Real things you can say to Sorana. No special syntax, no prompts to craft.
 - "Put my Library documents on a canvas and group them by topic"
 - "Read my whole chat history into one board and group the sessions"
 - "Show my open browser tabs as a board and group them by project"
+- "Group the apps installed on my computer and show the largest ones"
+- "Put my tray app icons on a board and group them"
 - "Switch the calendar board to next month and keep the groups I made"
 
 ### Agent Sync
