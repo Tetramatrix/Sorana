@@ -1,5 +1,26 @@
 📋 Changelog 📋
 
+📅 15.12.26 - Version 1.1.25
+
+🆕 New Features
+🆕 Driver Store On A Board (Windows only): the Driver Store opens from the Open menu, cards show provider, class, version and signer, and the 3D graph shows package size and age. The card menu offers Open folder, Copy path, Copy published name and Export package. You can view the devices that use a package, and you can delete a package after you type its published name. The app asks for Windows approval when it needs admin rights.
+🆕 Member Tools And Details In The Graphs: the Memory Graph, Workspace Graph and Agent Sync Graph share member list tools for search, sort, paging, Show all and Show less. A member opens in its own details dialog while the hub, group or link stays selected. Node menus add Focus In Graph and Agent Sync node actions. The Memory Graph hub list shows the matched count while a filter is active.
+🆕 Message Navigator Hill: ticks near the mouse grow longer step by step and share one right edge. Colour and opacity follow the hill strength. The active line stays apart, touch does not set the centre, and reduced motion grows only the focused tick.
+
+🔄 Improvements & Changes
+🔄 Hubs Size By Their Share: Memory Graph hubs, Workspace Graph group hubs and Agent Sync anchor hubs now use one size range and one weight share rule. App and driver filters sort by size, and log hubs show occurrence totals.
+🔄 Shared Graph Controls: the three graphs share one node menu, member row, member list hook, hub size helper, control styles and filter chip. Keyboard navigation, focus return and member rows work the same way in all three graphs.
+🔄 Clear Build Version And Full Port Search: a build lock stops two builds from overwriting the version stamp, and stamp files restore only when they still hold the build's own value. Port search now walks to the last port instead of stopping after a fixed span, so a reserved port range no longer blocks startup.
+🔄 One Library Mention Gate: library routing, the planner, writer evidence and the RAG decision share one catalogue resolver and one role gate. Plain writer requests such as "Write a cover letter" no longer become a document read. Known titles and library cues still work. Role phrases now cover English, German, Spanish, French, Italian, Dutch and Polish, and English titles stay titles.
+
+🐛 Bug Fixes
+🐛 The First Answer And Stop Are Kept: a reviewed answer is preserved when the multi angle wave runs. A stopped turn ends its retry and planner review, and the cancellation notice appears. Cancelled and app caused failures stay out of the learned store.
+🐛 Group Titles Follow Wrapped Text: every group title draws and hit tests above its frame on all boards, and the hit strip is sized from the full wrapped title block.
+🐛 External Tools Reach The Model: tools from external servers such as CoinGecko are kept under manifest mode, and their schemas load from the discovery cache. A refused discovery replay no longer records promotions, earns a discovery round or extends the round ceiling.
+🐛 A Named I Ching Document Loads From A Library Cue: a request that names a project loads it beside a cover letter and CV, and "see my library" and "library" cues reach the writer evidence and catalogue.
+🐛 Driver Store Reads The Real pnputil Headers: the reader reads the DriverName column, matches folders on the full original INF name, handles UTF-16 and UTF-8 INF files, and reports a clear error when the store cannot be read.
+🐛 Role Gate Keeps Titles And Quoted Phrases: English titles such as The Teacher and The Manager, English plural role requests, and quoted foreign phrases stay accurate.
+
 📅 12.12.26 - Version 1.1.24
 
 🆕 New Features
