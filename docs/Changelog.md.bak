@@ -1,13 +1,565 @@
 📋 Changelog 📋
 
-📅 05.11.26 - Version 1.1.3
+📅 18.12.26 - Version 1.1.26
+
+🆕 New Features
+🆕 Remote MCP Servers Refresh Their Token And Recover: a remote MCP server now refreshes its access token on one shared path. A call or a tool discovery that gets an HTTP 401 retries once with a fresh token. A revoked sign in marks the server as signed out, and the server row and configure dialog show one Reconnect action. A shared notice shows the last refresh error, its time, and a live wait countdown. A token that another caller already refreshed is reused instead of a second exchange.
+🆕 ListenBrainz Export Progress Survives A Restart: an export now records the real date range of the imported data, keeps its phase, chunks and progress text across a restart, and reuses a stored export only when its bounds are trusted. The export shows building, downloading and importing phases, and the pending marker has a versioned schema.
+🆕 Canvas Boards Share One Viewport And Card Size: every canvas board now uses one card size rule and one camera owner. Fit, hit tests, wires and menu rows use the same card box. The composition board keeps its camera per workspace root, refits on resize, and keeps a hand framed view across a remount.
+🆕 Start Tauri Edition Menu: start_tauri.bat now offers every edition and tier plus a debug logging choice, and the selected tier reaches the backend, Vite and the Tauri shell.
+
+🐛 Bug Fixes
+🐛 Chat Sidebar Refreshes After A Delete: deleting a chat session in the Manage Agent window or in a chat window now refreshes every open chat sidebar.
+🐛 ListenBrainz Chart Notes Read As Prose: chart notes no longer mix metadata and counting notes in table like text.
+🐛 Reasoning Models Get A Larger Review Budget: the planner review token budget is raised for reasoning models.
+🐛 ListenBrainz Export Reuse Is Trusted: an adopted pending export keeps its own range, and a malformed or inferred range cannot approve reuse.
+
+🔄 Improvements & Changes
+🔄 ListenBrainz Export Jobs Split Into Modules: the export coordinator is split into progress, reuse, pending marker and polling modules, with the same storage hooks and facade exports.
+🔄 Clearer Export And Approval Logs: export month wording names the server build month, and approval pauses and expected tool refusals log at INFO with clear wording.
+
+📅 15.12.26 - Version 1.1.25
+
+🆕 New Features
+🆕 Driver Store On A Board (Windows only): the Driver Store opens from the Open menu, cards show provider, class, version and signer, and the 3D graph shows package size and age. The card menu offers Open folder, Copy path, Copy published name and Export package. You can view the devices that use a package, and you can delete a package after you type its published name. The app asks for Windows approval when it needs admin rights.
+🆕 Member Tools And Details In The Graphs: the Memory Graph, Workspace Graph and Agent Sync Graph share member list tools for search, sort, paging, Show all and Show less. A member opens in its own details dialog while the hub, group or link stays selected. Node menus add Focus In Graph and Agent Sync node actions. The Memory Graph hub list shows the matched count while a filter is active.
+🆕 Message Navigator Hill: ticks near the mouse grow longer step by step and share one right edge. Colour and opacity follow the hill strength. The active line stays apart, touch does not set the centre, and reduced motion grows only the focused tick.
+
+🔄 Improvements & Changes
+🔄 Hubs Size By Their Share: Memory Graph hubs, Workspace Graph group hubs and Agent Sync anchor hubs now use one size range and one weight share rule. App and driver filters sort by size, and log hubs show occurrence totals.
+🔄 Shared Graph Controls: the three graphs share one node menu, member row, member list hook, hub size helper, control styles and filter chip. Keyboard navigation, focus return and member rows work the same way in all three graphs.
+🔄 Clear Build Version And Full Port Search: a build lock stops two builds from overwriting the version stamp, and stamp files restore only when they still hold the build's own value. Port search now walks to the last port instead of stopping after a fixed span, so a reserved port range no longer blocks startup.
+🔄 One Library Mention Gate: library routing, the planner, writer evidence and the RAG decision share one catalogue resolver and one role gate. Plain writer requests such as "Write a cover letter" no longer become a document read. Known titles and library cues still work. Role phrases now cover English, German, Spanish, French, Italian, Dutch and Polish, and English titles stay titles.
+
+🐛 Bug Fixes
+🐛 The First Answer And Stop Are Kept: a reviewed answer is preserved when the multi angle wave runs. A stopped turn ends its retry and planner review, and the cancellation notice appears. Cancelled and app caused failures stay out of the learned store.
+🐛 Group Titles Follow Wrapped Text: every group title draws and hit tests above its frame on all boards, and the hit strip is sized from the full wrapped title block.
+🐛 External Tools Reach The Model: tools from external servers such as CoinGecko are kept under manifest mode, and their schemas load from the discovery cache. A refused discovery replay no longer records promotions, earns a discovery round or extends the round ceiling.
+🐛 A Named I Ching Document Loads From A Library Cue: a request that names a project loads it beside a cover letter and CV, and "see my library" and "library" cues reach the writer evidence and catalogue.
+🐛 Driver Store Reads The Real pnputil Headers: the reader reads the DriverName column, matches folders on the full original INF name, handles UTF-16 and UTF-8 INF files, and reports a clear error when the store cannot be read.
+🐛 Role Gate Keeps Titles And Quoted Phrases: English titles such as The Teacher and The Manager, English plural role requests, and quoted foreign phrases stay accurate.
+
+📅 12.12.26 - Version 1.1.24
+
+🆕 New Features
+🆕 Your Installed Apps On One Board: Sorana now reads the apps installed on your computer on Windows, Linux and MacOS. Open the board from the canvas menu or the toolbar and it groups your apps for you. The graph shows each app by the size it takes on disk, and the inspector lets you act on an app from the graph.
+🆕 Tray App Icons On One Board: a new board reads the icons in your tray area. You can back up the current order, check that the icons belong together, and move them into a new order in an order dialog. You can apply the new order or restore the old one.
+🆕 Search Deeper In The Workspace Graph: graph search now also looks inside nested node data. A right click in the graph shows the shared app menu, and hover, click and menu now pick the hub near your pointer.
+🆕 Asked Before A Source Read: when a saved board already exists for a source, Sorana asks before it reads the source again. App boards also get a fallback menu.
+
+🐛 Bug Fixes
+🐛 Plain Answers Stay Answers: a plain answer written inside a code fence now stays an answer again. A streamed answer is kept, and a good short answer is no longer refused.
+🐛 Named Documents Stay In A Writer Answer: when you ask for a CV or a letter with named documents, those documents are loaded and ranked, and every loaded document is recorded. Writer turns now stay on your library and pasted requests stay in their scope.
+🐛 Agent Cards Stay Off Other Boards: project agent cards no longer leak onto layout, windows, taskbar, tray or installed apps boards. The old Projects board chat store is retired from chat routes and writes.
+🐛 App Groups Fit Their Frames: app group titles stay inside their frames. Groups are spaced evenly and damaged boards are repaired, the fixed card size survives a save, and the card menu uses the folder path.
+🐛 Tray And Taskbar Order Is Clear: missing cards are listed and the rest still applies. The order dialog shows each error and each backup path once, live icons are found in every shell form, and each live record moves to its canvas slot.
+🐛 Saved Groups Are Reused On Update: every board, apps, taskbar, tray, windows, collections, git, calendar, library, chat, logs and polymarket, now reuses your saved groups on an update instead of grouping from scratch.
+
+🔄 Improvements & Changes
+🔄 One Grouping For Many Boards: tray, taskbar and windows boards now share one saved grouping lookup and the same label helpers, so an update reads and writes groups the same way everywhere.
+
+📅 10.12.26 - Version 1.1.23
+
+🆕 New Features
+🆕 A Notice For Missing Data: when chat or an I Ging tool cannot start because its data is missing, you now get a clear notice that names the missing data. The notice stays in place, and the open debt for that turn is closed, so the same failure is not reported again. The reinstall notice for a coded failure also stays in place past the fresh window.
+
+🔄 Improvements & Changes
+🔄 Pending Approvals Survive A Busy File: pending approvals are now written safely by two running instances on the same file, and the writes are serialized across processes. A save that is refused for a moment is retried, and a save that cannot be written ends with a clean refusal and no leftover temp file. A failure in the log no longer stops the pending approvals from being read.
+🔄 Web Search Limits Are Held At Every Entry Point: the limits for a web search are now checked and corrected at every entry point of a turn, and writer turns that use the web are marked as such.
+🔄 The Build Fails When Required Data Is Missing: a packaged build now stops with an error when a required data file is missing, instead of shipping without it.
+
+🐛 Bug Fixes
+🐛 A Late Answer Is Delivered As Late: an answer that arrives after the watchdog has stopped is now defined and delivered as a late answer. A repaired checkpoint no longer shows as degraded.
+🐛 The Memory Words File Is Read From The Shipped Copy: the app reads the memory words file that ships with the build. If the file fails to load, you now get a warning.
+🐛 The I Ging Data Ships In The Packaged Build: the I Ging data folder is now part of the packaged build, so the tools no longer start with an empty data set. A failed owed draw with no data now shows an honest notice.
+
+
+📅 09.12.26 - Version 1.1.22
+
+🆕 New Features
+🆕 Taskbar Icons As A Source (Windows only): the icons pinned to the Windows taskbar open as cards on the canvas and can be grouped like any other source. The order dialog previews the full order as read row by row from the live pin list, asks for a confirmation before it writes, and then writes that order back to the taskbar, where the app restarts to take it. Only the last three backups stay, older backups are removed at startup and after an apply, and a backup can be restored from the same dialog. The dialog also shows health facts: when the list was read, when it was last written, and how many backups are kept.
+🆕 A Window Board That Shows Its State: the windows board now reports whether it is live, stale or held, asks before an apply, and mirrors board edits to the real desktop on the next tick, including the front to back order of the windows. The mirror chip hides while the desktop mirror is switched off, and Applying is shown in that state instead of looking idle.
+🆕 The Reasoning Bubble Rests As The Setting Says: the resting state of the reasoning bubble in chat now follows the setting you chose.
+
+🔄 Improvements & Changes
+🔄 Group Frames Follow The Front Card: whole groups paint in a single order, and a windows board frame is sized and placed from its front card, so frames no longer cover cards that belong to another group.
+🔄 Grouping Walks To A Backup Model: when the model that answers a grouping call fails, the walk continues with the backup and spare models, credits the model that actually answered, and stops at once when you cancel. A dead model stays marked for the whole run, and the run warns you when no useful backup model is left. Embedding walks to its backup model on a server error the same way, and a call can carry a time budget so it stops instead of running on.
+🔄 A Saved Board Opens At Startup From The Cache: saved source boards reopen from the cache at startup, so opening the app no longer needs a folder scan to show them.
+🔄 Every Board Names Its Source: a saved board carries the source it belongs to, so a taskbar board, a window board and a folder board keep their own saved layout and cannot take over each others layout.
+
+🐛 Bug Fixes
+🐛 The Taskbar Pins Are Rebuilt From The Layout File: after the pins are cleared, the apply rebuilds them from the layout file as clean named copies and drops the old numbered shortcuts, so the taskbar shows the same order the canvas shows. When the policy value refuses the write, the layout file is kept instead of being lost.
+🐛 The Order An Apply Wrote Is The Order It Reads Back: an apply now records the order it just wrote, so the next preview and the health facts start from what is on the taskbar and not from an older read.
+🐛 Old Taskbar Backups Are Removed Even When A Pinned Folder Is Read Only: a backup folder the prune cannot remove is logged and retried at the next prune, and an old backup is renamed first so a later restart still cleans it up. The taskbar board also reloads when a grouping job for it finishes, so it shows the new grouping without a reopen.
+🐛 A Chat Keeps Working After The Checkpoint Store Moves: child graphs are isolated from the inherited sync durability, so a chat store that mounts under a new parent folder keeps working instead of failing its checkpoint writes.
+🐛 Configured Models Stay In The Backend Wizard: a model you configured stays visible in the wizard, and the managed models are loaded before the capability check runs.
+🐛 The Apply Prompt Stays When Mirroring Is Off: the prompt to apply the windows board is no longer dismissed by switching the desktop mirror off.
+
+🛡️ Security & Stability
+🛡️ A Grouping Run Holds A Dead Model For The Whole Run: a model that failed is skipped for the rest of the run instead of being tried again on the next batch, so a long grouping run cannot spend its time on a model that already failed.
+
+
+📅 06.12.26 - Version 1.1.21
+
+🆕 New Features
+🆕 Chat History As A Source: an agent's whole chat history opens as a board beside folders and archives, and can be grouped, reopened from history, rescanned or removed like any other source. Every board now names the source it belongs to, so a folder, desktop, window, browser or collection board no longer inherits the saved layout another board wrote last.
+🆕 A Browser Board: open browser tabs become cards on a board through the browser integration instead of the old embedded view, with a toolbar, a tab list and a connection check that no longer reports a closed connection as live.
+🆕 Calendar And Library Boards: Google Calendar events and an agent's Library documents open as managed boards with classification, grouping and history rows.
+🆕 A Chat Session As A Board: one chat session can be read into a grouped board too, and opening it again asks rebuild or update instead of replacing the groups you arranged.
+🆕 Project Chats Stay In Their Project: project chats are scoped to the project folder, a one time relocation carries the older shared rows over while keeping the session ids, a migration can be undone from its record, and attachments travel with the migrated session.
+🆕 One Actions Menu Per Panel: Library, Memory and Chats collapse their flat button bars into one grouped menu with a tooltip per row; uploading, vision and adding files or folders sit behind one Upload / Process trigger, and Refresh stays in the bar because it is the only control that reads again the work another window wrote.
+
+🔄 Improvements & Changes
+🔄 A Saved Source Board Keeps Your Arrangement: a refresh merges the new read into the layout you made instead of resetting cards and frames.
+🔄 Calendar Boards Keep Their Window: a historical board stays on its saved anchor, a range change keeps it, and Today is the only control that returns to the current date. Reads wait for Start, and a saved connection is checked before a run, so a revoked or failing sign in is reported instead of an empty board, with the setup notice naming the route your build shows.
+🔄 A Large Codebase Index Resumes: a workspace over the file limit, or an index build that ran out of time, no longer starts over. A finished index is reused, a stopped build keeps the files it finished, and a result says whether it covered the whole workspace.
+🔄 Graph Details Open On A Click: workspace graph nodes open their details in a resizable panel that keeps its width per graph, a double click opens the wider dialog, a hub memory opens from the memory graph the same way, and the agent sync graph shares the panel.
+🔄 A Refused Answer Can Be Redeemed: a refused answer stays available, a pasted article no longer arms an edit grant, and a folder you name outranks one remembered from an earlier turn.
+🔄 The Chat Read Reports Its Cap: a cut read says so, the board and the history row keep the count (500 of 1,200 messages), and a rescan reuses the cap the board was built with.
+🔄 A Chat Session Board Survives An Update: update and rescan keep your groups instead of rebuilding over them.
+🔄 Chat Cards Say What They Are: a tool step names the tool it ran, a chat job no longer borrows the archive wording, and every job badge carries its own phase.
+🔄 Explorer Indexing Asks For The Workspace: reading a project asks for the folder before it indexes it.
+🔄 Two Projects Copy At Once: project chat migration no longer blocks other projects behind one slow first read.
+🔄 Session History Opens Faster: the workspace list is read from a saved index instead of walking every workspace on each request.
+
+🐛 Bug Fixes
+🐛 The Model Manager Lists A Configured Model: a model left out of the provider's model list now has its own row, once, shown as unavailable.
+🐛 Model Discovery Finds The Port The Server Uses: discovery checked a saved port while the server ran on another, so a family of models was missing. It now resolves the port first and rewrites the saved endpoints with it.
+🐛 A Model Seen Under Two Providers Is Listed Once: the duplicate is gone, pinning a model twice cannot list it twice, and promoting a discovered model reaches the request instead of stopping at the list.
+🐛 A Model The Provider Does Not Serve Is Held: one refused link used to be retried on every call of the turn. The binding is now held for 15 minutes, and the fallback notice names the memory, reviewer and judge chains when no link answered.
+🐛 Health Cards Follow The Live Quota Ledger: the quota pause and tip rows froze after their first read and now update.
+🐛 Process Documents Stays In The Menu: the row disappeared when the Library was opened from the rail without an agent. It is now listed in every scope and disabled with the reason where it cannot run.
+🐛 A Chat Store With Only Messages Now Migrates: the migration stopped before it reached those stores, so a kept message was rolled back. Both now work.
+🐛 A Stale Refusal Is Dropped: a server that stopped answering no longer refuses a tool that works.
+🐛 A Reviewer Fail Stays Visible: it is no longer cleared on the ship path that shows the answer.
+🐛 A Discovered Tool Stays In Its Conversation: the record is scoped to the conversation the turn belongs to instead of one shared bucket.
+🐛 Two Things With The Same Name Are Told Apart: the question names the candidates before the answer.
+🐛 An Undecided Approval Stays On Screen: a bulk answer that was refused for one row no longer clears the whole dialog, and the row keeps the name you were asked about.
+🐛 Definition Lookup Finds The Definition: the lookup no longer answers with the wider search result.
+🐛 An I Ching Reading That Never Ran Is Refused: a draw that returned nothing is no longer published as a reading, and the owed draw stays available for one more turn.
+🐛 Labels You Can Read: the Open menu icons render, the nameless global agent is called System Agent instead of its raw id, and folder library titles and MCP server names are no longer blank.
+🐛 A Failed Market Fetch Names The Route And The Block: the notice says which address answered and what blocked it instead of a bare refusal.
+🐛 The Window Map's Apply Button Hides With The Window Controls
+
+🛡️ Security & Stability
+🛡️ Circuit Rotation Works On A Tor Browser Install: rotation now completes the cookie handshake that control port offers, so the switch is no longer silent. The control port the app will use is shown, and a fetch is refused with that reason instead of failing without one.
+🛡️ A Tool Checks Its Arguments Before It Asks For Approval: a tool missing one free text argument is deferred and asked again on the next turn instead of being called with a guess.
+🛡️ The Explorer Folder Confirmation Is A Switch In The Agent Card: it used to need a config file edit, and asking first stays the default.
+🛡️ Replay Is Limited: a discovered tool from an older turn is not replayed, edit and collection starts refuse replay, and every tool is annotated for whether a repeat is safe.
+
+📅 29.11.26 - Version 1.1.20
+
+🆕 New Features
+🆕 Open Windows As A Source: Open windows is now a source beside folders and archives. It reads the visible windows into cards, classifies and groups them on the canvas, and writes the finished arrangement back to the real desktop. A card can bring its window to the front or close it, the layout controls work on the window board, and a saved windows session reopens from history. The board keeps its own cache entry, so a window drag cannot merge folder icons into it.
+🆕 Desktop Boards On Linux: desktop icon management now goes through one platform seam instead of calling the Windows API directly. GNOME with Desktop Icons NG and XFCE can read and write the desktop, and a host without a supported backend reports read-only with the reason instead of opening an empty board. Apply uses the same capability report, so it is disabled with that reason rather than failing after the click.
+🆕 Download Managed Models: the Model Manager can now fetch a managed catalog model without activating it. The row menu offers Download, Retry download and Cancel download, the name cell shows percent, transferred size and speed while the fetch runs, and Delete is disabled when the row has no file. A reload during a fetch picks the row up again.
+🆕 A Window Overview In The Tray: the tray menu can now open a Window Overview of the saved windows board. It reopens at its last position and size, stays above other windows, and keeps the whole board in view when resized. A double click on a card brings that real window to the front. Drag the background to move the overview, press Escape or use the close button to dismiss it, hide it to the tray and hover the tray icon to bring it back, or minimize it to the taskbar. The main app is still available from Show Main Window in the same menu.
+
+🔄 Improvements & Changes
+🔄 The Canvas Fits Window Cards: snap cells are sized from the largest window card, group frames are fitted around their members, and the desktop backdrop stays on the real work area instead of the larger snap grid. A frame that already contains its cards keeps its size.
+🔄 The Workspace Graph Sizes By Footprint: a window node uses its real width and height, an image or video uses its pixel area, and a plain file falls back to its bytes. Group hubs grow with their member count, the root stays above them, and hovering a window shows its app, process, state, size and monitor.
+🔄 A Chat Keeps The Folder It Resolved: the resolved work folder is saved separately from the chat store scope, so a later turn keeps reading the folder the turn found instead of falling back to the project store.
+🔄 A Document Turn Is Not Forced To Search The Web: a library or document turn no longer authors a web research angle that only the web wave can close, so a cover letter request finishes without a requirement nothing in the turn could satisfy.
+🔄 The Window Overview Follows The Canvas: when the canvas saves a change to the windows board, the overview repaints from the new board, including after a card drag, a group move, a group rename or a colour change. It does not poll in the background, and saving a desktop or workspace board leaves the overview untouched.
+🔄 The Window Overview Can Hide Window Titles: right click opens a menu that switches the cards between window titles and app names only, and the choice is kept for the next time you open it.
+🔄 Window Positions Can Be Recaptured: the Update control on the windows board now offers Recapture and Update. Recapture refreshes every window position while keeping the saved groups and categories, and adds any new window to Uncategorized. Update regroups the visible windows with the saved categories.
+🔄 Apply And Recapture Use The Latest Board: a group or card moved just before either action is saved first, so the layout is taken from the arrangement you see instead of the last saved one.
+🔄 A Group Moved In The Window Overview Follows On The Canvas: the canvas takes the saved position directly, so it does not reload or move the camera.
+
+🐛 Bug Fixes
+🐛 Classification No Longer Grows The Taxonomy: the consolidation prompt no longer tells a small model to return twelve findings unchanged, so it cannot append short aliases and open review with more categories than discovery found. The coverage guard and its retry stay in place.
+🐛 The Configured Batch Size Reaches Both Phases: fixed taxonomy sorting now reads the folder key as well as the files key, and a small collection runs discovery and execution as two separate steps, so the configured size is used instead of a silent fifteen.
+🐛 A Project Card Chat Reads The Project Code: a project card chat treats its folder as the chat store scope, not the agent work path. A codebase audit now reads the project folder instead of failing on the app's private project store.
+🐛 An App Audit Reads The App: an audit of Aicono now routes to the codebase, while a document, policy, quarterly report or documentation audit stays with its document and does not arm a codebase turn.
+🐛 A Named Document Is Read Before Semantic Search: a request that names a cover letter or CV now loads those documents directly before the semantic lookup, so the named file is read instead of being buried under unrelated chunks.
+🐛 A Discovery Does Not Reuse Another Turn: the discovery breaker now keys on the active turn instead of the tool round, so a later question no longer adopts an answer from an earlier round.
+🐛 The Window Overview Is Never Captured: Open windows and Apply now ignore the Window Overview itself, including a card saved by an earlier version, so applying a layout can no longer move the overview window.
+
+🛡️ Security & Stability
+🛡️ A Window Action Checks Its Handle: focusing or closing a card requires the captured window key and handle, and an elevated window cannot be closed from the canvas, so a stale card does not act on the wrong window.
+🛡️ Apply Refuses Unsupported Hosts Cleanly: an unsupported desktop reports read-only before the click, and the apply route returns the backend's own reason instead of writing to a host that cannot place icons.
+🛡️ The Window Overview Only Reads The Board: opening the overview reads the saved windows board without a rescan or a capture, so it cannot rewrite the layout that Apply or the canvas depends on.
+
+📅 28.11.26 - Version 1.1.19
+
+🔒 Security & Stability
+🔒 A Download Waits For Its Own Edition: a request to fetch a build now waits for the run of the same edition instead of taking whichever run finished last, and the result is checked against the display name and version it claims before it is used.
+
+📅 27.11.26 - Version 1.1.18
+
+🆕 New Features
+🆕 An Agent Permissions Card On The Advanced Tab: the Manage Agent Advanced tab now shows what an agent may do without asking, from its autonomy level and per tool overrides to its saved allow and deny rules and the effective verdict for each tool. Rules can be added, edited and removed there, and older rules without an owner can be removed but not changed.
+🆕 Grouping Can Start The Managed Server It Needs: when a grouping run reports that the managed model server is stopped, the notice now offers a button to start it, so the run can be retried without leaving the canvas.
+
+🔄 Improvements & Changes
+🔄 An Empty Desktop Board Says So: opening the desktop workspace before a board has loaded no longer leaves a blank canvas with live controls. The tab now says that nothing is loaded yet, offers the desktop source in the Open menu, hides Organize until a board is there, and offers a retry when a load does not start.
+🔄 A Desktop Run Reports The Items It Just Saved: a finished run now reads the saved desktop board and counts it, so the result reports the items it placed instead of zero.
+🔄 Cards A Build Hides Are No Longer Requested: health cards that a build does not display, and the embedding pane it does not offer, no longer fetch their data in the background. Each request now follows what is on screen, so a card that is not there costs nothing.
+🔄 A Late Build Identity Still Gates The Cards: if the build identity becomes known after the health dashboard opened, the reload follows it, so hidden cards stay unrequested instead of being fetched by the next refresh.
+🔄 Grouping Runs Report Their Progress: long grouping runs now show batch counts up to ten, report how far they have got and reserve room for the answer, so a run that takes minutes looks alive instead of stuck and long reasoning no longer leaves the categories empty.
+🔄 Grouping Failures Name The Stage That Failed: when a managed request cannot be sent, the notice now says what was sent and names the stage that failed, so the fallback guidance points at the step that actually stopped.
+🔄 Vision Follows The Bound Model: the separate vision toggle is gone, and the model bound to vision is now resolved exactly before a request, so the answer uses the model you assigned.
+🔄 Every Reasoning Off Spelling Works: the setting now accepts all the ways it can be written, so a turn no longer ignores it because of a spelling difference.
+🔄 Desktop Group Frames Keep Their Distance: frames on the desktop board are now packed inside the work area with space between them, so a nearly full board no longer draws frames over each other.
+🔄 Your Writing Style Rules Are Kept: a standing style preference is now found even when it is older than the newest ten stored preferences, and a rule you restate is saved even when the model answers in prose, so writing follows the rule you set.
+🔄 Agent Chats Open The Right Store: one resolver now decides which folder owns an agent's chat store, and project chat sync checks ownership and store identity before it writes, so a board project no longer opens against an unrelated workspace folder.
+🔄 Listing A Folder Reads Its Files: asking to list the files in a folder now calls the folder listing even when the request also reads like a document question.
+🔄 Large Memory Sets Are Checked For Contradictions: the background check now covers a full selected memory set instead of timing out on the first hundred or so entries, so contradictions in the rest are no longer missed.
+
+🐛 Bug Fixes
+🐛 A Fixed Category List Keeps Event Text Whole: a fixed list of categories no longer splits event text on delimiter characters, so labels stay as they were written.
+🐛 A Pasted Letter Keeps Its Own Scope: a short quoted email with a typed lead, greeting and signoff is now recognized, so the letter body is read as pasted text instead of reaching argument matching. The writer reports paste scope from the original message and retries a low scored refusal once with the turn's own evidence before withholding the draft.
+🐛 A Failed Archive Import Says Why: an archive failure no longer offers review or stop actions that cannot work, so the notice explains what happened instead of leaving buttons that do nothing.
+
+🛡️ Security & Stability
+🛡️ Grouping Errors Do Not Expose Server Details: a saved grouping error now rewrites relative request addresses to host and port and strips secrets, so stored errors cannot carry an endpoint credential.
+🛡️ The Managed Server Is Probed Once: grouping routes share one check that probes the resolved managed endpoint and rejects unknown layouts, so a stopped server is reported before a run starts instead of failing part way through.
+
+📅 24.11.26 - Version 1.1.17
+
+🆕 New Features
+🆕 Agent Sync Constellation: link agents into one constellation with an anchor and its members, then keep their memories, documents and chat sessions in sync. The System Agent and every project agent are listed automatically, and a workspace agent is added once you point at its folder. Each link chooses whether it carries memory, documents, chats, or any combination, and which way it goes: push to the members, pull into the anchor, or both. Run it by hand with Run now or Dry run, or let it run on its own every 5 minutes, every 15 minutes, every hour, every 6 hours, or once a day. The schedule keeps running while Sorana is open, so closing the window does not stop it. The 3D view shows every constellation, opens a link's settings when you select it, and lets you relink a workspace that moved.
+
+🔄 Improvements & Changes
+🔄 Deep Answers Keep Their Full Reading Time: a long answer about your code could be cut off after 75 seconds and then retried, so a turn that needed more time took far longer than it should. The final answer step now gets its full 120 second window on the first attempt, so a slow answer is no longer cut off early.
+🔄 Long Turns Get Their Full Time And One Retry: the final answer is now attempted at most twice instead of four times, so a stalled turn no longer spends nearly six minutes retrying the same call. A turn's own time allowance now reaches the safety limit that stops it, so a turn with time left is no longer cancelled early, and a reloaded chat picks up the turn it already saved instead of showing it as unanswered.
+🔄 A Code Answer Keeps Every File It Read: on a long code investigation the summary could drop the files read last, so the answer reported something as missing that had already been found. The summary now holds more content, and the files read last are kept instead of being dropped when it fills up.
+🔄 Memory Extraction Retries Instead Of Losing The Turn: after an answer, the app reads it for memories to store. When the model answered with plain prose instead of the structured reply it was asked for, that pass stopped and nothing was kept. It now retries the part you wrote yourself, so a formatting slip no longer costs the memory.
+🔄 A Named Document Stays In The Answer: when you ask about a document by name, a second library lookup in the same turn can no longer replace it with an unrelated document. The named document stays in play alongside anything else that was found, so the answer stays anchored to the file you asked about.
+🔄 The Vision And Scan Buttons Look Normal Again: the Upload with Vision and Scan Files/Folders buttons kept the tinted look of a selected control even when the pointer was elsewhere. Both now share the same resting and hover style as the other document tools, so neither looks permanently active.
+
+🐛 Bug Fixes
+🐛 A Reply No Longer Opens With A Sliced Thought: some answers began with a cut off piece of the model's thinking before the real reply. That fragment is now removed, including when the thinking text ends with a newline or formatting, and the punctuation it carried is cleaned up, while a genuine repeated sentence is still left untouched.
+🐛 A Long Turn Is No Longer Refused For Spend It Did Not Use: every model call was counted twice, so a turn could be refused for spending twice what it really had, and the final answer was never written. Each call is now counted once, so the answer is written and the spend reflects what the turn actually used.
+
+📅 23.11.26 - Version 1.1.16
+
+🐛 Bug Fixes
+🐛 Answer Verdict Ignores Generated Blocks: appended citation and coverage blocks are no longer counted as the answer, style instructions are no longer turned into coverage dimensions, path labels follow a plain language request, malformed verdict replies no longer become a score, and a refusal notice no longer replaces the turn quality while the withheld draft is re-scored and sealed.
+
+📅 22.11.26 - Version 1.1.15
+
+🆕 New Features
+🆕 Import Apple Music, YouTube Music And Last.fm History: music archives from Apple Music, YouTube Music and Last.fm can now be imported alongside Spotify and ListenBrainz, with artist details and history stored in the shared music history store.
+🆕 Remote Git Scans With A Stop Control: a Git workspace can now be scanned from a remote URL, with a stop control to cancel a running scan, and imported repositories cached for grouping.
+🆕 Logs As Event Kind Boards: local and platform logs are read as event kind boards, with a dialog to choose the log source and its presets.
+🆕 Token Efficient Tool Loading: tools are loaded on demand by domain, reducing prompt size, with a per agent manifest only toggle.
+🆕 Saved Board Rescan And Removal: saved boards can be rescanned or removed, with a session history dialog.
+🆕 Grouping Run Tracing: grouping runs are traced end to end, with a trace window and readable labels.
+🆕 Tor network support: every outbound call follows a routing policy you control. Choose direct, Tor or block for each category, add host rules that override by pattern, and the health check verifies the circuit before it reports OK.
+
+🔄 Improvements & Changes
+🔄 Session Canvas Restored On Reopen: a saved session canvas reopens with its last view, and every board camera is persisted.
+🔄 Git Boards Repaired: managed Git boards stay in the app data cache, and all grouping runs are traced.
+
+🐛 Bug Fixes
+🐛 Truncated Event Labels Stay Unique: truncated event labels no longer collide.
+🐛 Platform Log Readers Repaired: Windows, journald and macOS log readers are fixed and all presets are exposed.
+
+📅 21.11.26 - Version 1.1.14
+
+🆕 New Features
+🆕 Images In, Text Out: chat images and Library images are now analyzed at ingest and stored as text in the existing RAG store, with session scoped chat images and agent scoped Library images. The Library picker accepts several files at once, continues after a single file fails, and follows the live vision availability probe.
+🆕 Layers Nest Without A Limit: layers now nest to any depth with one shared order across the Open menu and Manage layers, and the root is a separate read-only row. Folder registration parents under the layer holding the viewed folder, and root opening, frame centering, history, and agent hints follow the active layer. A scope chooser filters Composition, the root, or any single layer, and a combined composition graph namespaces same named groups per layer and links groups that share a physical folder.
+🆕 Composition Frames You Can Edit And Resize: agent cards are rendered as project cards inside composition frames, whole groups and cards can be moved within a frame and each move is saved to that frame folder's own layout. Frames remember an optional width and height, and right, bottom and corner grips appear on hover to resize them.
+🆕 Folder Names On Composition Links: the linked folder is named on canvas connectors and composition graph links, as a pill with a hover tooltip on the canvas and a tooltip plus a camera scaled chip at the midpoint in the graph.
+🆕 A Dedicated Grouping Role: classification and file grouping now use their own role, falling back to the quick role when empty, with concurrency, adapter fallback, failure chains and notices routed through it. The role appears in Model Manager assignment, pin order, backup, and bulk assign and backup.
+
+🔄 Improvements & Changes
+🔄 Deeper Zoom, Smaller Cards: the manual canvas zoom floor drops to one percent to match the composition floor, and agent card floors taper below the reference so cards shrink with deep zoom out instead of staying at a fixed screen size.
+🔄 Artist Chips Open The Sidebar: workspace graph artist chips now open the sidebar on the first click, take their group color when selected, and the sidebar reads the full local Spotify and ListenBrainz history instead of contradicting the archive counts.
+
+🛡️ Security & Stability
+🛡️ Logins Stay Signed In: token renewal now runs on a background thread at a thirty second interval, so a long session is no longer interrupted.
+
+📅 20.11.26 - Version 1.1.13
+
+🐛 Bug Fixes
+🐛 A Finished Answer Survives A Long Turn: a turn that completed just as the watchdog deadline arrived could be cancelled and replaced by a short notice instead of its full answer. The finished answer is now kept when delivery was marked, and a stopped turn reports that it was cancelled after delivery rather than simply cancelled.
+🐛 Limitation Notices Stand On Their Own: publication limitations are now published as their own messages in the transcript instead of being folded into the answer.
+🐛 Reasoning Tails No Longer Leak Into The Answer: leading reasoning text is separated from the answer so it does not appear in the delivered reply.
+
+🔄 Improvements & Changes
+🔄 Replayed Rounds Keep Their Reasoning: continuing a conversation from history no longer fails when a round carried reasoning, because the stored reasoning is carried through.
+🔄 Heuristic Entry File Tightened: a bare domain is no longer treated as a file to open.
+
+📅 19.11.26 - Version 1.1.12
+
+🆕 New Features
+🆕 Open A Music Archive Like A Folder: a music export folder now opens through Open Workspace and behaves like any other folder. A Spotify export arrives as a grouped artist board, and a ListenBrainz history archive opens from its folder the same way. The grouped board belongs to that folder, so you can drag it, edit it and open it again next time. Importing reads the zips where they are and keeps every artist, not only the first sample.
+🆕 Review The Categories Before Grouping: an archive import now pauses after discovery, so you can compare the consolidated categories with the original findings, rename a few, drop what does not belong, and only then run the grouping. The review survives a closed window or a restart.
+🆕 Ask About Your Spotify History: your Spotify export now becomes a listening history of its own, answered from the archive itself with no account to connect. Ask for your top artists, tracks or albums in a period, artists you have not played for a long time, recent plays, listening and skip statistics, a search across your plays, or how much of the export is covered. Opening a Spotify archive imports the history alongside the grouping.
+🆕 Choose Rebuild Or Update When A Folder Is Already In Use: opening an archive into a folder that already holds a music board now asks whether to rebuild it from scratch or update it, and an Update keeps the names you reviewed.
+
+🔄 Improvements & Changes
+🔄 A Group Move Survives The Close: a group moved on the board is saved even when the pointer is released outside the board or the window is closed straight after. Every artist that belongs to the group moves with it, so none is left behind, and a frame you resized keeps its size after reopening.
+🔄 A Rebuild Starts Clean: a fresh rebuild now shows a blank board until its own grouping finishes instead of briefly drawing the old layout, and a newer rebuild replaces an older one that is still running. Update is offered only when no rebuild is live.
+🔄 Group Frames Stop Overlapping: on a nearly full board the group frames were placed by curve order and drew over each other. A fresh rebuild now packs them so they do not overlap, while frames you resized and agent cards stay where you put them.
+🔄 Genre Names Stay Together: five and six word genre labels such as Classic Rock & Folk Rock are kept instead of being folded into Uncategorized.
+🔄 Archive Progress Stays In The Canvas: importing an archive no longer replaces the board before the grouping exists; the work reports itself in a small note inside the current canvas and the board appears when it is ready.
+🔄 Editing An Archive Board Keeps Its Artists: the artists on an archive board come from the export rather than from files on disk, so a drag and a reload no longer save an empty board.
+🔄 Rebuild And Update Re-Read The Archives: on an archive folder those two actions now import the archives again instead of scanning the folder, which only contains the zip files.
+🔄 A Guessed Tool Stays A Guess: a match found by the fallback matcher now ranks below a learned intent and no longer becomes an explicit request, so a generic word in a sentence is much less likely to arm an optional tool. The listening phrases carry their domain now too.
+
+🐛 Bug Fixes
+🐛 A Generic Word No Longer Arms A Listening Tool: a job application sentence that ended "then total silence" started a ListenBrainz tool because of the single word total, and the turn then stopped with an apology for a tool that never ran. A guess now falls through to the ordinary answer, and the actionable message is shown instead of the apology.
+🐛 An Archive Cannot Land On A File Board: opening an archive into a folder that already has a file board gave no explanation and left you stuck. It now says Sorana keeps one board per folder, and asks you to use an empty folder for the archive.
+🐛 A Rebuild Shows Its Own Result: a rebuild could report the previous layout as ready and jump to the old board while the new grouping was still running. It now waits for its own run and ignores a result from an older one.
+🐛 Archive Artists No Longer Stick To The Wrong Group: an artist with a missing group could stay outside its frame when a group moved. The whole group now moves together.
+🐛 An Archive Import Keeps Every Artist: an import stored only the top discovery sample, so later categories could not cover the rest. Every unique artist is stored, while the model still reviews a bounded sample.
+
+
+📅 18.11.26 - Version 1.1.11
+
+🆕 New Features
+🆕 Move Between Your Prompts: the chat now has a rail of dashes down its right edge, one for each prompt. Hover a dash to read the prompt, click it to jump there, or use Alt+Up and Alt+Down to step through the conversation.
+🆕 Read A Document Inside The Library: double-click a document in the Document Manager to open its text. The context menu now separates Show Content from View Details, and a very long preview says when it was cut.
+🆕 Find A Definition And Where It Is Used: code questions can look up where a symbol is defined and where it is used, and one search can cover more than one project root.
+
+🔄 Improvements & Changes
+🔄 A Rail That Stays Out Of The Way: compact centered spacing is the default, with the proportional view still available. Auto-hide collapses the rail to a thin strip until the pointer enters it or keyboard focus reaches it, so the scrollbar sits near the right edge. The eye at the top of the rail and the Agent Advanced tab both control it.
+🔄 Chat And Notes Search Share One Field: both sidebars now offer the same clear button and a list of the last 20 committed searches, kept separately for each sidebar. A search is remembered when you press Enter, open a result, or pick it from the list.
+🔄 The Memory Structure Is Compact And Counted: the tall diagram is now a two row strip with the formula, the four examples and the scope badges, plus an explain toggle, so the form opens with its fields in view. A Structure button opens counts by entity type, category and scope, taken from the same table, so the numbers cannot disagree.
+🔄 A Memory Graph You Can Read: the memory balls around you now carry their own chips at every zoom, a selected memory shows its full details, every category you carry is visible, and agent written skills, profile knowledge and ordinary skills each have their own colour. The layout gives the nodes more room, and large clusters are drawn as tetrahedra so the hubs stand out from ordinary memories. The pane also stops repeating the window title.
+🔄 Your Own Words Outrank Guesses: when the search adds related words to a code question, those words no longer push the file you named out of the top results.
+🔄 A Repeated Code Search Answers Sooner: a repeated search is answered from its saved result before the slow step that adds related words, so the same question does not pay that step twice.
+
+🐛 Bug Fixes
+🐛 The Memory Graph Shows The Right Hubs: your own profile no longer appears tied to skills written by the agent, every category you carry is shown instead of only the most common one, a company with only a few memories is no longer drawn as a large hub, and an old saved arrangement no longer hides the new spacing.
+🐛 Chat Search Finds Exactly What You Typed: "%" and "_" in a chat search are now treated as text, so a search for "50%" no longer returns every chat containing "50". A row whose only match is the title or summary now says so instead of opening a conversation with no matches.
+🐛 Document Previews No Longer Repeat Themselves: the preview joined the saved pieces with their overlap, so the same paragraph appeared twice at every seam and sentences broke in the middle. It now reads the original file when it is still there, keeps its paragraphs, and stitches the saved pieces without duplicates when the file has moved. The reader shows normal prose instead of a small monospace block.
+🐛 A Code Pattern Is Searched As Written: a regular expression or literal pattern is no longer rewritten into a different query. The search uses the pattern you supplied, and an invalid pattern reports an error instead of quietly returning an answer from a different search.
+🐛 A Search After An Edit Sees The Edit: a successful write now discards the saved search result for that project, so edit then search no longer returns the answer from before the edit.
+🐛 A Search Keeps Its Evidence When The Fast Engine Cannot Run: when the fast search engine is unavailable, the search now applies the same file rules and size limit, and a timeout that found matches returns them instead of an empty failure.
+
+🛡️ Security & Stability
+🛡️ One Chat Cannot Stop Another: switching models no longer stops an answer already running in another chat, and a timeout in one chat cannot cancel a different chat. A model switch now waits for running answers to finish.
+
+
+📅 17.11.26 - Version 1.1.10
+
+🆕 New Features
+🆕 Report A Bug From Inside The App: a Report A bug button on the top bar opens a dialog with four ways to send it — an anonymous report, a prefilled GitHub issue, copy-to-clipboard and Discord — and attaches the recent log diagnostics so the report arrives with the evidence.
+🆕 Open Every Chat From The Agent Manager: the Manage Agent Chats tab now lists every chat with its message and compaction counts. Double-click one to read its transcript in a viewer, select several to compact them behind a single confirmation, and delete a chat from its row menu.
+🆕 The Plan Starts With The Evidence: a deep question about your code now reaches the explorer before any tools are planned, so the plan is built from what was actually found instead of a guess, and a turn that has not yet decided on a tool is narrowed down to a few likely candidates first.
+
+🔄 Improvements & Changes
+🔄 Codebase Search Reads What It Finds: a search that names the right files now opens the top hit instead of only listing it, keeps the searched file paths through trimming, ranks your own code above bundled libraries and site templates, and survives very large trees.
+🔄 Search Questions Name Their Domain: a codebase question about mail, the web stack or backup tools now says which domain it belongs to, and the mail evidence is found on every run.
+🔄 Named Documents Are Asked For By Name: asking for a document by name now reads that document directly instead of scoring everything against the request and missing it. The document library stays in the loop, an opened document survives the prompt trim, and letter versions load when a comparison asks for them.
+🔄 Your Pasted Words No Longer Trigger Mail Tools: a letter pasted into the chat is read as pasted text rather than reaching for the mail tools, vocabulary gaps in German and Polish are closed, and a filler word no longer counts as a match.
+🔄 Requests Reach The Right Tool: "list my unread emails" now goes to the list tool, "check online" reaches the web gate while "check the online shop" stays out of it, and a request is routed to a tool that can actually run it.
+🔄 A Broken Tool No Longer Takes Down Its Whole Server: when one tool of a server refuses or fails, only that tool is refused — the rest of the server keeps working, and a refused tool is not offered to the model as if it had run.
+🔄 The Answer Gets The Room First: the memory share of a turn is now taken after the answer's own reserve, so the answer is not crowded out; it is smaller on document-backed turns and the library is measured per document.
+🔄 The Memory Graph Fits Its Pane: the graph now sizes itself to the pane it lives in, and narrow tables scroll instead of overflowing.
+🔄 Reasoning Effort Belongs To The Model Manager: the reasoning effort level you choose in the Model Manager is now the level the provider receives, instead of being decided elsewhere along the way.
+🔄 A Refused Call Costs Nothing: a call the policy refuses no longer consumes the turn's allowance, so one refusal no longer starves everything that follows, and a withheld answer stays withheld.
+🔄 A Role's Model Endpoint Heals: when the managed backend behind a role changes, that role's model endpoint now recovers on its own instead of keeping the old address.
+
+🐛 Bug Fixes
+🐛 Calendar Writes Stick And Recur Yearly: a calendar entry written from a read-only planner call is no longer replaced away, calendar writes wait their turn instead of being cut off, and yearly recurrence now carries through.
+🐛 File Icons Are Back: the file icons disappeared from the canvas; they are restored.
+🐛 A Time Or Status Payload Is Not A Search Lead: a raw time or status payload in a document no longer becomes the top search result and drags the search away from the real content.
+🐛 A Drafting Turn Keeps Its Library And Names Its Attachment: a turn that is still drafting now keeps its document library and says which attachment it used, instead of losing both.
+🐛 Code Questions Get Answers, Not Refusals: a question about code was answered with a refusal even though the answer was available; it now returns the answer.
+🐛 A Cancelled Notice Belongs To Its Own Turn: a "stopped" notice could surface under a retried turn that never stopped. The notice is now bound to the turn that produced it.
+🐛 One Provider's Thinking Survives The Draw Round: a provider whose thinking content arrives after the draw round now keeps it, instead of returning an empty reply.
+🐛 A Late Answer Is Collected Before Scoring: an answer landing just after the deadline is now collected and scored instead of being cancelled and re-requested.
+🐛 The Oracle's Question Actually Arrives: a truncated round no longer has to re-ask its question, and output produced after the cut-off is kept for the answer.
+
+
+📅 14.11.26 - Version 1.1.9
+
+🆕 New Features
+🆕 Arrange Your Desktop From The Desktop Tab: the Update and Rebuild buttons on the Desktop tab now start a real run, so the desktop can be sorted into categories from there, and a finished run draws its groups on the desktop board.
+🆕 A Folder And The Desktop Keep Their Own Grouping: the two boards used to share one saved grouping, so a desktop scan deleted a folder's categories and the next desktop update was forced into a full rebuild. Each board now keeps its own, and opening one leaves the other as it was.
+🆕 The Toolbar Says What The Board Holds: both toolbars show the item and group counts beside the path, for the board you are looking at, in the workspace toolbar just after the folder path and in the desktop toolbar after Organize Desktop.
+🆕 A 3D Graph Of Your Workspace: a new graph window draws a grouped folder as a 3D scene, with one hub per category and files and folders shaded from their hub. It reads the saved grouping and never moves anything on the board. A text and category filter dims what does not match, size, runtime and age filters reshape the scene, and an inspector opens for the item you click.
+🆕 A 3D Graph Of Agent Memory: memories are drawn as a 3D graph whose links show where each one came from, with filters that are remembered, memories you can pin, and the usual actions: read, edit, delete, and move a memory to another agent.
+🆕 Sync Between Your Own Agents: documents, memories and chats can now be synced from one agent to another, not only into the System Library. Chats have their own window showing both sides, and syncing the same chats again adds only what the target is missing instead of duplicating a conversation.
+
+🔄 Improvements & Changes
+🔄 The Background Note Says It Once: a grouping run used to read "Analyzing folder in the background", then "Analyzing folder contents...", then "Analyzing 7 items". The headline stays because it says the work runs detached, and the middle line is gone.
+🔄 Long Rebuilds Show Where They Are: the note now carries the batch ("Batch 2/3"), the item count and how long the run has been going ("2m 05s"), so a rebuild that takes minutes looks alive instead of stuck.
+🔄 Counts Follow A Drop And A Return: the toolbar counts update after a drop and after a finished run, and they are re-read when you come back to the window, so a change made while the app was in the background shows up.
+🔄 The Background Jobs Card Names The Run: it now has a last grouping row for the folder and one for the desktop, each naming the mode the run really took, Update or Rebuild, instead of the button that started it.
+🔄 A Working Run Is No Longer Called Failed: one empty batch pinned the grouping pill to "Analysis failed" for the rest of a run that was still working. The verdict now comes from the run itself.
+🔄 Cancelling A Grouping Really Stops It: a cancelled run used to keep going until it ran out of steps, then came back with no groups at all. It now ends as soon as you cancel.
+🔄 Grouping Survives A Long Reply: a batch that hits the reply length limit is retried in smaller pieces, only for the items still missing, and what is left after three attempts lands in Uncategorized instead of disappearing. The allowance for a grouping round now leaves room for the answer after the model's own reasoning, so long reasoning no longer returns empty categories.
+🔄 An Update With Nothing Saved Asks First: updating a folder that has no saved grouping used to become a full rebuild without asking. The proposed categories now go through the review step, where you can rename or drop them.
+🔄 Workspace Graph Works On Linux: the Age filter now uses modification time when creation time is unavailable, so the control is no longer hidden on Linux.
+🔄 Workspace Graph Node Shapes Vary By Topology: nodes in the 3D workspace graph now vary in shape by topology, alongside workspace intel and the selection inspector.
+🔄 A Board Survives A Missing Layout File: a folder whose layout file can no longer be read (a disconnected drive or a permission change) now shows its board from the saved cache instead of staying blank, and each board's counts are shown in the corner of its canvas.
+🔄 A Compact Workspace Graph Header: the window chrome already names the graph, so the body header shows only the folder path, and the filter band is capped at two rows and scrolls, so a long list of group chips cannot push the graph down.
+
+🐛 Bug Fixes
+🐛 Counts For A Workspace You Had Closed: after unloading a workspace, or after restarting the app, the toolbar still showed the last folder's counts beside "No folder loaded". The line now shows nothing unless a folder is open and the saved grouping belongs to that folder.
+🐛 An Answer Was Lost To A Leftover Approval Request: a turn that had already produced its answer could return nothing, because an approval request from an earlier batch was still in the record. A delivered answer is now published, and the request stays answerable.
+🐛 A Ghost Icon On A Fresh Workspace: a saved icon whose file had since been deleted stayed on the board, and icons waiting for their first grouping were drawn stacked at the top left. Cached items whose path no longer exists are dropped, and waiting icons stay hidden until the grouping arrives.
+🐛 A Fresh Install No Longer Judges Itself: on a brand new install the judge auto-selection treated a placeholder API key as configured, so every turn was graded by a provider returning 401 and the producer ended up grading its own answer with "SCORE: 1", which was then published as a verdict and replaced the answer with "I couldn't generate a response." Eligibility now uses the real credential rule, an unassigned judge or reviewer follows the primary binding instead of the quick slot, and the shipped config binds every text role to the default model. A refused answer now states why it refused and keeps the draft, so "show it anyway" returns it unedited.
+🐛 A Self-Grade No Longer Counts As A Verdict: when no judge or reviewer role is configured, the producer grading its own answer is now logged and reported as unmeasured, so the quality floor stays advisory instead of turning a "SCORE: 1" into a verdict against the text. A configured judge's score keeps its authority.
+🐛 A Fresh Install No Longer Stalls On The Splash: on a cold backend the setup worker was never kicked because the kick was gated on the first status attempt, which always fails before the port accepts, so the app sat at "Loading configuration..." with a healthy but idle backend. An idle answer now kicks the worker whichever poll delivered it, a refused kick is logged, and every answer routes through a single status reader sharing the five-miss budget, with an idle watcher that writes a warning to the boot log when a worker never takes.
+
+🛡️ Security & Stability
+🛡️ The System Library Is Never A Sync Target: the sync buttons are hidden where the target would be the shared library, and a window opened by address refuses that scope too, so the shared library cannot take or hand out data by accident.
+
+
+📅 13.11.26 - Version 1.1.8
+
+🐛 Bug Fixes
+🐛 The Model Manager Was Empty On Linux: the installed Linux app opened the Model Manager with no models at all while chat still worked, because a missing import broke the model list only on that platform; the list now loads everywhere.
+🐛 The Linux App Could Not Start: the Linux install could give up before its backend came up, because a bundled component it ships with was an outdated copy; the copy is now verified and refreshed before packaging.
+🐛 A Huge Folder Froze The Canvas: grouping a folder of about two thousand icons left the board placing nothing while the app kept answering, because the spacing reserved for the groups consumed nearly every cell and the layout then searched for a free one without end; the spacing now stays inside what is left, and a full board is reported instead of spinning.
+🐛 Icons Left Without Their Group Frame: an icon could keep the name of a group that was no longer on the board, so no frame was drawn around it and it looked loose; icon membership is now reconciled with the groups actually present.
+🐛 Category Names Taken From Reasoning Text: when a rebuild returned no names the app took them from the model's reasoning instead, so a numbered line of thought could become a category; that fallback is now off, a name that is too long, too wordy or that starts with a numbered line is replaced with a plain default, and the names you have already saved stay as they are.
+
+
+📅 12.11.26 - Version 1.1.7
+
+🆕 New Features
+🆕 Cards Anywhere You Put Them: cards on the Manage Agents Advanced tab and on the Health dashboard keep their own height and can be dragged anywhere instead of snapping into fixed slots, and every position is remembered the next time you open the app. In the Advanced tab the cards can also be reordered by dragging, and that order is saved too.
+🆕 Review The Categories Before A Folder Is Regrouped: rebuilding a folder's grouping now shows the proposed categories first, so you can rename or remove them and confirm before anything is rearranged.
+🆕 The Model Manager Remembers How You Arranged It: sort column, direction, grouped or flat layout, column widths and collapsed groups are stored, so a restart no longer resets the dialog.
+🆕 The Reported Active Model Is The One That Answers: when chat is bound to a different model than the local one the app manages, the health card and the model list now name the model that actually replies.
+🆕 Canvas File Actions: Copy To A Folder And ZIP The Selection: selecting files on the canvas now offers Copy to..., which copies them into a folder you pick and numbers the copies so nothing is overwritten, and Compress to ZIP, which zips the selection right beside it.
+🆕 Mindmap Zoom, Pan And Fit: the wheel zooms the map under the pointer, dragging pans it, and the header carries zoom out, the current percent, zoom in and Fit; the map opens fitted instead of oversized.
+🆕 Tiles Grow Under The Pointer: the tile under the mouse scales up a little so it is easier to hit.
+🆕 Group Titles That Fit: a narrow group no longer prints its title one letter per line; it shows in full, as one truncated line, or not at all, with the full name on hover.
+
+🔄 Improvements & Changes
+🔄 A Link In The Question Always Brings The Web Tools: a message containing a web address now always receives the fetching tools, so the answer can open the page instead of reporting that it cannot reach it.
+🔄 Long Turns Trim The Page That Filled The Window: when a turn runs past its token allowance, the largest fetched page is the one trimmed and trimming it really frees space, so small results are no longer cut while the page that used the room stays.
+🔄 Grouping Always Returns Categories: sorting and consolidation each have their own allowance, so a reply that only reasons can no longer consume the whole budget and leave empty categories or stop the app from starting.
+🔄 Sync Inside A Project Sees The System Library: the sync dialog no longer empties both panes for a project agent, so Pull has the system library to select from.
+🔄 The Tool Allowance Is Counted Once Per Round: a turn that calls several tools no longer reports its tools as used up right after a successful fetch.
+🔄 Tidier Internals: the model list routes and the Model Manager view state store each live in their own module again, so a change in one no longer touches the other.
+🔄 Grouping Shares Chat's Parallel Limit: grouping requests now take their parallel calls from the same allowance as chat, so they can no longer overrun the limit or crowd out the reviewer they share.
+
+🐛 Bug Fixes
+🐛 The Help Panel Failed Only In The Installed App: the help window could not load in the installed app because it read a file that the package does not include; it now reads the same live objects everywhere, so Help works everywhere.
+🐛 Deleted Chats Stay Deleted: a session you deleted could come back on the next launch, restored from the older store; the delete is now recorded so both imports skip it.
+🐛 Sorting Only Reordered Rows Inside A Group: sorting in the grouped model list now applies across all models, favorites keep their own section, and role models stay pinned in every sort order.
+🐛 A Greeting Was Scored Against Itself And Dropped: a short greeting was graded against the greeting itself and thrown away, so the reply you saw could be replaced by a fallback notice; greetings now skip that grading.
+🐛 A Briefing Lost Its Calendar Section: when the calendar lookup returned nothing the section vanished with no reason given; it now states the section and why it is empty.
+🐛 Failures Left Nothing In The Log: an API request that failed could close the window with no record anywhere; failures are now recorded with their address, status and duration.
+🐛 Canvas File Rows Failed Outside The Last Folder: Open File and the other rows failed outside the last scanned folder, double click did nothing, and delete took only one file; they now act on the path you click, delete takes the whole selection, and confirmations use the app's own dialogs.
+🐛 Mindmap Fell Back To Raw Text: when the layout produced broken geometry the whole window showed raw source; it now retries with a different layout and only shows the source if that fails too.
+🐛 Advanced Cards Stuck At One Column: the board measured its own column cap so it could never grow past one column, and drag only showed a grab cursor; columns now grow with the window and pointer drag works.
+🐛 A Text Limit Broke Searches: a limit passed as text failed the search and returned nothing; it is now coerced to a valid number.
+🐛 Fetched Pages Reported As Missing: a page that had been fetched could still be reported as not fetched, and a source could be called unreachable after a successful fetch; both now close correctly.
+
+🛡️ Security & Stability
+🛡️ One Write Permission Per Turn: the turn that asks to write a file gets exactly one round with the write tools instead of re-arming them on every round of the same turn.
+🛡️ Helper Windows No Longer Flash: background helpers start without opening a console window.
+🛡️ A Dead Start Cannot Retry Forever: when the backend does not come up the retry stops once its budget is spent and the failure is written to the log instead of looping behind the splash.
+
+📅 11.11.26 - Version 1.1.6
+
+🆕 New Features
+🆕 Conversations Reopen Where They Stopped: chat state is saved as the conversation goes, so a reopened app returns to the last exchange and an interrupted turn can be resumed.
+🆕 Memory Work On The Health Dashboard: the memory extraction that runs after an answer now shows as a job that moves from waiting to running to done, with what it produced.
+🆕 Login Renewed Before It Lapses: an expiring login token is now renewed shortly before it runs out, so a long session no longer ends because of a stale token.
+
+🔄 Improvements & Changes
+🔄 A Conversation Store With A Ceiling: saved chat history is capped at half a gigabyte and whole older conversations are cleared out before anything recent; the history on disk went from 2.8 GB to 381 MB.
+🔄 One Retry Rule Everywhere: every retry loop now asks the same rule before trying again, so a retry can no longer run after its budget was already spent.
+🔄 Delivered Answers Scored As Sent: the text actually delivered is now the text that gets measured, and the record says whether the quality floor had a score when it decided.
+🔄 Connector Failures Remembered By Cause: a failed connector records why it failed, retries once when the cause allows it, and no longer marks every other connector of its kind as unavailable.
+🔄 Older Chats Keep Their Links: sessions carried over from an earlier install are mirrored into the chat record, so their conversations stay attached after the upgrade.
+🔄 Tidier Internals: the tool contract text, the connector failure state and the claim support logic each live in their own module again, so a change in one no longer touches the others.
+
+🐛 Bug Fixes
+🐛 Health Card Missed Memory Writes: the dashboard showed one memory export from 08.11.26 while every turn since had written memories; each write is now recorded and appears in the card.
+🐛 Conversation Cleanup Could Be Switched Off: a stray marker file in the data folder silenced the old conversation cleanup without any sign in the app, which is how one store grew unchecked; the switch is gone and the cap cannot be turned off that way.
+🐛 Tool Names Resolved Inconsistently: an alias for a tool could come back spelled the way it was called rather than the way it is registered, so one tool looked like two.
+
+🛡️ Security & Stability
+🛡️ Two Saves No Longer Collide: two sessions saving at the same moment now wait their turn instead of failing a turn.
+🛡️ The Cap Is Checked Again Between Restarts: the store is measured while the app runs and trimmed again at the next start, so it cannot drift past its limit.
+
+📅 09.11.26 - Version 1.1.5
+
+🆕 New Features
+🆕 Movie and TV Lookups: A new help topic and catalog entry let you look up movies and TV shows.
+
+🔄 Improvements & Changes
+🔄 More Reliable Research Answers: Evidence handling during research was tightened, so answers are less likely to carry claims that were cut off or not fully grounded.
+🔄 Answer Quality Settled Before Delivery: Answer quality is settled before the reply is shown, and the final reply is kept at the end of a turn instead of being dropped.
+🔄 Clearer Run Details: When a run did not record a model name, the trace now shows which model was used.
+
+🐛 Bug Fixes
+🐛 Fallback Notices Scoped To The Conversation: A fallback notice no longer appears in the wrong conversation.
+🐛 Research Evidence Gaps Closed: Several cases where research evidence could be missed or miscounted were fixed, so research answers reflect what was actually found.
+
+📅 08.11.26 - Version 1.1.4
+
+🆕 New Features
+🆕 Publication Ledger & Daily Report: Chat answers now carry a publication ledger with append keys and a daily report, so what was published and when is tracked.
+🆕 Persistent Sessions Across API Calls: Sessions persist across API calls, keeping your conversation state intact.
+🆕 Multi-File Attach: Attach multiple files at once via the paperclip.
+🆕 Parallel Tool Execution: Tools can now run in parallel with per-agent configuration.
+🆕 Structured Citation Claims: Citation handling now uses structured claims for better token budget compliance.
+🆕 GDELT Code Vocabularies Shipped: The full set of GDELT code vocabularies now ships with the app.
+🆕 Approval Route & Dialog: Approvals now have a dedicated route and a dialog to answer them.
+
+🔄 Improvements & Changes
+🔄 Single Publication Transition: A delivered answer now goes through one publication transition.
+🔄 Judge Role & Chain Ledger: A judge role with a probe-aware chain ledger and per-agent judging.
+🔄 Tone Strength Grading: Claims are graded by tone strength against buckets.
+🔄 Failed Search Memory: A search that found nothing is remembered and surfaced to the next turn.
+🔄 Failed Search Block In System Prompt: The failed-search block is included in every turn's system prompt.
+🔄 Agent Finishes Allowed Actions: The agent can finish what it was allowed to do and learns between turns.
+🔄 Vocabulary Declarations: Tools can declare the vocabulary their checks read; undeclared values are refused.
+🔄 GDELT Query Shaping: GDELT questions get the query shape the tables prove; made-up theme codes are named instead of reported as zero.
+🔄 Reviewer Prompt Trimming: The reviewer prompt was trimmed to fit a verdict beside it.
+
+🐛 Bug Fixes
+🐛 Tool Rows Bound To Their Turn: Tool rows are now bound to their own turn and the parity gate can fail.
+🐛 Figures Checked Against Totals: Stated figures are checked against the total the call returned.
+🐛 This Week Read As Seven Days: "This week" is now read as the seven days the horizon can serve.
+🐛 Catalogue Reads Not Charged: Only the calls a catalogue read does not charge are reserved.
+🐛 Refused Turns Report Refusal: A refused turn now reports the refusal instead of answering from status data.
+🐛 Reviewer Budget Fixes: The reviewer now has a budget a verdict fits in, a local read cap, and a sequence ceiling.
+🐛 LLM None Instead Of Off: Cheaper inference reports none instead of off.
+🐛 Vocabulary Lint Fixes: Reconciled the RAG vocabulary guard with split modules and imported os for the path check.
+
+🛡️ Security & Stability
+🛡️ Approval Identity Chain: The approval identity chain is recorded.
+🛡️ Lifecycle Mutations Attributed: Changes to a chat's lifecycle are attributed to the part of the app that made them.
+🛡️ Recorded Approval Before Side Effects: A recorded approval is required before any side effect runs.
+🛡️ Session Persistence: Sessions persist across API calls.
+
+
+📅 06.11.26 - Version 1.1.3
+
+🆕 New Features
+🆕 Live Reasoning Stream: Reasoning is now streamed live as it is produced, and answer disclosures are easier to read.
+
+🔄 Improvements & Changes
+🔄 One Verdict Per Turn: Each turn now produces a single verdict and a single budget answer, with dynamic tool caps.
+🔄 Citation Rule Enforcement: Answers that break citation rules are now caught and corrected before delivery.
+🔄 Legacy Interface Retired: The legacy v1 interface has been fully retired and its migration tooling archived.
+
+🐛 Bug Fixes
+🐛 Live Data Lookups Fixed: Fixed a chain of issues in live data lookups, from a server that never responded to a result that incorrectly reported zero.
+🐛 Timed Out Actions No Longer Duplicated: A timed-out action is no longer sent twice.
+🐛 Tool-Returned Figures Treated As Verified: Numbers returned by a tool are now treated as verified.
+🐛 Catalogue Reads No Longer Pass As Verified: Catalogue reads and unmapped figures no longer pass as verified.
+🐛 Undisclosed Sources Removed: A tool that never ran is no longer disclosed as a source.
+🐛 Time Phrases No Longer Trigger Music Tool: A bare time phrase no longer selects the music tool.
+🐛 Discovery Rounds No Longer Consume Data Rounds: Discovery rounds no longer eat into the turn's data rounds.
+🐛 Tool Answers Stay Published: A tool answer stays published even when no claim can name its source.
+🐛 Unsupported Claims Now Disclosed: Unsupported claims are now disclosed rather than silently withheld.
+🐛 Cleaner Answer Sources: Answers no longer carry sources and markers that add nothing.
+🐛 Grounded Numeric Claims: Numeric claims are now grounded, and the tail of a capped tool result is preserved.
+🐛 Tool Calls Charged Once: Each tool call is now charged once.
+🐛 Folder Requests Without Articles Work: Folder requests without an article now work.
+🐛 Missing Capabilities Labelled Clearly: Missing capability information is now clearly labelled instead of implying full access.
 
 🛡️ Security & Stability
 🛡️ JWT Tokens Refresh In The Background: Authentication tokens now renew themselves in the background with a 30 second timeout, so a long running session stays signed in instead of being cut off when a token is about to expire.
 🛡️ Lifecycle Mutations Attributed Correctly: A change to a chat's lifecycle is now attributed to the part of the app that made it, so the record of who did what stays accurate.
-
-🐛 Bug Fixes
-🐛 Folder Requests Without An Article Now Work: Asking to open a folder without an article is now understood instead of being misread.
+🛡️ Recorded Approval Before Side Effects: A recorded approval is now required before any side effect runs.
 
 📅 04.11.26 - Version 1.1.2
 

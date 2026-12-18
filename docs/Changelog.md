@@ -1,5 +1,22 @@
 📋 Changelog 📋
 
+📅 18.12.26 - Version 1.1.26
+
+🆕 New Features
+🆕 Remote MCP Servers Refresh Their Token And Recover: a remote MCP server now refreshes its access token on one shared path. A call or a tool discovery that gets an HTTP 401 retries once with a fresh token. A revoked sign in marks the server as signed out, and the server row and configure dialog show one Reconnect action. A shared notice shows the last refresh error, its time, and a live wait countdown. A token that another caller already refreshed is reused instead of a second exchange.
+🆕 ListenBrainz Export Progress Survives A Restart: an export now records the real date range of the imported data, keeps its phase, chunks and progress text across a restart, and reuses a stored export only when its bounds are trusted. The export shows building, downloading and importing phases, and the pending marker has a versioned schema.
+🆕 Canvas Boards Share One Viewport And Card Size: every canvas board now uses one card size rule and one camera owner. Fit, hit tests, wires and menu rows use the same card box. The composition board keeps its camera per workspace root, refits on resize, and keeps a hand framed view across a remount.
+
+🐛 Bug Fixes
+🐛 Chat Sidebar Refreshes After A Delete: deleting a chat session in the Manage Agent window or in a chat window now refreshes every open chat sidebar.
+🐛 ListenBrainz Chart Notes Read As Prose: chart notes no longer mix metadata and counting notes in table like text.
+🐛 Reasoning Models Get A Larger Review Budget: the planner review token budget is raised for reasoning models.
+🐛 ListenBrainz Export Reuse Is Trusted: an adopted pending export keeps its own range, and a malformed or inferred range cannot approve reuse.
+
+🔄 Improvements & Changes
+🔄 ListenBrainz Export Jobs Split Into Modules: the export coordinator is split into progress, reuse, pending marker and polling modules, with the same storage hooks and facade exports.
+🔄 Clearer Export And Approval Logs: export month wording names the server build month, and approval pauses and expected tool refusals log at INFO with clear wording.
+
 📅 15.12.26 - Version 1.1.25
 
 🆕 New Features
