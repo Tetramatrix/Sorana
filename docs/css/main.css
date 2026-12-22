@@ -186,6 +186,21 @@ nav.scrolled {
 .nav-links .btn-primary:hover {
   color: #fff;
 }
+
+/* Tablet nav: put the links below the brand and tighten spacing so every
+   control stays visible on one row at the narrow end of the tablet range. */
+@media (min-width: 769px) and (max-width: 1120px) {
+  nav {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-3);
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  section[id], #main { scroll-margin-top: 124px; }
+}
 .btn-outline {
   border: 1px solid var(--color-border);
   color: var(--color-text);
@@ -222,6 +237,11 @@ nav.scrolled {
 }
 .btn-store:hover { transform: translateY(-1px); }
 .btn-store img { height: 40px; width: auto; display: block; }
+[data-theme="light"] .btn-store {
+  background: #111827;
+  padding: 2px 8px;
+}
+[data-theme="light"] .btn-store img { height: 36px; }
 
 /* ── LINUX DOWNLOAD MODAL ── */
 [data-linux-download]::after { content: " ▾"; font-size: 0.9em; }
@@ -1230,6 +1250,13 @@ body.modal-open { overflow: hidden; }
 #moreFeatures {
   margin-top: var(--space-8);
 }
+
+/* At tablet widths the default auto-fill count drops to one column before the
+   large card needs two. Give More features two equal columns so that card and
+   the rest of the grid line up cleanly. */
+@media (min-width: 769px) and (max-width: 900px) {
+  #moreFeatures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .feature-icon {
   width: 36px; height: 36px;
   background: var(--color-primary-dim);
@@ -2203,7 +2230,7 @@ footer {
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: var(--space-2) 0; }
-  nav { position: relative; }
+  section[id], #main { scroll-margin-top: 108px; }
   .hero { padding: var(--space-12) var(--space-5); }
   .showcase { padding: 0 var(--space-4) var(--space-16); }
   .section { padding: var(--space-12) var(--space-4); }
