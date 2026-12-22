@@ -63,10 +63,10 @@
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
   <div class="nav-brand">
     <a href="index.html" class="nav-logo">
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="Sorana">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
       <circle cx="14" cy="14" r="12" stroke="#3ecfb2" stroke-width="1.5" fill="none"/>
       <circle cx="14" cy="14" r="5" fill="#3ecfb2" opacity="0.8"/>
       <circle cx="14" cy="5" r="2" fill="#3ecfb2"/>
@@ -80,6 +80,7 @@
     </a>
     <span class="version-pill" title="Current Sorana version">v1.1.21</span>
   </div>
+  <button id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" style="display:none;background:none;border:none;color:var(--color-text);cursor:pointer;font-size:var(--text-xl);padding:var(--space-2);">☰</button>
   <div class="nav-links" id="navLinks">
     <a href="index.html">Home</a>
     <a href="index.html#features">Features</a>
@@ -87,16 +88,15 @@
     <a href="index.html#providers">Providers</a>
     <a href="index.html#setup">Setup</a>
     <a href="index.html#discover">Discover</a>
-    <a href="support.html">Support</a>
+    <a href="support.html" aria-current="page">Support</a>
     <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana.exe" data-download="windows" class="btn-primary" aria-label="Download Sorana for Windows">Windows</a>
     <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana" data-download="linux-portable" class="btn-primary" aria-label="Download Sorana for Linux">Linux</a>
     <a href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="macos" class="btn-primary" aria-label="Download Sorana for MacOS">MacOS</a>
-    <button id="themeToggle" aria-label="Toggle light mode" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;font-size:var(--text-lg);padding:var(--space-2);">🌙</button>
+    <button id="themeToggle" type="button" aria-label="Switch to light mode" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;font-size:var(--text-lg);padding:var(--space-2);">🌙</button>
   </div>
-  <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks" style="display:none;background:none;border:none;color:var(--color-text);cursor:pointer;font-size:var(--text-xl);padding:var(--space-2);">☰</button>
 </nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
 <!-- HERO -->
 <section class="hero">
