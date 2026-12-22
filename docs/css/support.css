@@ -328,6 +328,10 @@ footer {
   text-align: center;
   max-height: 520px;
 }
+.ad-container > ins.adsbygoogle {
+  zoom: var(--ad-scale, 1);
+}
+
 .ad-label {
   font-size: 0.65rem;
   text-transform: uppercase;

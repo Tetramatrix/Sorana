@@ -1695,8 +1695,11 @@ body.modal-open { overflow: hidden; }
    self-contained colors (no :root additions needed). */
 .ci-cta {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 14px;
+  max-width: 100%;
   padding: 10px 14px;
   border-radius: var(--radius-full);
   background: var(--color-surface-2);
@@ -1714,8 +1717,12 @@ body.modal-open { overflow: hidden; }
 }
 .ci-cta .ci-model {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  max-width: 100%;
+  white-space: normal;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
   font-weight: 700;
   font-size: var(--text-sm);
@@ -1724,7 +1731,6 @@ body.modal-open { overflow: hidden; }
   border: 1px solid rgba(157,124,216,0.30);
   border-radius: var(--radius-full);
   padding: 5px 14px;
-  white-space: nowrap;
 }
 .ci-cta .ci-model-tag {
   display: inline-block;
@@ -1752,34 +1758,25 @@ body.modal-open { overflow: hidden; }
 }
 .ci-cta .ci-key-btn {
   display: inline-block;
+  max-width: 100%;
   background: #9d7cd8;
   color: #2d1f3d;
   font-weight: 700;
   font-size: var(--text-sm);
   padding: 7px 18px;
   border-radius: var(--radius-full);
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
   transition: background 160ms;
 }
 .ci-cta:hover .ci-key-btn {
   background: #b29de0;
 }
-/* Fit both CTAs inside problem cards when the card is narrower than the viewport,
-   for example beside a wide card or after the narrow screen span reset. */
-.problem-card .ci-cta,
-.problem-card .or-cta {
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 100%;
-}
+/* Compact CTA pills inside problem cards. */
 .problem-card .ci-cta { font-size: var(--text-xs); padding: 8px 12px; }
 .problem-card .ci-cta .ci-model {
   font-size: var(--text-xs);
   padding: 4px 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 100%;
-  white-space: normal;
 }
 .problem-card .ci-cta .ci-model-tag { font-size: 9px; }
 .problem-card .ci-cta .ci-provider { font-size: var(--text-xs); }
@@ -1790,8 +1787,11 @@ body.modal-open { overflow: hidden; }
 /* ── OpenRouter CTA pill ────────────────────────────────────────────────── */
 .or-cta {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 14px;
+  max-width: 100%;
   padding: 10px 14px;
   border-radius: var(--radius-full);
   background: var(--color-surface-2);
@@ -1809,8 +1809,12 @@ body.modal-open { overflow: hidden; }
 }
 .or-cta .or-model {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  max-width: 100%;
+  white-space: normal;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
   font-weight: 700;
   font-size: var(--text-sm);
@@ -1829,6 +1833,7 @@ body.modal-open { overflow: hidden; }
   padding: 2px 8px;
   border-radius: var(--radius-full);
   margin-left: 6px;
+  white-space: nowrap;
 }
 .or-cta .or-text {
   display: flex;
@@ -1840,13 +1845,15 @@ body.modal-open { overflow: hidden; }
   color: var(--color-text);
 }
 .or-cta .or-key-btn {
+  max-width: 100%;
   background: var(--color-openrouter);
   color: var(--color-on-openrouter);
   font-weight: 700;
   padding: 7px 18px;
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
 }
 /* ── CheaperInference sponsored leaderboard (inside .ad-container) ───── */
 /* Reuses the site's AdSense container (box + .ad-label "Sponsored").
@@ -1967,11 +1974,6 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 760px) {
   .or-adbar { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; }
   .or-adbtn { align-self: stretch; text-align: center; }
-}
-@media (max-width: 720px) {
-  .ci-cta { flex-wrap: wrap; justify-content: center; white-space: normal; }
-  .or-cta { flex-wrap: wrap; justify-content: center; white-space: normal; max-width: 100%; box-sizing: border-box; }
-  .or-cta .or-text { white-space: normal; text-align: center; }
 }
 
 /* Accessibility. */
@@ -2108,10 +2110,11 @@ body.modal-open { overflow: hidden; }
   width: 130px; flex-shrink: 0;
 }
 .model-name {
-  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text);
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
   font-size: 0.8rem;
 }
@@ -2139,7 +2142,6 @@ body.modal-open { overflow: hidden; }
     gap: var(--space-2) var(--space-3);
   }
   .model-provider { width: 100%; }
-  .model-name { min-width: 0; overflow-wrap: anywhere; }
 }
 
 /* ── SETUP / SUPPORT CARDS ── */
@@ -2194,19 +2196,6 @@ body.modal-open { overflow: hidden; }
 .cta-section p.cta-fr {
   margin: calc(-1 * var(--space-4)) 0 var(--space-8);
   text-align: center;
-}
-.cta-section .ci-cta,
-.cta-section .or-cta {
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-.cta-section .ci-cta .ci-model {
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 100%;
-  white-space: normal;
 }
 .cta-section .ci-cta .ci-text,
 .cta-section .or-cta .or-text {
@@ -2274,6 +2263,10 @@ footer {
   max-height: 520px; /* prevent oversized rendering */
   min-height: 90px; /* prevent CLS while ads load */
 }
+.ad-container > ins.adsbygoogle {
+  zoom: var(--ad-scale, 1);
+}
+
 .ad-inline {
   margin: var(--space-6) 0;
   text-align: center;
@@ -2295,12 +2288,8 @@ footer {
   overflow: hidden;
 }
 .feature-card.ad-card ins * {
-  box-sizing: border-box !important;
   max-width: 100% !important;
   min-width: 0 !important;
-}
-.feature-card.ad-card ins iframe {
-  width: 100% !important;
 }
 .ad-label {
   font-size: 0.65rem;

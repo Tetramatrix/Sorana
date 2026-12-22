@@ -387,3 +387,46 @@
   var toggleBtn = document.getElementById('toggleFeatures');
   if (toggleBtn) toggleBtn.addEventListener('click', scheduleLayout);
 })();
+
+/* ===== Fit fixed AdSense slots to their container ===== */
+(function() {
+  'use strict';
+  var slots = document.querySelectorAll('.ad-container > ins.adsbygoogle');
+  if (!slots.length) return;
+
+  function fit(ins) {
+    var box = ins.parentElement;
+    var boxStyle = window.getComputedStyle(box);
+    var available = box.clientWidth
+      - parseFloat(boxStyle.paddingLeft)
+      - parseFloat(boxStyle.paddingRight);
+    var previous = parseFloat(box.style.getPropertyValue('--ad-scale'));
+    var current = isFinite(previous) && previous > 0 ? previous : 1;
+    var natural = ins.getBoundingClientRect().width / current;
+    if (available <= 0 || natural <= 0) return;
+    var scale = Math.min(1, available / natural);
+    if (!isFinite(previous) || Math.abs(scale - previous) > 0.0001) {
+      box.style.setProperty('--ad-scale', String(scale));
+    }
+  }
+
+  var fitAll = function() {
+    slots.forEach(fit);
+  };
+
+  slots.forEach(function(ins) {
+    fit(ins);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function() { fit(ins); }).observe(ins.parentElement);
+    }
+    new MutationObserver(function() { fit(ins); }).observe(ins, {
+      attributes: true,
+      attributeFilter: ['style'],
+      childList: true,
+      subtree: true
+    });
+  });
+
+  window.addEventListener('load', fitAll);
+  window.addEventListener('resize', fitAll);
+})();
