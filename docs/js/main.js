@@ -6,26 +6,51 @@
   var toggle = document.getElementById('menuToggle');
   var links = document.getElementById('navLinks');
   if (toggle && links) {
+    var setMenu = function(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      links.classList.toggle('open', open);
+      toggle.textContent = open ? '✕' : '☰';
+    };
     toggle.addEventListener('click', function() {
-      var expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      links.classList.toggle('open');
-      toggle.textContent = expanded ? '☰' : '✕';
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
     });
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    links.querySelectorAll('a').forEach(function(anchor) {
+      anchor.addEventListener('click', function() {
+        if (toggle.getAttribute('aria-expanded') === 'true') setMenu(false);
+      });
+    });
+    var desktopQuery = window.matchMedia('(min-width: 769px)');
+    var onViewportChange = function(event) {
+      if (event.matches && toggle.getAttribute('aria-expanded') === 'true') setMenu(false);
+    };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onViewportChange);
+    else if (desktopQuery.addListener) desktopQuery.addListener(onViewportChange);
   }
   var themeBtn = document.getElementById('themeToggle');
   var stored = localStorage.getItem('theme');
   var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
   var theme = stored || (prefersLight ? 'light' : 'dark');
   document.documentElement.setAttribute('data-theme', theme);
+  var syncThemeButton = function(current) {
+    if (!themeBtn) return;
+    themeBtn.textContent = current === 'dark' ? '🌙' : '☀️';
+    themeBtn.setAttribute('aria-label', current === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  syncThemeButton(theme);
   if (themeBtn) {
-    themeBtn.textContent = theme === 'dark' ? '🌙' : '☀️';
     themeBtn.addEventListener('click', function() {
       var current = document.documentElement.getAttribute('data-theme');
       var next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
-      themeBtn.textContent = next === 'dark' ? '🌙' : '☀️';
+      syncThemeButton(next);
     });
   }
   var toggleBtn = document.getElementById('toggleFeatures');
@@ -57,8 +82,9 @@
         var link = sectionMap[entry.target.id];
         if (!link) return;
         if (entry.isIntersecting) {
-          navAnchors.forEach(function(a) { a.classList.remove('active'); });
+          navAnchors.forEach(function(a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
           link.classList.add('active');
+          link.setAttribute('aria-current', 'location');
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
