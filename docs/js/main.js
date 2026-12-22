@@ -430,3 +430,20 @@
   window.addEventListener('load', fitAll);
   window.addEventListener('resize', fitAll);
 })();
+
+/* ===== Show a focus ring around clipped video frames ===== */
+(function() {
+  'use strict';
+  var box = document.querySelector('.overview-video');
+  var frame = box && box.querySelector('iframe');
+  if (!frame) return;
+
+  function sync() {
+    box.classList.toggle('is-focused', document.activeElement === frame);
+  }
+
+  window.addEventListener('blur', sync);
+  window.addEventListener('focus', sync);
+  document.addEventListener('focusin', sync);
+  document.addEventListener('focusout', sync);
+})();
