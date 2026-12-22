@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -18,8 +19,9 @@ BLOCK_TAGS = {
 }
 
 
-def clean(text: str) -> str:
-    text = text.replace("\xa0", " ")
+def clean(text: str, unescape_entities: bool = False) -> str:
+    if unescape_entities:
+        text = html.unescape(text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -29,10 +31,15 @@ class FaqParser(HTMLParser):
         self.ld_blocks: list[str] = []
         self.faqs: list[dict[str, str]] = []
         self._ld_chunks: list[str] | None = None
-        self._faq_depth = 0
         self._detail: dict[str, list[str]] | None = None
-        self._detail_depth = 0
-        self._summary_depth = 0
+        self._details_depth = 0
+        self._in_summary = False
+
+    def _append(self, text: str) -> None:
+        if self._detail is None:
+            return
+        key = "question" if self._in_summary else "answer"
+        self._detail[key].append(text)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_dict = {k.lower(): (v or "") for k, v in attrs}
@@ -40,34 +47,19 @@ class FaqParser(HTMLParser):
             self._ld_chunks = []
             return
 
-        if tag == "section":
-            if self._faq_depth:
-                self._faq_depth += 1
-            elif attrs_dict.get("id") == "faq":
-                self._faq_depth = 1
-            return
-
-        if not self._faq_depth:
-            return
-
-        if tag == "details" and "faq-item" in attrs_dict.get("class", "").split():
-            self._detail = {"question": [], "answer": []}
-            self._detail_depth = 1
-            return
-
         if self._detail is None:
+            if tag == "details" and "faq-item" in attrs_dict.get("class", "").split():
+                self._detail = {"question": [], "answer": []}
+                self._details_depth = 1
+                self._in_summary = False
             return
 
         if tag == "details":
-            self._detail_depth += 1
-        if tag == "summary":
-            self._summary_depth += 1
-        elif self._detail and tag in BLOCK_TAGS:
-            self._detail["answer"].append(" ")
-
-    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if self._detail is not None and tag in BLOCK_TAGS:
-            self._detail["answer"].append(" ")
+            self._details_depth += 1
+        elif tag == "summary":
+            self._in_summary = True
+        elif tag in BLOCK_TAGS:
+            self._append(" ")
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "script" and self._ld_chunks is not None:
@@ -75,40 +67,31 @@ class FaqParser(HTMLParser):
             self._ld_chunks = None
             return
 
-        if tag == "section" and self._faq_depth:
-            self._faq_depth -= 1
-            return
-
         if self._detail is None:
             return
 
         if tag == "summary":
-            if self._summary_depth:
-                self._summary_depth -= 1
-        elif tag in BLOCK_TAGS:
-            self._detail["answer"].append(" ")
-
-        if tag == "details":
-            self._detail_depth -= 1
-            if self._detail_depth == 0:
-                question = clean("".join(self._detail["question"]))
-                answer = clean("".join(self._detail["answer"]))
-                self.faqs.append({"question": question, "answer": answer})
+            self._in_summary = False
+        elif tag == "details":
+            self._details_depth -= 1
+            if self._details_depth == 0:
+                self.faqs.append({
+                    "question": clean("".join(self._detail["question"])),
+                    "answer": clean("".join(self._detail["answer"])),
+                })
                 self._detail = None
+                self._in_summary = False
+        elif tag in BLOCK_TAGS:
+            self._append(" ")
 
     def handle_data(self, data: str) -> None:
         if self._ld_chunks is not None:
             self._ld_chunks.append(data)
-            return
-        if self._detail is None:
-            return
-        if self._summary_depth:
-            self._detail["question"].append(data)
-        else:
-            self._detail["answer"].append(data)
+        elif self._detail is not None:
+            self._append(data)
 
 
-def load_schema_answer_texts(blocks: list[str]) -> list[dict[str, str]]:
+def load_schema_faq(blocks: list[str]) -> list[dict[str, str]]:
     faq_page = None
     for block in blocks:
         try:
@@ -134,10 +117,14 @@ def load_schema_answer_texts(blocks: list[str]) -> list[dict[str, str]]:
     for entry in entries:
         if not isinstance(entry, dict):
             raise ValueError("FAQPage mainEntity entry is not an object")
-        question = clean(str(entry.get("name", "")))
         answer_obj = entry.get("acceptedAnswer", {})
-        answer = clean(str(answer_obj.get("text", ""))) if isinstance(answer_obj, dict) else ""
-        result.append({"question": question, "answer": answer})
+        result.append({
+            "question": clean(str(entry.get("name", "")), unescape_entities=True),
+            "answer": clean(
+                str(answer_obj.get("text", "")) if isinstance(answer_obj, dict) else "",
+                unescape_entities=True,
+            ),
+        })
     return result
 
 
@@ -164,7 +151,7 @@ def main() -> int:
     parser.close()
 
     try:
-        schema_entries = load_schema_answer_texts(parser.ld_blocks)
+        schema_entries = load_schema_faq(parser.ld_blocks)
     except ValueError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
