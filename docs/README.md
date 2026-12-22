@@ -1,6 +1,6 @@
-# Sorana: Desktop AI spatial Workspace & Agent Harness That Never Forgets
+# Sorana: Desktop AI spatial knowledge workspace and agent harness that never forgets
 
-> Sorana is a personal desktop AI spatial Workspace and agent harness: it learns from your documents, conversations, and actions and uses that memory to chat, dispatch autonomous AI agents, manage email and calendar, browse the web, and run local models all in one private workspace. Give it a goal and the harness plans the steps, dispatches specialized subagents, acts with 90+ tools and the integrations you can activate, such as Gmail and Google Calendar, Spotify, TMDB, CoinGecko and many more, and reviews its own work. It runs on your machine and never forgets a project, preference, or decision. Multi-source workspace: many folders and sources, one canvas. Currently available sources: folders, Spotify, ListenBrainz, YouTube Music, Apple Music, Last.fm, Git repositories, logs, Polymarket markets, Google Calendar, the Library, chat history, browser tabs and Open windows on Windows. Agent Sync links agents so their memory, documents, and chat sessions stay in step, on demand or on a schedule.
+> Sorana is a personal desktop AI spatial knowledge workspace and agent harness: it learns from your documents, conversations, and actions and uses that memory to chat, dispatch autonomous AI agents, manage email and calendar, browse the web, and run local models all in one private workspace. Give it a goal and the harness plans the steps, dispatches specialized subagents, acts with 90+ tools and the integrations you can activate, such as Gmail and Google Calendar, Spotify, TMDB, CoinGecko, Monid, OpenAlex and Polymarket, and reviews its own work. It runs on your machine and never forgets a project, preference, or decision. Put folders, music archives, Git history, system logs, Monid social boards, OpenAlex paper boards, Polymarket market boards, Google Calendar, the Library, chat history, browser tabs, Open windows, Taskbar icons, Installed apps and Tray app icons on one canvas. Agent Sync links agents so their memory, documents, and chat sessions stay in step, on demand or on a schedule. Workspace Graph 3D and Memory Graph 3D turn grouped sources and agent memories into interactive 3D views. Choose from 12 theme identities in six families, each with a dark and a light mode, and read Markdown and rich OpenUI answers with clear headings, tables, callouts, and steps. Open the right panel beside the chat for a file explorer, a local browser, a terminal, and Git changes on tabs.
 >
 > **Start for $0**, OpenRouter's free tier gives you a free API key (no subscription, no credits) and auto-picks the best free model for every request. Pair it with Sorana and put the agentic AI to work before adding anything else.
 
@@ -8,11 +8,15 @@
 
 **Installed apps is a source on Windows, Linux and MacOS.** Sorana reads the apps installed on your computer, groups them on a board from the canvas menu or the toolbar, and shows each app in the graph by the size it takes on disk. **Tray app icons is a source too.** It reads the icons in your tray area onto a board where you can back up the current order, move icons into a new order in an order dialog, apply it, or restore the old one.
 
+**OpenAlex is a built in MCP server and workspace source.** Add a free OpenAlex API key in MCP settings under OpenAlex, ask scholarly questions about works, authors, institutions and citations, or open an OpenAlex papers board that groups papers into research topics. Every fetch saves a local snapshot, and the board filters papers by title or author, year, access and citations.
+
+**The right panel is a docked tool panel.** Open it from the title bar in the main window or an agent chat window. Add tabs for File explorer, Local browser, Terminal, and Git log, switch or close tabs from the menu in the window title bar, and drag the divider to resize the panel. The panel remembers its width, open tabs, and active tab between sessions.
+
 ---
 
 ## What Is Sorana?
 
-Sorana is a personal desktop AI spatial Workspace and agent harness for Windows, Linux, and MacOS. It learns from your documents, conversations, and actions, building a lasting memory of your projects, files, and thinking style. Open it tomorrow and it already knows where you left off. Assign any model to eight roles, from Primary and Quick to Memory, Grouping, Embed, Vision, Reviewer, and Judge, so routine work can use smaller models and keep paid cloud API costs down. When a task needs it, the harness dispatches specialized subagents to work in parallel then reviews the results before answering. Unlike chatbots that answer one question and stop, Sorana follows through on goals.
+Sorana is a personal desktop AI spatial knowledge Workspace and agent harness for Windows, Linux, and MacOS. It learns from your documents, conversations, and actions, building a lasting memory of your projects, files, and thinking style. Open it tomorrow and it already knows where you left off. Assign any model to eight roles, from Primary and Quick to Memory, Grouping, Embed, Vision, Reviewer, and Judge, so routine work can use smaller models and keep paid cloud API costs down. When a task needs it, the harness dispatches specialized subagents to work in parallel then reviews the results before answering. Unlike chatbots that answer one question and stop, Sorana follows through on goals.
 
 Visualize your entire knowledge base on a spatial 2D canvas. Chat with any document in plain language. Let your AI handle repetitive tasks. Classify and group files and music archives, research topics, manage email and calendar, all without leaving your workspace.
 
@@ -142,10 +146,10 @@ A living knowledge profile captures facts and project context. Remembers what ma
 ### Visual Knowledge Canvas
 See your files arranged by topic on a 2D canvas. Drag, drop, resize, and generate mind maps to reveal hidden relationships.
 
-### 3D Knowledge Graph
-Draw a grouped folder, or your agent memory, as a 3D scene with one hub per category and everything shaded from its hub. Dim what does not match a text or category filter, reshape the scene with size, runtime and age filters, and click any item to open an inspector. The graph reads the saved grouping and never moves anything on the board.
+### Workspace Graph 3D and Memory Graph 3D
+Workspace Graph 3D draws a grouped folder as a 3D scene with one hub per category and every item shaded from its hub. Use size, age, and media runtime filters to reshape the scene, click any node to inspect it, or double click to open it. The graph reads the saved grouping and never moves anything on the board. Memory Graph 3D maps an agent's memories, entities, and tags as a typed force layout, so clusters, orphans, and duplicates are easy to see, with full editing and an inspector for every node.
 
-Every source also shows as a 3D graph. The same classify and group board becomes a scene you can rotate, zoom and pan on all axes, with one hub per group and links that follow the source. The graph adds source facts to each node, such as file size and age for folders, listening history for a music archive, or history counts for Git, and the sidebar or inspector shows the hub and node details. Folders, music archives, Git repositories, logs, Polymarket markets, Open windows, Taskbar icons, Installed apps and Tray app icons all open in the same graph. Filter by group, size or age, click a hub or a node to inspect it in the sidebar, and double click a file or folder to open it.
+Every source also shows as a 3D graph. The same classify and group board becomes a scene you can rotate, zoom and pan on all axes, with one hub per group and links that follow the source. The graph adds source facts to each node, such as file size and age for folders, listening history for a music archive, or history counts for Git, and the sidebar or inspector shows the hub and node details. Folders, music archives, Git history, system logs, Monid social boards, OpenAlex paper boards, Polymarket market boards, Open windows, Taskbar icons, Installed apps and Tray app icons all open in the same graph. Filter by group, size or age, click a hub or a node to inspect it in the sidebar, and double click a file or folder to open it.
 
 ![Sorana composition 3D graph: every visible folder layer in one graph, 24 groups and 73 items, hubs per group with file nodes shaded by size and age](composition_graph.png)
 ![Sorana 3D graph of a Spotify and ListenBrainz archive: 6 groups and 3560 artists, sidebar open on the Jam and Funk group](graph_spotify.png)
@@ -197,13 +201,42 @@ Monitor system health, model status, and AI performance at a glance. Each card o
 A Report A Bug button on the top bar opens a dialog with four ways to send it: an anonymous report, a prefilled GitHub issue, copy to clipboard, or Discord. Recent log diagnostics are attached, so the report arrives with the evidence.
 
 ### Obsidian Export
-Use Sorana as your AI spatial Workspace, then export spatial groupings and graph relationships straight into your Obsidian vault.
+Use Sorana as your AI spatial knowledge Workspace, then export spatial groupings and graph relationships straight into your Obsidian vault.
 
 ### Agent guardrails
 Oversee and control what your agent can do. Set permissions for tasks like writing files, reading data, or sending email, so the AI stays within the boundaries you define.
 
-### Themes
-Choose the look that fits your workflow. Pick from different color schemes and visual themes to make Sorana feel like yours.
+### 12 Theme Identities
+Choose from 12 theme identities in six families, and switch each one between dark and light mode. Every theme carries its own colour, body font, display font, code font, corner shape, border weight, heading style, and background pattern, and the whole interface uses those tokens: dialogs, panels, tables, fields, chat, and the 3D workspace, memory, and Agent Sync graphs.
+
+The 12 themes are Horizon Console, Neon Rain, Old Library, Rose Letter, Crypt Noir, Graphite Note, Stunt Orange, Iron Sigil, Club Marquee, Dub Echo, Canopy, and Memphis Pop. Graphite Note is the calm grey theme with no pattern.
+
+Open Appearance to filter themes by family and preview each identity in dark or light mode. Choose Compare all themes to open the Theme Gallery in its own window. The wall shows all 12 themes in both modes, and the detail view shows the full element specimen, colour ladder, typography, Markdown answer, and OpenUI answer for one theme.
+
+### Answer Readability
+Markdown and rich OpenUI answers share one presentation contract, so answers stay readable and follow the active theme. Headings, paragraphs, lists, tables, inline code, code blocks with headers, callouts, quotes, numbered steps, and stat cards use the same type and spacing system. Tables support footer rows, and safe inline bold, italic, code, and links render in OpenUI text.
+
+Copy returns the visible answer text instead of the OpenUI program or markup behind it, on live and reloaded answers. Status colours, field states, focus rings, and answer surfaces stay legible in dark and light mode across the interface and the 3D graphs.
+
+### Text and Rich Answer Styles
+A toggle beside the chat composer switches the render path between Text and Rich. Text returns clean Markdown with headings, emphasis, links, lists, and tables, so you can copy or edit the answer as plain prose. Rich returns an interactive layout built from 19 OpenUI components, including cards, stats, tabs, accordions, steps, progress bars, callouts, timelines, and buttons. Pick Text for documents and notes, or Rich for briefings, comparisons, and guided tasks. New answers follow the selected style, earlier answers keep the format they arrived in, and the choice is saved for your next session.
+
+### Right Panel
+
+Sorana keeps a docked right panel beside the chat in the main window and in agent chat windows. Open it from the title bar, then pick what each tab shows: File explorer, Local browser, Terminal, or Git log. The tab menu sits in the window title bar, where you can switch tabs, close a tab, or add a new one. Drag the divider to resize the panel, or focus it and use the arrow keys. The panel remembers its width, open tabs, and active tab between sessions.
+
+- **File explorer:** browse the workspace tree, filter files, create a file or folder, rename, delete with confirmation, reveal or copy a path, and open an item in VS Code or the terminal.
+- **Local browser:** open local and web pages in the panel, keep back and forward history, open a private tab, view recent pages, switch profiles, open DevTools, and import cookies, sign ins, and extensions from Chrome or another browser profile. Clear cookies and site data or clear the cache from the same menu.
+- **Terminal:** run commands in the workspace folder with a live shell, command history, Stop, Restart, and Clear controls. On Windows Sorana prefers MSYS2 UCRT64 bash and falls back to PowerShell.
+- **Git log:** review uncommitted changes with per file addition and deletion counts, filter the list, and read recent commits.
+
+The panel stays beside the board, so an OpenAlex work page, a Monid Reddit thread, or a local page sits next to the items it came from. In the main window the panel follows the active agent folder, and an agent chat window uses its own agent folder.
+
+![Sorana right panel File explorer with a filter field, workspace folder tree, and a menu to open an item in Visual Studio Code, Command Prompt, File Explorer, or copy its path](right_panel_files.png)
+
+![Sorana right panel Local browser with an address bar and the Import browser data dialog for Chrome cookies and extensions](right_panel_browser.png)
+
+![Sorana right panel Git log listing uncommitted changed files with added and removed line counts and a file filter](right_panel_changes.png)
 
 ### Agent Trace & Debug
 Watch your AI think step by step. See what it searched, what it found, and why it chose each answer. Helps you trust the result or tweak the approach.
@@ -269,6 +302,15 @@ Real things you can say to Sorana. No special syntax, no prompts to craft.
 - "Create a new folder called Budget 2026"
 - "Copy the meeting notes to the shared folder"
 
+### Right Panel & Browser
+- "Open the right panel and show my workspace files"
+- "Filter the workspace files for the report I edited today"
+- "Open the report in VS Code"
+- "Show my uncommitted changes in the right panel"
+- "Run the test command in the panel terminal"
+- "Import my Chrome cookies and open this page in the local browser"
+- "Open the Reddit thread in the local browser beside the board"
+
 ### Household & Personal
 - "What bills are due this month?"
 - "Compare internet plans from local providers and save the best option"
@@ -316,6 +358,13 @@ Real things you can say to Sorana. No special syntax, no prompts to craft.
 - "List the top 10 coins by market cap"
 - "Show bitcoin's price over the last 30 days"
 
+### OpenAlex Papers
+- "Find recent open access papers about speculative decoding"
+- "Which papers cite this DOI?"
+- "Group papers on retrieval augmented generation by topic"
+- "Find authors at this institution working on machine learning"
+- "Open the free full text for this paper"
+
 ### ToolForest
 - "Summarize the most recent emails across all my connected Gmail accounts"
 - "Using GDELT, what is the most-reported event in Iran this week, and which outlets covered it?"
@@ -359,7 +408,7 @@ Real things you can say to Sorana. No special syntax, no prompts to craft.
 | Visual knowledge canvas | AI-organised 2D canvas | Manual (Obsidian Canvas) | Chat only |
 | Chat with documents | Workspace-wide RAG indexing | Plugin required | Project uploads + per-session |
 | Image OCR & Vision AI | Built-in OCR + AI fallback | External tools required | Cloud-only vision |
-| Tool integrations | Built-in MCP servers incl. Spotify and ListenBrainz music history and the I Ching oracle, plus ToolForest with 30+ toolkits over one connection, keyless CoinGecko crypto market data, and the TMDB movie and TV database | No native AI agents | Connector marketplaces (paid) |
+| Tool integrations | Built in MCP servers incl. Spotify and ListenBrainz music history, the I Ching oracle, Monid social search, OpenAlex scholarly search, and Polymarket tools, plus ToolForest with 30+ toolkits over one connection, keyless CoinGecko crypto market data, and the TMDB movie and TV database | No native AI agents | Connector marketplaces (paid) |
 | Calendar & Scheduling | Manage via chat | View-only plugins | Connector (paid) |
 | AI remembers you | Automatic memory across sessions, all categories free | Manual notes only | Basic free notes only; full memory paid |
 | Stays fast over months | Auto-compaction | No AI context | Varies (Claude yes, others no) |
@@ -432,6 +481,9 @@ These servers ship with the app. Most are enabled by default, and each can be sw
 | **ListenBrainz** | Your music listening history (new, see below) |
 | **Spotify** | Your imported Spotify listening history and artist board (new, see below) |
 | **I Ching oracle** | Cast and read hexagrams in plain language (new, see below) |
+| **Polymarket** | Live prediction markets, odds, correlated markets, high volume markets, and grouped market boards (new, see below) |
+| **Monid** | Reddit, TikTok, and YouTube social search, LinkedIn people search, and web search (new, see below) |
+| **OpenAlex** | Scholarly works, authors, institutions, topics, citations, and grouped paper boards from OpenAlex (new, see below) |
 
 ### ListenBrainz (built-in, new)
 
@@ -466,6 +518,42 @@ Ask in your own words and Sorana casts the reading and then reads it back: what 
 
 The reading is offered as a mirror for reflection rather than a forecast you should bet on, and Sorana says so when it matters. Ask things like "When will this run of bad luck end? Let the oracle answer.", "Should I take the job offer? Ask the I Ching.", "What should I focus on this week? Consult the oracle.", or "Which hexagram speaks to my situation right now?".
 
+### Polymarket (built-in, new)
+
+Polymarket is a built in MCP server and workspace source. Ask for live prediction markets, odds, correlated markets, high volume markets that resolve soon, or a grouped market board. Eight read only tools cover the public Gamma API. Every fetch saves a timestamped local snapshot, so later questions read the snapshot instead of the network. There is no wallet, account, or API key.
+
+- **Tools:** live markets, odds, correlated markets, high volume markets, and grouped boards from eight read only MCP tools
+- **Local snapshots:** every fetch is saved locally, so follow up questions do not need another network call
+- **Market boards:** Sorana groups markets by narrative and risk, so sports, monetary policy, crypto, geopolitics, and tail risks become groups you can rename, reopen, and inspect in the graph
+- **Composition view:** place a Polymarket board beside your other sources and ask across the board in plain language
+
+Ask things like "What are the odds of a government shutdown?", "Which high volume markets resolve this week?", "What other markets are linked to this one?", or "Group the prediction markets by narrative and risk."
+
+### Monid (built-in, new)
+
+Monid is a built in MCP server and workspace source. One free Monid API key connects Sorana to public Reddit, TikTok and YouTube posts, LinkedIn people search, and TinyFish web search. Sorana calls only the free Monid endpoints. Get a free key at [app.monid.ai/access/api-keys](https://app.monid.ai/access/api-keys) and add it in MCP settings under Monid.
+
+- **Tools:** search Reddit, TikTok, YouTube, and LinkedIn, search the web, and group social posts into a workspace board
+- **Social boards:** Sorana classifies and groups posts by topic, and keeps the original post links
+- **Read Reddit threads in place:** open a post in the local browser and read its comments in the side panel while the board stays in view
+- **Local snapshots:** Rebuild and Update read the saved local snapshot without making new Monid calls
+
+Ask things like "Find trending Reddit posts about local AI models.", "Group this week's Reddit, TikTok and YouTube posts into topics.", "Search the web with Monid for open weights benchmarks.", or "Find data engineers in London on LinkedIn."
+
+### OpenAlex (built-in, new)
+
+OpenAlex is a built in MCP server and workspace source. Add a free OpenAlex API key in MCP settings under OpenAlex, and Sorana can search an open catalog of scholarly works, authors, institutions, journals and topics. It shares one key across the MCP server and the workspace source.
+
+- **Tools:** search works by keyword, year, open access and work type, read one work with its authors, abstract, topics and citation links, follow citing, referenced and related works, find authors, institutions, journals and topics, and count works grouped by field
+- **Paper boards:** open an OpenAlex papers board from the Open Workspace research menu, or ask the assistant to group papers on a topic. Sorana saves a local snapshot, then classifies and groups the papers into research topics on the canvas
+- **Filters:** the board bar filters papers by title or author, year, access and citations, and shows the read time and paper count
+- **Read in place:** double click a paper or use its card menu to open the work page in the local browser beside the board, open the free full text, open a PDF, or copy the link
+- **Local snapshots:** Rebuild and Update read the saved local snapshot without making new OpenAlex requests
+
+![Sorana workspace with 48 OpenAlex papers grouped into research topic boards, search, year, access and citation filters, beside the OpenAlex work page open in the local browser](example_openalex.png)
+
+Ask things like "Find recent open access papers about speculative decoding.", "Which papers cite this DOI?", "Group papers on retrieval augmented generation by topic.", or "Find authors at this institution working on machine learning."
+
 ### CoinGecko (marketplace, new)
 
 Ask for crypto prices in plain language. Every price comes straight from CoinGecko's API, so it is today's number rather than one the model remembered. The endpoint needs no account and no API key, so you can add it from the marketplace and start asking straight away.
@@ -479,7 +567,7 @@ Setup is one step: add CoinGecko from the marketplace and enable it for the agen
 
 ### ToolForest (marketplace, new)
 
-ToolForest is a hosted MCP aggregator that gives you 30+ toolkits over a single remote connection, with nothing to install. Add your API key, authorize the toolkits you want at [app.toolforest.io](https://app.toolforest.io), and Sorana discovers the available tools step by step before calling them. ToolForest tools are separate from the built-in Gmail, Google Calendar, ListenBrainz and Spotify servers above.
+ToolForest is a hosted MCP aggregator that gives you 30+ toolkits over a single remote connection, with nothing to install. Add your API key, authorize the toolkits you want at [app.toolforest.io](https://app.toolforest.io), and Sorana discovers the available tools step by step before calling them. ToolForest tools are separate from the built in Gmail, Google Calendar, ListenBrainz, Spotify, Monid, OpenAlex, and Polymarket servers above.
 
 Toolkits grouped in domains:
 
@@ -577,7 +665,8 @@ Each score is the outlet's own, on the scale that outlet publishes. Softpedia pu
 
 Sorana is designed to make AI conversations useful, readable, and easy to continue:
 
-- **Clear, easy-to-scan answers**, important details stand out instead of getting lost in a wall of text. Comparisons can be presented as clean, readable tables.
+- **Clear, easy-to-scan answers**, important details stand out instead of getting lost in a wall of text. Markdown and rich OpenUI answers share readable headings, tables, code headers, callouts, numbered steps, and stat cards, all styled by the active theme. Comparisons can be presented as clean, readable tables.
+- **Text or Rich answers, your choice**, switch the answer style beside the composer. Text gives you clean Markdown; Rich gives you interactive cards, tabs, stats, and steps. The selected style is saved and applies to new answers.
 - **Context that stays with your work**, Sorana remembers relevant facts, preferences, and project details, so you spend less time repeating yourself.
 - **Chat with your files**, ask questions about PDFs, documents, scans, and images in plain language. Sorana finds the useful information inside your archive.
 - **Goal-driven execution from one conversation**, give Sorana a goal and it plans and works through it across your files, email, and calendar while you stay in control.
@@ -585,8 +674,8 @@ Sorana is designed to make AI conversations useful, readable, and easy to contin
 - **Workflows for bigger tasks**, break complex work into connected steps, using a ready-made template or creating your own.
 - **A clearer view of the work**, when available, follow what Sorana searched, found, and used to build an answer, so you can better understand and guide the result.
 
-Formatted responses can include headings, emphasis, links, and comparison tables, making research, planning, writing, and document work easier to follow from the first question to the final result.
+Formatted responses can include headings, emphasis, links, comparison tables, callouts, code headers, numbered steps, and stat cards, making research, planning, writing, and document work easier to follow from the first question to the final result. A toggle beside the chat composer switches between Text and Rich: Text returns clean Markdown, Rich returns interactive OpenUI cards, new answers follow the selected style, and earlier answers keep their format. Copy returns the visible answer text, not the markup behind it, and the answer stays legible in each of the 12 theme identities in dark and light mode.
 
 ---
 
-Developed by **Tetramatrix** | Your desktop AI spatial Workspace and agent harness | Portable and private
+Developed by **Tetramatrix** | Your desktop AI spatial knowledge Workspace and agent harness | Portable and private

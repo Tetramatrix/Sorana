@@ -33,8 +33,9 @@
   if (toggleBtn && moreFeatures) {
     toggleBtn.addEventListener('click', function() {
       var visible = moreFeatures.style.display !== 'none';
-      moreFeatures.style.display = visible ? 'none' : 'grid';
-      toggleBtn.textContent = visible ? '17 more features ↓' : 'Show fewer ↑';
+      moreFeatures.style.display = visible ? 'none' : '';
+      toggleBtn.textContent = visible ? '13 more features ↓' : 'Show fewer ↑';
+      toggleBtn.setAttribute('aria-expanded', String(!visible));
     });
   }
 
@@ -198,12 +199,65 @@
   if (!slideshow) return;
   var slides = slideshow.querySelectorAll('.hero-slide');
   if (slides.length < 2) return;
+  var controls = slideshow.querySelector('[data-slideshow-controls]');
+  var toggle = slideshow.querySelector('[data-slideshow-toggle]');
+  var previous = slideshow.querySelector('[data-slideshow-prev]');
+  var next = slideshow.querySelector('[data-slideshow-next]');
+  var status = slideshow.querySelector('[data-slideshow-status]');
   var current = 0;
-  setInterval(function() {
-    slides[current].classList.remove('active');
-    current = (current + 1) % slides.length;
-    slides[current].classList.add('active');
-  }, 5000);
+  var timer = null;
+  var playing = false;
+
+  function updateStatus() {
+    if (status) status.textContent = (current + 1) + ' / ' + slides.length;
+    if (status) status.setAttribute('aria-live', playing ? 'off' : 'polite');
+  }
+
+  function show(index) {
+    var target = (index + slides.length) % slides.length;
+    for (var i = 0; i < slides.length; i++) {
+      var active = i === target;
+      slides[i].classList.toggle('active', active);
+      if (active) slides[i].removeAttribute('aria-hidden');
+      else slides[i].setAttribute('aria-hidden', 'true');
+    }
+    current = target;
+    updateStatus();
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    if (timer) { window.clearInterval(timer); timer = null; }
+    if (playing) {
+      timer = window.setInterval(function() {
+        show(current + 1);
+      }, 5000);
+    }
+    if (toggle) toggle.textContent = playing ? 'Pause slideshow' : 'Play slideshow';
+    updateStatus();
+  }
+
+  function step(delta) {
+    show(current + delta);
+    if (playing) setPlaying(true);
+  }
+
+  if (controls) controls.hidden = false;
+  if (toggle) toggle.addEventListener('click', function() { setPlaying(!playing); });
+  if (previous) previous.addEventListener('click', function() { step(-1); });
+  if (next) next.addEventListener('click', function() { step(1); });
+
+  for (var j = 0; j < slides.length; j++) {
+    if (slides[j].classList.contains('active')) slides[j].removeAttribute('aria-hidden');
+    else slides[j].setAttribute('aria-hidden', 'true');
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  setPlaying(!(reduce && reduce.matches));
+  if (reduce && reduce.addEventListener) {
+    reduce.addEventListener('change', function(event) {
+      if (event.matches) setPlaying(false);
+    });
+  }
 })();
 
 /* ===== Linux download chooser ===== */
@@ -237,4 +291,73 @@
   document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape' && !modal.hidden) closeModal();
   });
+})();
+
+/* ===== Feature and problem card masonry fallback for browsers without Grid Lanes ===== */
+(function() {
+  'use strict';
+  var grids = document.querySelectorAll('#topFeatures, #moreFeatures, #why-sorana .problem-grid');
+  if (!grids.length) return;
+  if (window.CSS && CSS.supports && CSS.supports('display', 'grid-lanes')) return;
+  var pending = false;
+
+  function isCard(el) {
+    return el.classList.contains('feature-card') || el.classList.contains('problem-card');
+  }
+
+  function layoutGrid(grid) {
+    if (grid.getBoundingClientRect().width === 0) return;
+    var style = getComputedStyle(grid);
+    var gap = parseFloat(style.columnGap) || 16;
+    var unit = parseFloat(style.gridAutoRows) || 4;
+    var cards = grid.children;
+    var measured = [];
+    var i, card, height;
+    for (i = 0; i < cards.length; i++) {
+      card = cards[i];
+      if (!isCard(card)) continue;
+      height = card.getBoundingClientRect().height;
+      if (height > 0) measured.push([card, height]);
+    }
+    for (i = 0; i < measured.length; i++) {
+      card = measured[i][0];
+      var span = Math.ceil((measured[i][1] + gap) / unit);
+      var value = 'span ' + span;
+      if (card.style.gridRowEnd !== value) card.style.gridRowEnd = value;
+    }
+  }
+
+  function layoutAll() {
+    for (var i = 0; i < grids.length; i++) layoutGrid(grids[i]);
+  }
+
+  function scheduleLayout() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(function() {
+      pending = false;
+      layoutAll();
+    });
+  }
+
+  for (var g = 0; g < grids.length; g++) {
+    grids[g].classList.add('masonry-fallback');
+  }
+
+  layoutAll();
+
+  if ('ResizeObserver' in window) {
+    var observer = new ResizeObserver(scheduleLayout);
+    for (var j = 0; j < grids.length; j++) {
+      var cards = grids[j].children;
+      for (var k = 0; k < cards.length; k++) {
+        if (isCard(cards[k])) observer.observe(cards[k]);
+      }
+    }
+  } else {
+    window.addEventListener('resize', scheduleLayout);
+  }
+
+  var toggleBtn = document.getElementById('toggleFeatures');
+  if (toggleBtn) toggleBtn.addEventListener('click', scheduleLayout);
 })();

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main class="main"><section class="section"><div class="features-grid" id="topFeatures" style="display:block"><div class="feature-card large text-rich-card" style="grid-column: 1 / -1;">
+<div class="feature-icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="M6 8h12M6 12h7M6 16h4"></path><rect height="6" rx="1" width="4" x="16" y="11"></rect>
+</svg>
+</div>
+<h3>Text or Rich answer styles, one toggle away <span class="model-tag free">NEW</span></h3>
+<p><strong>Choose the answer format that fits the job.</strong> A toggle beside the chat composer switches the render path between Text and Rich. Text returns clean Markdown with headings, lists, links, and tables. Rich returns an interactive OpenUI card layout built from 19 components, including stats, tabs, accordions, steps, progress bars, callouts, timelines, and buttons.</p>
+<p><strong>Your choice is remembered.</strong> New answers follow the toggle, earlier answers keep the format they arrived in, and the selected style is saved for your next session.</p>
+<div class="providers-grid" style="justify-content:flex-start;max-width:none;">
+<div class="provider-chip">Text: Markdown</div>
+<div class="provider-chip">Rich: OpenUI cards</div>
+<div class="provider-chip">19 components</div>
+<div class="provider-chip">Saved choice</div>
+</div>
+<div class="feature-shot-grid">
+<figure>
+<picture><source srcset="render_path_text.webp" type="image/webp"/><img alt="Sorana chat with the Text answer style active, showing a Markdown launch plan with headings, a bullet list, and a table" decoding="async" height="900" loading="lazy" src="render_path_text.png" width="1200"/></picture>
+<figcaption>Text mode: a clean Markdown answer with headings, lists, and tables.</figcaption>
+</figure>
+<figure>
+<picture><source srcset="render_path_rich.webp" type="image/webp"/><img alt="Sorana chat with the Rich answer style active, showing a launch plan with stat cards, a checklist, tabs, steps, and a warning callout" decoding="async" height="900" loading="lazy" src="render_path_rich.png" width="1200"/></picture>
+<figcaption>Rich mode: an interactive briefing with stat cards, a checklist, tabs, steps, and a callout.</figcaption>
+</figure>
+</div>
+</div></div></section></main><script>window.addEventListener('load', function () { setTimeout(function () { var p = document.createElement('pre'); p.id = 'metrics'; p.hidden = true; var chip = document.querySelector('.provider-chip'); var tag = document.querySelector('.model-tag.free'); p.textContent = 'client=' + document.documentElement.clientWidth + ' scroll=' + document.documentElement.scrollWidth + ' body=' + document.body.scrollWidth + (chip ? ' chipColor=' + getComputedStyle(chip).color : '') + (tag ? ' tagColor=' + getComputedStyle(tag).color : '') + (tag ? ' tagBg=' + getComputedStyle(tag).backgroundColor : ''); document.body.appendChild(p); }, 500); });</script></body></html>

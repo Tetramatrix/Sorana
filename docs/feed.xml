@@ -3,9 +3,9 @@
   <channel>
     <title>Sorana releases</title>
     <link>https://tetramatrix.github.io/Sorana/</link>
-    <description>Release notes for Sorana, the free desktop AI knowledge workspace and agent harness for Windows, Linux, and MacOS, with Agent Sync, eight model roles, Git repositories, system logs, music archives, and local models.</description>
+    <description>Release notes for Sorana, the free desktop AI knowledge workspace and agent harness for Windows, Linux, and MacOS, with Agent Sync, Text and Rich answer styles, eight model roles, Git repositories, system logs, music archives, and local models.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0100</lastBuildDate>
     <item>
       <title>Sorana 1.1.21</title>
       <link>https://github.com/Tetramatrix/Sorana/releases</link>

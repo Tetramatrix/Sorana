@@ -1,5 +1,48 @@
 📋 Changelog 📋
 
+📅 22.12.26 - Version 1.1.27
+
+🆕 New Features
+🆕 A Right Panel For Files, Terminal, Browser And Git: the main window and the workspace window now open a right panel from the top bar. It holds a file explorer, a live terminal, a local browser and a git log. Tabs keep their state, the tab menu sits in the window title bar, and the panel toggle sits beside the sash. The file explorer adds New file and New folder, a row context menu, Refresh and Retry, a limit notice for large folders, and a filter that searches every folder in the workspace. The terminal runs a live shell, interrupts a running command, stops child processes and keeps exit codes.
+🆕 Monid As A Source And A Search Engine: a Monid workspace source opens posts as a board and groups them. A Monid MCP server, with an API key and help entry, serves web and LinkedIn search, and Monid web search works as a budgeted fallback engine. Posts open in the right panel browser on a double click, and the board offers filters, saved browser tabs and post actions.
+🆕 OpenUI Answers: a new Default and OpenUI render path toggle renders an OpenUI fence as a rich answer with tabs, accordion, display elements and actions. Appearance gains OpenUI style presets that follow the theme, and answer typography is easier to read. Claims and citations map to the visible OpenUI text, and the format prompt follows the component catalog.
+🆕 OpenAlex As A Workspace Source: an OpenAlex source reads papers into a board and groups them. A paper opens in the local browser, with filters, a tooltip and open access actions. An OpenAlex MCP server with API key auth ships beside it.
+🆕 Prompt Queue While A Turn Runs: you can queue prompts from the composer while a turn is running. Queues are kept per conversation, survive a reload and a restart, reconnect to a running turn, and offer header controls plus undo for Clear and Delete.
+🆕 A Prompt History Window: press ArrowUp in an empty composer to open your prompt history. The window is resizable, uses glyph buttons, and lets you edit and delete a stored prompt.
+🆕 Vision Reasons And Screenshots In Chat: a failed vision call now reports the provider failure reason and shows a clear failed capture. A turn screenshot is stored on the user row and shown in the user bubble.
+🆕 A Resizable Chat Sidebar: the chats sidebar is back with a drag sash to resize it.
+🆕 Open Windows In The Rail: the shared window shell marks open agent windows in the rail, learns child windows on mount, and adopts a saved agent in the matching window scope.
+
+🔄 Improvements & Changes
+🔄 One Web Search Engine Ledger: every web search records the engine it used on the tool call ledger and on trace tool spans, and a shared audit helper reports which engine answered. Every engine fallback is recorded whether it came from chat, explorer or a fallback route.
+🔄 Monid Quota And Safety: Monid engines share one quota cooldown and cache, honor a LinkedIn retry_after value, guard LinkedIn fetches, and clear the quota marker when the key is saved. A named engine that is disabled falls back to auto.
+🔄 Workspace Canvas Split Into Parts: the canvas is split into frame components and board hooks, with the same frame behavior and tests.
+🔄 Shared Folder Resolver: one resolver names the workspace folder for the rail, the System agent and the right panel.
+🔄 Browser History And Embed Fallback: browser history keeps the page title and original URL, and a pasted embed URL shows the fallback view. A page link inside an embed opens in the external browser.
+🔄 OpenUI Prompt And Parse Cleanup: the OpenUI prompt follows the component catalog, greetings no longer require OpenUI Lang, plain text renders safely, and a stale parse error during streaming is ignored.
+🔄 Question Judge Gets Tool Evidence: the judge reads the evidence digest, the turn tool evidence and the vision observation, and status notices stay out of the quality score.
+🔄 Monid And OpenAlex Filters Trimmed: unused tool filters are removed and shared link resolution is used for plan splitter links.
+
+🐛 Bug Fixes
+🐛 Chat Session Titles Read OpenUI Text: a session titled from an OpenUI reply now uses the visible text, not the fence label. Titles already saved with a fence label are repaired by a backfill.
+🐛 An Empty Draft Reopens: reopening a chat with an empty draft now restores it and keeps the current vision evidence.
+🐛 A Duplicate Turn Is Refused Cleanly: a duplicate turn refusal and a stop now reconcile, and delivery status follows the final text when it changes.
+🐛 Prompt Queues Hold On Reconnect: saved queue rows are kept while the session list fails or a turn reconnects, an undo or retry hold is hardened, and session lookup retries after a failed New Chat.
+🐛 A Clarification Turn Is Not Graded: a clarification turn and an app generated notice stay out of the quality judge, and the exemption holds through a withheld answer.
+🐛 The Right Panel Keeps Its Window Behavior: the right panel opens in chat and workspace windows, uses the agent folder, keeps focus in its menu after a tab closes, and draws its menus on opaque theme surfaces.
+🐛 The Rail Clears A Stale Window Glyph: a focused window updates the rail glyph, window close is announced before destroy, and the region selector overlay stays transparent.
+🐛 The File Explorer Finds Folders And Limits: the filter walks every workspace folder, caches its search, reveals a match, and shows the entry limit notice instead of stopping.
+🐛 Fitted Groups Stay Clear Of Board Controls: a fitted group stays clear of the board controls, and a double click in the overview reaches a grouped card.
+🐛 Monid Posts Keep Their Group: a refreshed post list keeps each group by identity, a post tooltip is clamped, and every Monid platform is kept.
+🐛 External Tools Are Discovered Safely: discovery, dispatch guard errors and schema promotion are hardened, and a refused discovery replay no longer records promotions.
+🐛 Chat Ledger Reads Old Schema Versions Safely: the chat ledger schema version reader handles every row version.
+
+🛡️ Security & Stability
+🛡️ Monid Keys Stay In The Environment: the Monid key is read from MONID_LIVE_API_KEY, and no key is written to a config file.
+🛡️ OpenUI Actions Wait For The Render Path: OpenUI actions are blocked while OpenUI is inactive, and the inspect widget is gated behind the developer debug flag.
+🛡️ Usage Counters Stay Per Call: Monid usage counters are isolated per tool call context, and cooldown skips on a paid cap and clamps usage deltas.
+
+
 📅 18.12.26 - Version 1.1.26
 
 🆕 New Features

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<style>.hero > *:not(.showcase) { display: none; } .hero { padding-top: var(--space-6); }</style></head>
+<body>
+<main class="main"><section class="hero">
+<div class="hero-eyebrow-row">
+<div class="hero-eyebrow">
+      AI spatial knowledge Workspace · Agent Harness · Chat · Agents · Documents · Email · Calendar · Files · Right panel · Web · Monid social · OpenAlex papers · Git · Logs · Music · Open windows · Taskbar icons · Installed apps · Tray app icons
+    </div>
+<span class="version-pill" id="versionPill" title="Current Sorana version">v1.1.27</span>
+</div>
+<h1>The desktop AI spatial knowledge workspace.<br/><em>That never forgets.</em></h1>
+<p class="hero-sub">
+    Sorana is a personal desktop AI spatial and knowledge workspace assistant, companion and agent harness: it learns from your documents, conversations, and actions and uses that memory to chat, dispatch autonomous AI agents, manage email and calendar, browse the web, and run local models all in one private workspace. Give it a goal and the harness plans the steps, dispatches specialized subagents, acts with 90+ tools and the integrations you can activate, such as Gmail and Google Calendar, Spotify, TMDB, CoinGecko, Monid, OpenAlex and many more, and reviews its own work. It runs on your machine and never forgets a project, preference, or decision. Many folders and sources on one canvas. Available sources include folders, music archives, Git history, system logs, Monid social boards, OpenAlex paper boards, Polymarket market boards, Google Calendar, the Library, chat history, browser tabs, Open windows, Taskbar icons, Installed apps and Tray app icons. Open the right panel beside the chat for a file explorer, a local browser, a terminal, and Git changes.
+  </p>
+<div class="hero-actions">
+<a class="btn-primary" data-download="windows" href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana.exe">Download Windows</a>
+<a aria-controls="linuxDownloadModal" aria-haspopup="dialog" class="btn-primary" data-download="linux-portable" data-linux-download="" href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana">Download Linux</a>
+<a class="btn-primary" data-download="macos" href="https://github.com/Tetramatrix/Sorana/releases/latest">Download MacOS</a>
+<a aria-label="Get Sorana from Microsoft Store" class="btn-store" href="https://apps.microsoft.com/detail/9n8c43pzc1rn" rel="noopener noreferrer" target="_blank">
+<img alt="Get it from Microsoft" height="40" loading="lazy" src="ms-store.svg" width="180"/>
+</a>
+<a class="btn-outline" href="#features">See all features ↓</a>
+</div>
+<div class="showcase">
+<div aria-label="App screenshots" class="hero-slideshow" role="region">
+<div aria-hidden="true" class="hero-slide" data-index="0">
+<div class="screenshot-wrap">
+<picture><source srcset="start.webp" type="image/webp"/><img alt="Sorana start screen with quick action suggestions" fetchpriority="high" height="905" src="start.png" width="1091"/></picture>
+</div>
+<p class="screenshot-caption">
+          Start a conversation in one click: quick actions open your library, trending movies, or an oracle reading, or just type your message.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="1">
+<div class="screenshot-wrap">
+<picture><source srcset="model_manager.webp" type="image/webp"/><img alt="Sorana Model Manager with 2276 models grouped by provider" height="882" src="model_manager.png" width="1202"/></picture>
+</div>
+<p class="screenshot-caption">
+          The Sorana Model Manager: browse, collapse, sort by provider, name, or capability, mark favorites, and activate models from every major provider in one unified interface.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="2">
+<div class="screenshot-wrap">
+<picture><source srcset="grouping_movies_example.webp" type="image/webp"/><img alt="Sorana workspace canvas with 2090+ movie files grouped into genres" height="820" src="grouping_movies_example.png" width="1140"/></picture>
+</div>
+<p class="screenshot-caption">
+          Sorana classified and grouped 2090+ movie files into genres on the workspace canvas. Not many apps can make sense of an archive that size.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="3">
+<div class="screenshot-wrap">
+<img alt="Sorana Memory Graph: an agent's memories, entities, and tags as a 3D force layout with typed edges" height="886" loading="lazy" src="memory_graph.png" width="1030"/>
+</div>
+<p class="screenshot-caption">
+        Memory Graph: your agent's memories, entities, and tags as a 3D force layout, with typed edges and an inspector for every node.
+      </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="4">
+<div class="screenshot-wrap">
+<img alt="Sorana Workspace Graph: a grouped folder drawn as a 3D scene with one hub per category" height="925" loading="lazy" src="workspace_graph_1.png" width="1180"/>
+</div>
+<p class="screenshot-caption">
+        Workspace Graph: a grouped folder drawn as a 3D scene, one hub per category, files and folders shaded from their hub, with filters for size, age, and runtime.
+      </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="5">
+<div class="screenshot-wrap">
+<img alt="Sorana Workspace Graph in detail: filter by group, size, age, or media runtime; click any node to inspect it" height="925" loading="lazy" src="workspace_graph_2.png" width="1180"/>
+</div>
+<p class="screenshot-caption">
+        Workspace Graph in detail: filter by group, size, age, or media runtime; click any node to inspect it.
+      </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="6">
+<div class="screenshot-wrap">
+<img alt="Sorana workspace canvas with a Spotify export grouped into artist boards" height="960" loading="lazy" src="spotify_groups.png" width="910"/>
+</div>
+<p class="screenshot-caption">
+        Open a Spotify export like a folder: artists grouped into a board you can drag, edit, and reopen, with the full listening history imported alongside it.
+      </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="7">
+<div class="screenshot-wrap">
+<picture><source srcset="composition.webp" type="image/webp"/><img alt="Composition view: three folder layers as frames on one workspace canvas, joined by folder connectors, with the layer map in the corner" height="824" loading="lazy" src="composition.png" width="1197"/></picture>
+</div>
+<p class="screenshot-caption">
+          Composition view: three folder layers drawn as frames on one canvas, joined where the folders really contain each other, with a layer map for navigation.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="8">
+<div class="screenshot-wrap">
+<picture><source srcset="composition_graph.webp" type="image/webp"/><img alt="Composition graph: every visible workspace layer in one 3D graph with layer nodes and inter-layer links" height="1067" loading="lazy" src="composition_graph.png" width="1390"/></picture>
+</div>
+<p class="screenshot-caption">
+          Composition graph: every visible layer in one 3D graph, with layer nodes, inter-layer links and the group filters you already use.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="9">
+<div class="screenshot-wrap">
+<picture><source srcset="graph_spotify.webp" type="image/webp"/><img alt="Single layer graph of a Spotify archive with six genre groups and 3560 artists, and the inspector open on one group" height="1152" loading="lazy" src="graph_spotify.png" width="1761"/></picture>
+</div>
+<p class="screenshot-caption">
+          A single layer graph of a Spotify archive: 6 groups and 3,560 artists, with the inspector open on one group.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="10">
+<div class="screenshot-wrap">
+<picture><source srcset="graph_spotify_2.webp" type="image/webp"/><img alt="Graph inspector showing one artist's listening history, albums, top tracks and recent plays" height="1067" loading="lazy" src="graph_spotify_2.png" width="1390"/></picture>
+</div>
+<p class="screenshot-caption">
+          The graph knows what each node is: an artist's listening history, albums, top tracks and recent plays, read straight from the archive.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="11">
+<div class="screenshot-wrap">
+<img alt="Remote Git repository opened in Sorana as a workspace canvas with 521 history items grouped into 12 areas of work" height="800" loading="lazy" src="remote_git_log.png" width="1086"/>
+</div>
+<p class="screenshot-caption">
+          A remote Git repository opened like a workspace: 521 items from its history grouped into 12 areas of work, ready to search and graph.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="12">
+<div class="screenshot-wrap">
+<img alt="3D workspace graph of a remote Git repository with 12 groups and 521 history items" height="1067" loading="lazy" src="remote_git_log_graph.png" width="1390"/>
+</div>
+<p class="screenshot-caption">
+          The same remote repository as a 3D workspace graph: 12 areas of work and 521 history items, with the Graph inspector a click away.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="13">
+<div class="screenshot-wrap">
+<img alt="Windows System log opened in Sorana as a workspace canvas with 1,273 events grouped into 8 categories" height="828" loading="lazy" src="windows_system_log.png" width="898"/>
+</div>
+<p class="screenshot-caption">
+          Windows System log as a board: 1,273 events sorted into 8 categories, so you can ask what failed, what changed, and when.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="14">
+<div class="screenshot-wrap">
+<img alt="Sorana workspace canvas with 100 Polymarket prediction markets grouped into 9 narrative categories" height="858" loading="lazy" src="polymarket_trends.png" width="1038"/>
+</div>
+<p class="screenshot-caption">
+          Prediction markets as a workspace source: 100 markets grouped into 9 narratives, from sports and monetary policy to geopolitics and crypto, ready to inspect, reopen, and graph.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="15">
+<div class="screenshot-wrap">
+<picture><source srcset="example_monid_reddit.webp" type="image/webp"/><img alt="Sorana workspace with Monid Reddit posts grouped into model announcement, benchmark, review and discussion boards beside an embedded Reddit post" decoding="async" height="1021" loading="lazy" src="example_monid_reddit.png" width="1289"/></picture>
+</div>
+<p class="screenshot-caption">
+          Monid social search as a workspace source: Reddit posts grouped by topic, with the original thread open in the local browser beside the board.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="16">
+<div class="screenshot-wrap">
+<picture><source srcset="example_monid_reddit_2.webp" type="image/webp"/><img alt="Sorana Monid Reddit board beside the local browser comments panel showing 18 of 21 comments on a post" decoding="async" height="1106" loading="lazy" src="example_monid_reddit_2.png" width="1314"/></picture>
+</div>
+<p class="screenshot-caption">
+          Read the Reddit post and its comments in the side panel, right next to the grouped board, without leaving Sorana.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="17">
+<div class="screenshot-wrap">
+<picture><source srcset="example_monid_reddit_3.webp" type="image/webp"/><img alt="Sorana workspace with a second Monid Reddit search grouped into topics beside an embedded Reddit post about Mistral models" decoding="async" height="1021" loading="lazy" src="example_monid_reddit_3.png" width="1388"/></picture>
+</div>
+<p class="screenshot-caption">
+          Every Monid query becomes its own board. Group models, benchmarks, reviews and community reaction, then open any post to read the thread.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="18">
+<div class="screenshot-wrap">
+<img alt="Sorana Agent Sync Constellation: three sync links between the System Agent, a workspace agent, and a project agent, with the inspector open" height="874" loading="lazy" src="agent_sync_link.png" width="1109"/>
+</div>
+<p class="screenshot-caption">
+          Agent Sync Constellation: link agents and sync their memories, documents, and chat sessions, manually or on a schedule.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="19">
+<div class="screenshot-wrap">
+<img alt="Open windows source reading visible top-level windows into classified and grouped cards on a canvas" decoding="async" height="726" loading="lazy" src="aicono_windows.png" width="902"/>
+</div>
+<p class="screenshot-caption">
+          Open windows is a source on Windows: read the visible windows, classify and group them on a canvas, and apply the arrangement back to real windows. Windows only.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="20">
+<div class="screenshot-wrap">
+<img alt="Window Overview mini map of grouped open windows, always on top" class="window-overview-shot" decoding="async" height="189" loading="lazy" src="windows_overview.png" style="width:258px;max-width:100%;height:auto;display:block;margin-left:auto;margin-right:auto;object-fit:contain;" width="258"/>
+</div>
+<p class="screenshot-caption">
+          Window Overview: a small always on top mini map of the saved windows board. Use it to navigate a messy desktop: zoom, pan or fit the board, then double click any window to bring that real window to the front. Windows only.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="21">
+<div class="screenshot-wrap">
+<picture><source srcset="taskbar_icons.webp" type="image/webp"/><img alt="Sorana Taskbar icons grouped into Web Browsers, AI, Development, File Management and Transfer, Media and Graphics, Networking and System Utilities" decoding="async" height="684" loading="lazy" src="taskbar_icons.png" width="940"/></picture>
+</div>
+<p class="screenshot-caption">
+          Taskbar icons is a source on Windows: read the pinned shortcuts and running apps in taskbar order, classify and group them on a canvas, write the pinned order back with Apply order, and restore from a backup. Windows only.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="22">
+<div class="screenshot-wrap">
+<picture><source srcset="installed_apps.webp" type="image/webp"/><img alt="Sorana Workspace Graph of installed apps: 183 apps in 8 groups (Browsers, Development Tools, Games, Media and Graphics, System Utilities, AI Assistants, Communication, File Transfer), node size by disk size" decoding="async" height="687" loading="lazy" src="installed_apps.png" width="841"/></picture>
+</div>
+<p class="screenshot-caption">
+          Installed apps is a source on Windows, Linux and MacOS: read the apps on your computer, group them on a board, and see each app in the graph by the size it takes on disk.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="23">
+<div class="screenshot-wrap">
+<picture><source srcset="tray_apps.webp" type="image/webp"/><img alt="Sorana canvas with tray app icons grouped into Communication, AI Assistants, System Utilities, Hardware and Drivers, Storage Devices, Network Utilities, Security and Protection, and Media and Audio" decoding="async" height="699" loading="lazy" src="tray_apps.png" width="868"/></picture>
+</div>
+<p class="screenshot-caption">
+          Tray app icons is a source: read the icons in your tray area onto a board, back up the current order, and move them into a new order or restore the old one.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="24">
+<div class="screenshot-wrap">
+<picture><source srcset="example_openalex.webp" type="image/webp"/><img alt="Sorana workspace with 48 OpenAlex papers grouped into research topic boards, and the OpenAlex work page open in the local browser beside them, with search, year, access and citation filters" decoding="async" height="1075" loading="lazy" src="example_openalex.png" width="1440"/></picture>
+</div>
+<p class="screenshot-caption">
+          OpenAlex papers as a workspace source: 48 works grouped into research topics, with search, year, access and citation filters, and the work open in the local browser beside the board.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="25">
+<div class="screenshot-wrap hero-fit-wrap">
+<img alt="Sorana Appearance dialog showing 12 themes grouped by family with dark and light mode controls and a Compare all themes button" decoding="async" height="714" loading="lazy" src="appearance.png" width="684"/>
+</div>
+<p class="screenshot-caption">
+          Appearance: 12 themes in six families, each with a dark and a light mode, grouped so you can compare and pick the right identity.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="26">
+<div class="screenshot-wrap hero-fit-wrap">
+<img alt="Theme Gallery detail view for Memphis Pop showing colour swatches, ink ladder, typography, element specimen, and answer previews" decoding="async" height="1390" loading="lazy" src="theme_galldery.png" width="1200"/>
+</div>
+<p class="screenshot-caption">
+          Theme Gallery: Memphis Pop in detail, with its colour ladder, typography, shape, pattern, and answer previews in one view.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="27">
+<div class="screenshot-wrap hero-fit-wrap">
+<img alt="Theme Gallery detail view for Club Marquee showing colour swatches, ink ladder, typography, element specimen, and answer previews" decoding="async" height="1390" loading="lazy" src="theme_gallery_2.png" width="1200"/>
+</div>
+<p class="screenshot-caption">
+          Theme Gallery: Club Marquee in detail, with acid gold accents on indigo black and a pale periwinkle light mode.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="28">
+<div class="screenshot-wrap hero-fit-wrap">
+<img alt="Theme Gallery detail view for Horizon Console showing colour swatches, ink ladder, typography, element specimen, and answer previews" decoding="async" height="1390" loading="lazy" src="theme_gallery_3.png" width="1200"/>
+</div>
+<p class="screenshot-caption">
+          Theme Gallery: Horizon Console in detail, with a cyan instrument grid, cut corners, and the full element specimen.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="29">
+<div class="screenshot-wrap">
+<picture><source srcset="exampe_theme.webp" type="image/webp"/><img alt="Sorana chat in a warm dark theme with a formatted answer, rating table, and the conversation list beside it" decoding="async" height="1190" loading="lazy" src="exampe_theme.png" width="1606"/></picture>
+</div>
+<p class="screenshot-caption">
+          A themed chat with readable answers: headings, tables, and status colours follow the active theme, and the conversation list stays in view.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="30">
+<div class="screenshot-wrap hero-fit-wrap">
+<picture><source srcset="example_rich_openui.webp" type="image/webp"/><img alt="Sorana chat with a rich OpenUI answer showing stat cards, a profile table, and numbered operating steps in a dark olive theme" decoding="async" height="1229" loading="lazy" src="example_rich_openui.png" width="1238"/></picture>
+</div>
+<p class="screenshot-caption">
+          Rich OpenUI answers follow the same theme contract: stat cards, table rows, code headers, and numbered steps stay clear in dark and light mode.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="31">
+<div class="screenshot-wrap hero-fit-wrap hero-portrait-wrap">
+<picture><source srcset="right_panel_files.webp" type="image/webp"/><img alt="Sorana right panel File explorer with a filter field, workspace folder tree, and a menu to open an item in Visual Studio Code, Command Prompt, File Explorer, or copy its path" decoding="async" height="1017" loading="lazy" src="right_panel_files.png" width="481"/></picture>
+</div>
+<p class="screenshot-caption">
+          Right panel File explorer: filter the workspace tree and open an item in VS Code or the terminal.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="32">
+<div class="screenshot-wrap hero-fit-wrap hero-portrait-wrap">
+<picture><source srcset="right_panel_browser.webp" type="image/webp"/><img alt="Sorana right panel Local browser with an address bar and the Import browser data dialog for Chrome cookies and extensions" decoding="async" height="1022" loading="lazy" src="right_panel_browser.png" width="468"/></picture>
+</div>
+<p class="screenshot-caption">
+          Right panel Local browser: open pages beside the board and import cookies, sign ins, and extensions from another browser profile.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="33">
+<div class="screenshot-wrap hero-fit-wrap hero-portrait-wrap">
+<picture><source srcset="right_panel_browser_settings.webp" type="image/webp"/><img alt="Sorana Local browser settings menu with DevTools, hard reload, recent pages, profiles, import cookies, and clear cache actions" decoding="async" height="1017" loading="lazy" src="right_panel_browser_settings.png" width="460"/></picture>
+</div>
+<p class="screenshot-caption">
+          Browser settings: recent pages, profiles, import and clear controls, and DevTools in one menu.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="34">
+<div class="screenshot-wrap hero-fit-wrap hero-portrait-wrap">
+<picture><source srcset="right_panel_changes.webp" type="image/webp"/><img alt="Sorana right panel Git log listing uncommitted changed files with added and removed line counts and a file filter" decoding="async" height="1021" loading="lazy" src="right_panel_changes.png" width="467"/></picture>
+</div>
+<p class="screenshot-caption">
+          Right panel Git log: filter uncommitted changes and see added and removed line counts for each file.
+        </p>
+</div>
+<div aria-hidden="true" class="hero-slide" data-index="35">
+<div class="screenshot-wrap">
+<picture><source srcset="render_path_text.webp" type="image/webp"/><img alt="Sorana chat with the Text answer style active, showing a Markdown launch plan with headings, a bullet list, and a table" decoding="async" height="900" loading="lazy" src="render_path_text.png" width="1200"/></picture>
+</div>
+<p class="screenshot-caption">
+          Text answer style: clean Markdown with headings, lists, and tables, selected with one click beside the composer.
+        </p>
+</div>
+<div class="hero-slide active" data-index="36">
+<div class="screenshot-wrap">
+<picture><source srcset="render_path_rich.webp" type="image/webp"/><img alt="Sorana chat with the Rich answer style active, showing a launch plan with stat cards, a checklist, tabs, steps, and a warning callout" decoding="async" height="900" loading="lazy" src="render_path_rich.png" width="1200"/></picture>
+</div>
+<p class="screenshot-caption">
+          Rich answer style: an interactive briefing with stat cards, a checklist, tabs, steps, and a callout, selected with the render path toggle beside the composer.
+        </p>
+</div>
+<div aria-label="Screenshot slideshow controls" class="hero-slideshow-controls" data-slideshow-controls="" role="group">
+<button aria-label="Previous screenshot" data-slideshow-prev="" type="button">Previous</button>
+<span aria-atomic="true" aria-live="off" class="slideshow-status" data-slideshow-status="">1 / 37</span>
+<button data-slideshow-toggle="" type="button">Pause slideshow</button>
+<button aria-label="Next screenshot" data-slideshow-next="" type="button">Next</button>
+</div>
+</div>
+</div>
+<div class="hero-badge" style="gap:var(--space-3);margin-top:var(--space-4);">
+<span class="badge cloud"><span class="badge-dot"></span> 25+ cloud providers</span>
+<span class="badge local"><span class="badge-dot"></span> Local</span>
+<span class="badge free"><span class="badge-dot"></span>$0/mo with free-tier models · weekly promos</span>
+</div>
+<div class="hero-stats">
+<div class="stat">
+<span class="stat-number">25+</span>
+<span class="stat-label">$0/mo with free-tier models · weekly promos</span>
+</div>
+<div class="stat">
+<span class="stat-number">25+</span>
+<span class="stat-label">Providers</span>
+</div>
+<div class="stat">
+<span class="stat-number">∞</span>
+<span class="stat-label">Local Models</span>
+</div>
+<div class="stat">
+<span class="stat-number">100%</span>
+<span class="stat-label">Local &amp; Private</span>
+</div>
+</div>
+</section></main><script>window.addEventListener('load', function () { setTimeout(function () { var p = document.createElement('pre'); p.id = 'metrics'; p.hidden = true; p.textContent = 'client=' + document.documentElement.clientWidth + ' scroll=' + document.documentElement.scrollWidth + ' body=' + document.body.scrollWidth; document.body.appendChild(p); }, 500); });</script></body></html>
