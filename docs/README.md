@@ -12,6 +12,8 @@
 
 **The right panel is a docked tool panel.** Open it from the title bar in the main window or an agent chat window. Add tabs for File explorer, Local browser, Terminal, and Git log, switch or close tabs from the menu in the window title bar, and drag the divider to resize the panel. The panel remembers its width, open tabs, and active tab between sessions.
 
+**Prompt queue and prompt history are built into the chat.** Queue prompts from the composer while a turn is running. Each conversation keeps its own queue, and the queue survives an application restart. Clear and Delete offer undo. Press ArrowUp in an empty composer to open prompt history and edit or delete a stored prompt.
+
 ---
 
 ## What Is Sorana?
@@ -167,6 +169,9 @@ Every research answer arrives with structured citation claims, and the app keeps
 
 ### Supercharged Chat & MCP Tools
 Your AI brain connected to your knowledge and everything you can act on: web, email, calendar, files, and any other tool you connect. You stay in control while your agent works across all of them at once. Swap agent personas on the fly with the Prompt Manager. Every session is archived with full Markdown, reasoning, and tables, so you never lose context. A prompt rail down the chat's right edge shows one dash per prompt: hover to read it, click to jump there, or step with Alt+Up and Alt+Down. The Manage Agent Chats tab lists every chat with its message and compaction counts, where you can read a transcript, compact several behind one confirmation, or delete from the row menu.
+
+### Prompt Queue and Prompt History
+Queue prompts from the composer while a turn is running. Queues are saved per conversation and survive an application restart, and Clear and Delete offer undo. Press ArrowUp in an empty composer to open prompt history, where you can edit or delete a stored prompt.
 
 ### Calendar & Scheduling
 Connect Google Calendar and manage your schedule from chat. Create events, find free slots, and let Sorana plan your day.
@@ -667,6 +672,7 @@ Sorana is designed to make AI conversations useful, readable, and easy to contin
 
 - **Clear, easy-to-scan answers**, important details stand out instead of getting lost in a wall of text. Markdown and rich OpenUI answers share readable headings, tables, code headers, callouts, numbered steps, and stat cards, all styled by the active theme. Comparisons can be presented as clean, readable tables.
 - **Text or Rich answers, your choice**, switch the answer style beside the composer. Text gives you clean Markdown; Rich gives you interactive cards, tabs, stats, and steps. The selected style is saved and applies to new answers.
+- **Prompt queue and history**, queue prompts while a turn runs, keep queues per conversation across restarts, undo Clear and Delete, and open prompt history with ArrowUp to edit or delete a stored prompt.
 - **Context that stays with your work**, Sorana remembers relevant facts, preferences, and project details, so you spend less time repeating yourself.
 - **Chat with your files**, ask questions about PDFs, documents, scans, and images in plain language. Sorana finds the useful information inside your archive.
 - **Goal-driven execution from one conversation**, give Sorana a goal and it plans and works through it across your files, email, and calendar while you stay in control.
