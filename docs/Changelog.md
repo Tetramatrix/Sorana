@@ -1,5 +1,32 @@
 📋 Changelog 📋
 
+📅 24.12.26 - Version 1.1.28
+
+🆕 New Features
+🆕 Quality Decision Reporting: every quality decision now carries a stable identifier and a schema version, and all quality decision writers use one transition path. A calibration report groups judge results by prompt hash, judge model, judge role, judge independence and response type. The reviewer statistics keep their old OpenTelemetry keys and add the skip and calibration reports.
+🆕 A Leaner Chat Window Rail: the standalone chat window rail shows only the Agents and Close glyphs. About, Manage Models and Health stay reachable from the main window rail.
+
+🔄 Improvements & Changes
+🔄 One Visible Answer And One Judge View: reviewer, verdict, judge, completion, claim map and memory capture read one visible answer view and one judge input. Evidence records keep bounded full content, so source facts in the middle of a page reach the judge.
+🔄 Judge Evidence Fits The Budget Better: judge evidence excerpts rank facts from the question and the visible answer, a small row set can use more of the digest budget, and tight payload budgets keep useful detail and section markers.
+🔄 One Judge Outcome Path: one JudgeOutcome recorder owns judge results, with judge provenance, settled decision protection and fixed skip detail codes. Unsupported decision schema versions are rejected on read. The numeric judge score veto is retired from the quick round, the synthesis reviewer and the advisor check, while the grounding coverage floor and the advisor disagreement downgrade stay.
+🔄 Shared Response Type Resolver: the quality decision helper and the publication ledger share one response type fallback order, and a stale delivery exemption cannot replace a settled decision type.
+🔄 Finalizer And Evidence Cleanup: the finalizer, refusal reason handling and disabled server apology matcher use one result and ordered stages. Reviewer evidence text helpers moved into the shared judge evidence module, claim tokenization and entity matching share one date gate, and memory scope entity matching reuses its extracted names.
+
+🐛 Bug Fixes
+🐛 The Judge Sees The Facts On A Page: web research evidence kept only a 900 char preview, so facts in the middle of a five page turn never reached the judge. Evidence records now keep up to 4000 chars of full content, and the judge digest keeps the page facts.
+🐛 An Oracle Draw Reaches The Judge: a nested I Ching draw now reaches the evidence envelope and the judge digest, with derived identities before the text packets. A stale turn 1 deferral notice stays out of the session evidence cache, and the 1200 char cache keeps the reading numbers.
+🐛 Workspace MCP Servers Start: an enabled MCP server saved in a workspace agent as only an enabled flag now resolves the global server definition, so TMDB, CoinGecko and other external servers start and call tools. Explicit disabled entries stay disabled, structured binding overrides keep the global transport, args and prompt fields, and the tools summary resolves the same way.
+🐛 MCP Prompt Cleanup Keeps Its Text: prompt injection skips explicit disabled servers and no longer appends their system prompt. Legacy prompt block cleanup keeps surrounding text, handles CRLF separators and repeated blocks, and strips stale MCP prompt sections when no server is enabled.
+🐛 A Rejected Preserved Answer Keeps Its Reason: the refusal notice and logs now carry the real reason a preserved answer was rejected, and planning notes are told apart from a layer 4 rejection.
+🐛 Disabled Server Apology Is Checked Tightly: confirmed structured failures are separated from the legacy apology matcher, and a partial answer still counts as an answer.
+🐛 Chat Title Backfill Reports Skipped Sessions: apply and dry run use one scan, return the same skipped session count and follow the same limit rule.
+🐛 The OpenAlex Board Filter Accepts Unnamed Icons: icons without a name field still match by title, author, year, open access and citations.
+
+🛡️ Security & Stability
+🛡️ Review Events Are Written Once: review events dedupe on the durable sink and a bounded process cache, and a failed review event write goes to a bounded retry queue. A failed quality decision write leaves state, skip counts and review events unchanged.
+🛡️ Pending Judge Outcomes Are Bounded: the pending judge outcome field is declared in the state schema, keeps at most 8 entries, and a failed or empty terminal write restores the pending outcome.
+
 📅 22.12.26 - Version 1.1.27
 
 🆕 New Features
