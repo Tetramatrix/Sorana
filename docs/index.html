@@ -90,7 +90,7 @@
         "Portable app for Windows, Linux, and MacOS with local models via Lemonade, Ollama, and LM Studio"
       ],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "screenshot": ["model_manager.png", "right_panel_files.png", "right_panel_browser.png", "right_panel_browser_settings.png", "right_panel_changes.png", "example_rich_openui.png", "example_openalex.png", "example_approval.png", "appearance.png", "theme_galldery.png", "theme_gallery_2.png", "theme_gallery_3.png", "exampe_theme.png", "tmdb.png", "spotify_groups.png", "composition.png", "composition_graph.png", "workspace_graph_1.png", "memory_graph.png", "grouping_movies_example.png", "polymarket_trends.png", "remote_git_log.png", "remote_git_log_graph.png", "graph_spotify.png", "graph_spotify_2.png", "windows_system_log.png", "agent_sync_link.png", "aicono_windows.png", "windows_overview.png", "taskbar_icons.png", "installed_apps.png", "tray_apps.png", "example_monid_reddit.png", "example_monid_reddit_2.png", "example_monid_reddit_3.png", "render_path_text.png", "render_path_rich.png"],
+      "screenshot": ["model_manager.png", "right_panel_files.png", "right_panel_browser.png", "right_panel_browser_settings.png", "right_panel_changes.png", "example_rich_openui.png", "example_openalex.png", "example_approval.png", "appearance.png", "theme_gallery.png", "theme_gallery_2.png", "theme_gallery_3.png", "exampe_theme.png", "tmdb.png", "spotify_groups.png", "composition.png", "composition_graph.png", "workspace_graph_1.png", "memory_graph.png", "grouping_movies_example.png", "polymarket_trends.png", "remote_git_log.png", "remote_git_log_graph.png", "graph_spotify.png", "graph_spotify_2.png", "windows_system_log.png", "agent_sync_link.png", "aicono_windows.png", "windows_overview.png", "taskbar_icons.png", "installed_apps.png", "tray_apps.png", "example_monid_reddit.png", "example_monid_reddit_2.png", "example_monid_reddit_3.png", "render_path_text.png", "render_path_rich.png"],
       "url": "https://tetramatrix.github.io/Sorana/",
       "downloadUrl": "https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana.exe",
       "author": { "@type": "Organization", "name": "Tetramatrix" },
@@ -728,7 +728,7 @@
       </div>
       <div class="hero-slide" data-index="26" aria-hidden="true">
         <div class="screenshot-wrap hero-fit-wrap">
-          <img src="theme_galldery.png" alt="Theme Gallery detail view for Memphis Pop showing colour swatches, ink ladder, typography, element specimen, and answer previews" width="1200" height="1390" loading="lazy" decoding="async">
+          <img src="theme_gallery.png" alt="Theme Gallery detail view for Memphis Pop showing colour swatches, ink ladder, typography, element specimen, and answer previews" width="1200" height="1390" loading="lazy" decoding="async">
         </div>
         <p class="screenshot-caption">
           Theme Gallery: Memphis Pop in detail, with its colour ladder, typography, shape, pattern, and answer previews in one view.
@@ -849,45 +849,68 @@
 </section>
 
 <!-- HOW SORANA WORKS -->
-<section class="section" id="how-it-works">
+<section class="section" id="how-it-works" aria-labelledby="how-it-works-title">
+  <span id="overview" class="anchor-alias" aria-hidden="true"></span>
   <div class="section-header split">
-    <h2>How Sorana <em>works.</em></h2>
-    <p>Give your workspace a goal. This is the harness loop: Sorana plans the work, dispatches specialized subagents, web research, and code analysis, acts across your files, email, calendar, and knowledge base, then reviews the results. All on your machine.</p>
+    <h2 id="how-it-works-title">Your knowledge. Your harness. <em>Your rules.</em></h2>
+    <p>Here is the loop behind every task, from your goal to a checked answer. You see each step Sorana takes, and you decide what it may change on your machine.</p>
   </div>
-  <div class="steps">
-    <div class="step">
-      <div class="step-number">1</div>
-      <h3>Plan</h3>
-      <p>Breaks your goal into ordered steps, picks the right tools and models for each part, and decides what can run in parallel.</p>
+  <ul class="harness-promises" aria-label="What stays with you">
+    <li><strong>Your knowledge</strong> stays local</li>
+    <li><strong>Your harness</strong> runs subagents in parallel</li>
+    <li><strong>Your rules</strong> gate every write and external action</li>
+  </ul>
+  <div class="harness-layout">
+    <div class="harness-left">
+      <ol class="harness-steps" aria-label="How Sorana works">
+        <li class="harness-step">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div>
+            <h3>Plan</h3>
+            <p>Breaks your goal into ordered steps, picks the right tools and models for each part, and decides what can run in parallel.</p>
+          </div>
+        </li>
+        <li class="harness-step">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div>
+            <h3>Dispatch</h3>
+            <p>Sends specialized subagents for research, code analysis, fact-check, or review to work in parallel, each with its own budget and scope.</p>
+          </div>
+        </li>
+        <li class="harness-step">
+          <span class="step-number" aria-hidden="true">3</span>
+          <div>
+            <h3>Act</h3>
+            <p>Runs the steps across your files, web, email, and calendar. Writes and external actions pause for your approval first.</p>
+          </div>
+        </li>
+        <li class="harness-step">
+          <span class="step-number" aria-hidden="true">4</span>
+          <div>
+            <h3>Review &amp; correct</h3>
+            <p>Checks its own results, retries on failure, then assembles the final answer with a full trace of what was done and why.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="overview-video">
+        <iframe src="https://www.youtube.com/embed/IItG9BwXkqo" title="Sorana demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="harness-video-note">See Sorana in action in this early demo. A fresh video of the latest version is coming soon.</p>
     </div>
-    <div class="step-arrow">→</div>
-    <div class="step">
-      <div class="step-number">2</div>
-      <h3>Dispatch</h3>
-      <p>Sends specialized subagents, web research, code analysis, fact-check or review, to work on parts in parallel, each with its own budget and scope.</p>
+    <div class="harness-media">
+      <figure class="harness-shot harness-shot--wide">
+        <picture><source srcset="example_rich_openui.webp" type="image/webp"><img src="example_rich_openui.png" alt="Sorana chat showing a Rich answer with a quality check notice at the top, stat cards, a confirmed profile table, and numbered operating steps in a dark olive theme" width="1238" height="1229" loading="lazy" decoding="async"></picture>
+        <figcaption><span class="harness-shot-tag">Review &amp; correct</span>The harness checks its own work and tells you when an answer did not pass the quality check.</figcaption>
+      </figure>
+      <figure class="harness-shot harness-shot--half">
+        <picture><source srcset="example_approval.webp" type="image/webp"><img src="example_approval.png" alt="Sorana Approval required dialog listing a ListenBrainz export action with Approve, Reject, and an always allow or deny rule option" width="1120" height="915" loading="lazy" decoding="async"></picture>
+        <figcaption><span class="harness-shot-tag">Your rules</span>Writes and external actions pause for your approval, with persistent allow or deny rules.</figcaption>
+      </figure>
+      <figure class="harness-shot harness-shot--half">
+        <picture><source srcset="example_openalex.webp" type="image/webp"><img src="example_openalex.png" alt="Sorana workspace with 48 OpenAlex papers grouped into research topic boards, and the OpenAlex work page open in the local browser beside them" width="1440" height="1075" loading="lazy" decoding="async"></picture>
+        <figcaption><span class="harness-shot-tag">Your knowledge</span>Papers grouped on the workspace canvas, with the source open in the local browser.</figcaption>
+      </figure>
     </div>
-    <div class="step-arrow">→</div>
-    <div class="step">
-      <div class="step-number">3</div>
-      <h3>Act</h3>
-      <p>Runs the steps across your files, web, email, and calendar. The primary agent stays in control while specialized workers handle their assigned parts.</p>
-    </div>
-    <div class="step-arrow">→</div>
-    <div class="step">
-      <div class="step-number">4</div>
-      <h3>Review &amp; correct</h3>
-      <p>Checks its own results, retries on failure, then assembles the final answer. You see the full trace of what was done and why.</p>
-    </div>
-  </div>
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-4);margin-top:var(--space-10);">
-    <figure style="max-width:520px;margin:0;">
-      <picture><source srcset="Sorana_Multi_Agent_Pipeline.webp" type="image/webp"><img src="Sorana_Multi_Agent_Pipeline.png" alt="A primary agent dispatching specialized subagents" loading="lazy" width="640" height="400" style="width:100%;border-radius:8px;"></picture>
-      <figcaption style="text-align:center;margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);">A primary agent dispatching specialized subagents.</figcaption>
-    </figure>
-    <figure style="max-width:520px;margin:0;">
-      <picture><source srcset="Agent%20Process%20Trace.webp" type="image/webp"><img src="Agent%20Process%20Trace.png" alt="Every step planned, acted, and reviewed, traceable" loading="lazy" width="640" height="400" style="width:100%;border-radius:8px;"></picture>
-      <figcaption style="text-align:center;margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);">Every step planned, acted, and reviewed, traceable.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -898,34 +921,6 @@
        style="display:inline-block;width:728px;height:90px"
        data-ad-client="ca-pub-6449563648591184"
        data-ad-slot="8924662119"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-
-<!-- OVERVIEW -->
-<section class="section" id="overview">
-  <div class="section-header split">
-    <h2>Your knowledge. <em>Your harness.</em> Your rules.</h2>
-    <p>Sorana is a personal desktop AI knowledge workspace and agent harness that learns from your documents, conversations, and actions and uses that memory to help you work across your files, web, email, and calendar.</p>
-  </div>
-  <div class="overview-grid">
-    <div class="overview-text">
-      <p><strong>Sorana is a desktop AI knowledge workspace. It learns from every conversation, file, and preference, building a lasting memory of your projects and thinking style. Open it tomorrow and it already knows where you left off. When a task needs it, Sorana dispatches specialized subagents to work in parallel then reviews the results before answering.</strong></p>
-      <p>Visualize your entire knowledge base on a spatial 2D canvas, chat with any document in plain language, and let your AI handle repetitive tasks. Organize files, research topics, manage emails and your calendar, all without leaving your workspace.</p>
-      <p><strong>Everything runs on your machine. Your data stays yours.</strong></p>
-    </div>
-    <div class="overview-video">
-      <iframe src="https://www.youtube.com/embed/IItG9BwXkqo" title="Sorana demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    </div>
-  </div>
-</section>
-
-<!-- AD SPOT B -->
-<div class="ad-container">
-  <p class="ad-label">Sponsored</p>
-  <ins class="adsbygoogle"
-       style="display:inline-block;width:468px;height:60px"
-       data-ad-client="ca-pub-6449563648591184"
-       data-ad-slot="6119369521"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
@@ -1161,7 +1156,7 @@
           <figcaption>Appearance: filter themes by family and preview each identity in dark or light mode.</figcaption>
         </figure>
         <figure>
-          <img src="theme_galldery.png" alt="Theme Gallery detail view for Memphis Pop showing colour swatches, ink ladder, typography, element specimen, and answer previews" loading="lazy" decoding="async" width="1200" height="1390">
+          <img src="theme_gallery.png" alt="Theme Gallery detail view for Memphis Pop showing colour swatches, ink ladder, typography, element specimen, and answer previews" loading="lazy" decoding="async" width="1200" height="1390">
           <figcaption>Theme Gallery: inspect every styled element of Memphis Pop before you apply it.</figcaption>
         </figure>
         <figure>
@@ -2127,21 +2122,24 @@
       <tr><th scope="row">Provider goes down or hits quota</th><td class="win">Automatic failover to your Backup or Spare model. Dead free tiers pause until reset.</td><td>Endpoint and model choice is manual. No failover behavior described.</td><td>Depends on plugin or provider. No automatic failover.</td><td>Wait, upgrade, or switch manually.</td></tr>
       <tr><th scope="row">Multi-agent orchestration</th><td class="win">A primary agent plans your work, dispatches specialized subagents in parallel, and reviews their results before answering.</td><td>Autonomous agents plan, call tools, and work through tasks.</td><td>Simple automations and community plugins.</td><td>Basic workflows and skills available with paid plans.</td></tr>
       <tr><th scope="row">See how answers are built</th><td class="win">See the full trace of every step planned, searched, and reviewed to reach the answer.</td><td>Agent tracing is not described on the current site.</td><td>Plugin-dependent transparency. Limited by design.</td><td>Agent tracing varies by service and plan.</td></tr>
-      <tr><th scope="row">Sources you can verify</th><td class="win">Every answer lists the web pages and documents it used, with relevance-filtered citations you can verify.</td><td>Deep Research gathers, reads, and cites sources.</td><td>Plugin-dependent citation support.</td><td>Citations vary by service and plan.</td></tr>
-      <tr><th scope="row">Portable</th><td class="win">Portable executable for Windows, Linux, and MacOS. Runs from a USB stick with no installation, no account, and no registry changes.</td><td>Self-hosted web app. No portable-desktop claim.</td><td>Obsidian local files. Notion requires account and sync.</td><td>Cloud and web only. Limited desktop applications.</td></tr>
-      <tr><th scope="row">AI takes action</th><td class="win">Built-in automation across files, web, email, and calendar.</td><td>Tools, MCP, email, research, and autonomous agents.</td><td>View and edit. Limited native AI actions.</td><td>Paid connectors with separate setup.</td></tr>
-      <tr><th scope="row">Goal-driven autonomy</th><td class="win">Plans multi-step work, dispatches specialized subagents in parallel, acts with 90+ tools, and reviews its own work before answering.</td><td>Autonomous agents plan, call tools, and work through tasks.</td><td>Workflow plugins available. No native autonomous agent.</td><td>Agent modes and workflows available with paid plans.</td></tr>
-      <tr><th scope="row">Visual knowledge canvas</th><td class="win">AI-organised 2D spatial canvas for visual knowledge management.</td><td>Visual canvas is not described on the current site.</td><td>Obsidian Canvas (manual). Notion database views.</td><td>Chat-first interface. Canvas features limited or absent.</td></tr>
-      <tr><th scope="row">Chat with documents</th><td class="win">Chat with hundreds of papers, books, and scanned notes across your whole workspace.</td><td>Document editor. Document-chat scope is not described.</td><td>Community plugins for document chat.</td><td>Project uploads and per-session context.</td></tr>
-      <tr><th scope="row">Image OCR &amp; Vision AI</th><td class="win">Built-in OCR with AI vision fallback for images and documents.</td><td>Image gallery. OCR and vision are not described.</td><td>External tools or plugins required.</td><td>Vision features vary by service.</td></tr>
-      <tr><th scope="row">Tool integrations</th><td class="win">Built in MCP servers (memory, files, web search including Monid, Monid social and LinkedIn search, Gmail, Google Calendar, ListenBrainz and Spotify music history, I Ching oracle, Polymarket tools, OpenAlex scholarly search and paper boards) plus the ToolForest aggregator with 30+ toolkits over one connection, keyless CoinGecko crypto market data, and the TMDB movie and TV database.</td><td>Built-in tools plus any MCP server you connect.</td><td>Plugin marketplace. No native AI agents.</td><td>Connector marketplaces vary by service.</td></tr>
-      <tr><th scope="row">Calendar &amp; Scheduling</th><td class="win">Manage Gmail and Google Calendar through natural chat.</td><td>Calendar and scheduling are not described.</td><td>View-only calendar plugins.</td><td>Calendar connectors vary by service.</td></tr>
-      <tr><th scope="row">AI remembers you</th><td class="win">Persistent memory that remembers your projects, preferences, and decisions.</td><td>Persistent memory across all conversations.</td><td>Manual notes and tags. No persistent AI memory.</td><td>Memory features vary by service and plan.</td></tr>
-      <tr><th scope="row">Stays useful over months</th><td class="win">Quietly condenses older conversations while keeping the important context for months of continued work.</td><td>Persistent memory across conversations. Retention period not stated.</td><td>Manual organization. No AI context retention.</td><td>Context retention varies by service.</td></tr>
-      <tr><th scope="row">Cost</th><td class="win">Free to use. $0/mo with free-tier cloud models or local models. Your choice.</td><td>Open source and free. Self-hosted.</td><td>Free tier available. Paid tiers for collaboration and sync.</td><td>Subscription pricing varies by model and provider.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Sources you can verify</th><td class="win">Every answer lists the web pages and documents it used, with relevance-filtered citations you can verify.</td><td>Deep Research gathers, reads, and cites sources.</td><td>Plugin-dependent citation support.</td><td>Citations vary by service and plan.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Portable</th><td class="win">Portable executable for Windows, Linux, and MacOS. Runs from a USB stick with no installation, no account, and no registry changes.</td><td>Self-hosted web app. No portable-desktop claim.</td><td>Obsidian local files. Notion requires account and sync.</td><td>Cloud and web only. Limited desktop applications.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">AI takes action</th><td class="win">Built-in automation across files, web, email, and calendar.</td><td>Tools, MCP, email, research, and autonomous agents.</td><td>View and edit. Limited native AI actions.</td><td>Paid connectors with separate setup.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Goal-driven autonomy</th><td class="win">Plans multi-step work, dispatches specialized subagents in parallel, acts with 90+ tools, and reviews its own work before answering.</td><td>Autonomous agents plan, call tools, and work through tasks.</td><td>Workflow plugins available. No native autonomous agent.</td><td>Agent modes and workflows available with paid plans.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Visual knowledge canvas</th><td class="win">AI-organised 2D spatial canvas for visual knowledge management.</td><td>Visual canvas is not described on the current site.</td><td>Obsidian Canvas (manual). Notion database views.</td><td>Chat-first interface. Canvas features limited or absent.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Chat with documents</th><td class="win">Chat with hundreds of papers, books, and scanned notes across your whole workspace.</td><td>Document editor. Document-chat scope is not described.</td><td>Community plugins for document chat.</td><td>Project uploads and per-session context.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Image OCR &amp; Vision AI</th><td class="win">Built-in OCR with AI vision fallback for images and documents.</td><td>Image gallery. OCR and vision are not described.</td><td>External tools or plugins required.</td><td>Vision features vary by service.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Tool integrations</th><td class="win">Built in MCP servers (memory, files, web search including Monid, Monid social and LinkedIn search, Gmail, Google Calendar, ListenBrainz and Spotify music history, I Ching oracle, Polymarket tools, OpenAlex scholarly search and paper boards) plus the ToolForest aggregator with 30+ toolkits over one connection, keyless CoinGecko crypto market data, and the TMDB movie and TV database.</td><td>Built-in tools plus any MCP server you connect.</td><td>Plugin marketplace. No native AI agents.</td><td>Connector marketplaces vary by service.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Calendar &amp; Scheduling</th><td class="win">Manage Gmail and Google Calendar through natural chat.</td><td>Calendar and scheduling are not described.</td><td>View-only calendar plugins.</td><td>Calendar connectors vary by service.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">AI remembers you</th><td class="win">Persistent memory that remembers your projects, preferences, and decisions.</td><td>Persistent memory across all conversations.</td><td>Manual notes and tags. No persistent AI memory.</td><td>Memory features vary by service and plan.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Stays useful over months</th><td class="win">Quietly condenses older conversations while keeping the important context for months of continued work.</td><td>Persistent memory across conversations. Retention period not stated.</td><td>Manual organization. No AI context retention.</td><td>Context retention varies by service.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Cost</th><td class="win">Free to use. $0/mo with free-tier cloud models or local models. Your choice.</td><td>Open source and free. Self-hosted.</td><td>Free tier available. Paid tiers for collaboration and sync.</td><td>Subscription pricing varies by model and provider.</td></tr>
     </tbody>
   </table>
   <p id="cost-note" style="font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-2);">*Publicly disclosed approximate cost as of 2026; Sorana lets you use those same models without subscription if you already have API credits, or swap in free-tier and local models instead. Odysseus cells reflect its public website as checked on 2026-09-09; "not described" means the current site does not claim that capability.</p>
+  </div>
+  <div class="expand-toggle-wrap">
+    <button type="button" class="btn-outline" id="toggleComparison" aria-expanded="false">Show all 18 comparisons ↓</button>
   </div>
 </section>
 
@@ -2497,6 +2495,16 @@
   </div>
 </section>
 
+<!-- AD SPOT B -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:468px;height:60px"
+       data-ad-client="ca-pub-6449563648591184"
+       data-ad-slot="6119369521"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
 <!-- SUPPORT -->
 <section class="section section-alt" id="support">
   <div class="section-header split">
@@ -2688,11 +2696,11 @@
       <summary>Does my data leave my machine?</summary>
       <p>By default, everything stays local. Sorana runs on your machine and stores its workspace data in a local <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;font-size:0.8rem;background:var(--color-surface-2);padding:2px 6px;border-radius:4px;">.sorana/</code> folder. Cloud providers are only used when you explicitly connect an API key.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can I run it from a USB stick?</summary>
       <p>Yes. Sorana is a portable executable. Run it directly. No installation, no registry changes, no admin rights required.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Is there an installed version for Windows?</summary>
       <p>Yes. The Microsoft Store offers a signed package that installs Sorana like a normal Windows app: it appears in the Start menu and in Apps and features, and it updates itself. It is the same application as the portable executable. Choose the portable .exe when you want to run Sorana from any folder or from a USB stick with no installation. Get the installed build from the <a href="https://apps.microsoft.com/detail/9n8c43pzc1rn" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.</p>
     </details>
@@ -2713,100 +2721,103 @@
       <summary>Is Sorana really an autonomous AI agent?</summary>
       <p>Yes. Give Sorana a goal and it plans the steps, picks the right tools, and works through them on its own. Reading files, searching the web, and querying your knowledge base happen automatically. Writes to your filesystem and external actions like email and calendar pause for your approval first, and you decide per action, and you can set persistent allow/deny rules. Every step is traceable in the agent trace, and nothing leaves your machine unless you connect a provider.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Does Sorana use multiple AI agents?</summary>
       <p>When a task needs it, Sorana dispatches specialized subagents: a web researcher, a code analyst, a fact-check or review agent each with its own budget, running parts of the work in parallel. The workspace assembles and reviews the results before answering.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Is Sorana an agent harness?</summary>
       <p>Yes. A harness is the runtime that turns a model into an agent: it reads files, runs tools, keeps a plan, and keeps working. Sorana is a private desktop harness — give it a goal and it plans the steps, dispatches specialized subagents in parallel with per-agent budgets, acts across files, web, email and calendar with 90+ tools, and reviews its own work. It is model-agnostic (25+ cloud providers plus local models) and everything runs on your machine.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>How do I chat with my music history?</summary>
       <p>Open a Spotify export through Open Workspace and it becomes a local listening history to answer from, imported alongside its artist classification and grouping. Ask for top artists, now-playing, or recent listens directly. For a full ListenBrainz history, enable the built-in server and paste your ListenBrainz user token in the Configure dialog, then ask for an export: Sorana queues it as a background job, imports the archive locally, and answers across years of listening.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can I open a music archive in Sorana?</summary>
       <p>Yes. Point Open Workspace at a Spotify export and Sorana reads the zips where they are, keeps every artist, classifies them, and lays the groups out on the workspace canvas. A ListenBrainz history archive opens from its folder the same way. You can drag the board, rename groups, compare and edit the categories before grouping, and reopen it later; an Update keeps the names you reviewed. The same Spotify import becomes a listening history you can query in plain language, such as "Who are my top 20 artists this year?" or "Show my listening and skip statistics for the last month."</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can I open more than one folder at once?</summary>
       <p>Yes. Open Workspace holds more than one folder at a time: Add folder... puts another folder beside the root, and every visible folder is drawn as its own complete frame with its own groups, grid, agent cards, grouping context and intel, so nothing is merged, copied or overwritten. Folders inside one another are joined by a folder connector, and the layer map jumps to any frame. Composition view keeps every frame on screen with one shared camera and lets you drag whole groups and agent cards inside any writable frame; Open layer gives one folder its own full view. The Graph button opens the whole composition as one 3D graph with layer nodes and inter-layer links, or a single layer's own graph when you pick one.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can I explore my workspace and memories in 3D?</summary>
       <p>Yes. Workspace Graph 3D turns a grouped folder into a 3D scene with one hub per category, files and folders shaded from their hub, and filters for size, age, and media runtime. Click any node to inspect it, or double click to open it. Memory Graph 3D maps an agent's memories, entities, and tags as a typed force layout, so clusters, orphans, and duplicates are easy to see, with full editing and an inspector for every node.</p>
     </details>
 
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can Sorana analyze Git repositories?</summary>
       <p>Yes. Open a local Git repository in place, or paste a remote https, ssh, git or file URL and Sorana keeps a local clone. It reads the commit history, classifies commits by the area of the codebase or the kind of work they describe and groups them, and lays them out as a workspace board. Reopen the board later, inspect it in the 3D graph, and ask which area changed most, when a feature landed, or what a release contained.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can Sorana analyze system logs?</summary>
       <p>Yes. Open a log file, a folder of logs, or a platform system log such as Windows System, Windows Application, journald, or macOS. Sorana aggregates thousands of events, classifies them by event kind and groups them, and turns the raw stream into a workspace board. You can ask what failed, what changed, or when a service last restarted, with the event details attached.</p>
     </details>
 
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>What does ToolForest add?</summary>
       <p>ToolForest is a hosted MCP aggregator with 30+ toolkits over a single connection: Google Workspace, prediction markets like Polymarket, global news via GDELT, Reddit, X, fitness trackers, flashcards and more. Add your API key, authorize toolkits at app.toolforest.io, and ask normally. Its tools are separate from Sorana's built in Gmail, Google Calendar, ListenBrainz, Monid, OpenAlex, and Polymarket servers.</p>
     </details>
 
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>What does the Monid integration add?</summary>
       <p>Monid is a built in MCP server and workspace source in Sorana. Add a free Monid API key in MCP settings under Monid, then ask for Reddit, TikTok or YouTube posts, LinkedIn people search, or a web search. You can also open a Monid social board, where Sorana classifies and groups the posts by topic. Every fetch saves a local snapshot, and Rebuild or Update reads it without another Monid call. Sorana uses only the free Monid endpoints.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>How does OpenAlex work in Sorana?</summary>
       <p>OpenAlex is a built in MCP server and workspace source. Add a free OpenAlex API key in MCP settings, then search scholarly works, read one with its authors, abstract, topics and citations, follow citing and referenced papers, or find authors, institutions, journals and topics. You can also open an OpenAlex papers board, where Sorana groups papers into research topics from a saved local snapshot. Filter by title or author, year, access and citations, then double click a paper to read its work page in the local browser; the card menu opens the free full text or a PDF.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>How does Polymarket work in Sorana?</summary>
       <p>Polymarket is a built in MCP server and workspace source. Eight read only tools cover the public Gamma API with no wallet, account, or API key, and every fetch saves a timestamped local snapshot so later questions read the snapshot instead of the network. You can also open a Polymarket market board, where Sorana groups markets by narrative and risk so sports, monetary policy, crypto, geopolitics, and tail risks become groups you can rename, reopen, inspect, and place beside other sources in Composition view.</p>
     </details>
 
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can I check crypto prices in chat?</summary>
       <p>Yes. Add the CoinGecko server from the MCP Marketplace and then ask in plain language: "What is bitcoin's price in USD right now?" or "What is Bitcoin Cash trading at right now?". It needs no account and no API key. It covers prices, market caps, trading volumes and coin metadata for Bitcoin, Bitcoin Cash, Ethereum and thousands of coins besides.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can I look up movies and TV shows in chat?</summary>
       <p>Yes. Add the TMDB server from the MCP Marketplace and ask in plain language: "What is trending this week?" or "Where can I stream Dune Part Two in Germany?". It searches movies, shows and people and returns cast and crew, ratings, trailers and recommendations, discovers titles by genre, date or rating, and tells you where a title streams in your region. Setup needs a free TMDB read access token from the TMDB settings page and Node.js 24 or newer.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>How does the I Ching oracle work?</summary>
       <p>Ask a question in plain language, or start from one of the oracle badges on the empty chat. The built in I Ching server ships enabled, with nothing to download, no setup step and no API key. The assistant casts the reading and reads it back: the hexagram that came up, what it says about your situation, where the moving lines are heading, and one step worth taking next. It covers yarrow draws, derived and changing hexagrams, the sexagenary clock for a date and place, and the probability tables behind the draw. Everything runs from a bundled library on your machine, with no account and no network call. The Wilhelm and Talis English translations and the German classic text are included for reading the source yourself.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>What happens to long conversations?</summary>
       <p>Sorana quietly condenses older parts of a conversation while keeping the important context, so conversations that span weeks or months stay fast and easy to continue.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can I switch between Text and Rich answers?</summary>
       <p>Yes. A toggle beside the chat composer switches the answer style between Text and Rich. Text returns clean Markdown with headings, lists, links, and tables. Rich returns an interactive layout built from 19 OpenUI components such as cards, stats, tabs, accordions, steps, progress bars, callouts, timelines, and buttons. New answers follow the selected style, earlier answers keep the format they arrived in, and the choice is saved for the next session.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>What does an Agent Sync link connect?</summary>
       <p>A link joins one anchor agent to one or more members: the System Agent and every project agent are listed automatically, and a workspace agent joins once you point at its folder. Members are not linked to each other.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>What are streams, and which way do they flow?</summary>
       <p>A link can carry memory, documents, and chat sessions, in any combination, with memory as the recommended default. Each stream pushes from the anchor to its members, pulls from a member into the anchor, or runs both ways, and a member can override the direction.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>How do manual and scheduled syncs work?</summary>
       <p>Run now syncs a link immediately and Dry run previews what would move. Sync automatically keeps it current every 5 minutes up to once a day in the background, even with the Agent Sync window closed, and every run reports copied, updated, skipped, and error counts.</p>
     </details>
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Does Sorana have a file explorer, local browser, terminal, and Git log in the right panel?</summary>
       <p>Yes. Sorana has a docked right panel beside the chat in the main window and in agent chat windows. Open it from the title bar and choose File explorer, Local browser, Terminal, or Git log for each tab; the tab menu adds, switches and closes tabs. Drag the divider to resize the panel, and it remembers its width, open tabs and active tab between sessions. File explorer filters the workspace tree and creates files and folders. Local browser keeps back and forward history, profiles, recent pages, DevTools and cookie, sign in and extension import. Terminal runs commands in the workspace folder with Stop, Restart and Clear controls, and Git log lists uncommitted changes and recent commits.</p>
     </details>
 
-    <details class="faq-item">
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
       <summary>Can I queue prompts and reopen my prompt history?</summary>
       <p>Yes. You can queue prompts from the composer while a turn is running. Queues are saved per conversation and survive an application restart, and Clear and Delete offer undo. Press ArrowUp in an empty composer to open prompt history, where you can edit or delete a stored prompt.</p>
     </details>
-  </div>
+      <div class="expand-toggle-wrap">
+      <button type="button" class="btn-outline" id="toggleFaq" aria-expanded="false">Show 24 more questions ↓</button>
+    </div>
+</div>
 </section>
 
 <!-- AD SPOT H -->

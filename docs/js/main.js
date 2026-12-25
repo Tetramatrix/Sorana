@@ -491,7 +491,8 @@
         row.classList.toggle('is-collapsed-row', expanded);
       });
       compBtn.setAttribute('aria-expanded', String(!expanded));
-      compBtn.textContent = expanded ? 'Show all 18 comparisons ↓' : 'Show fewer comparisons ↑';
+      var totalComparisons = document.querySelectorAll('#comparison tbody tr').length || 18;
+      compBtn.textContent = expanded ? 'Show all ' + totalComparisons + ' comparisons ↓' : 'Show fewer comparisons ↑';
     });
   }
 
@@ -504,7 +505,7 @@
         item.classList.toggle('is-collapsed-faq', expanded);
       });
       faqBtn.setAttribute('aria-expanded', String(!expanded));
-      faqBtn.textContent = expanded ? 'Show 22 more questions ↓' : 'Show fewer questions ↑';
+      faqBtn.textContent = expanded ? 'Show ' + extras.length + ' more questions ↓' : 'Show fewer questions ↑';
     });
   }
 })();
