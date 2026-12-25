@@ -242,8 +242,10 @@ nav.scrolled {
   section[id], #main { scroll-margin-top: 124px; }
 }
 .btn-outline {
+  background: transparent;
   border: 1px solid var(--color-border);
   color: var(--color-text);
+  font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
   padding: var(--space-2) var(--space-5);
@@ -254,17 +256,23 @@ nav.scrolled {
   display: inline-block;
 }
 .btn-outline:hover { border-color: var(--color-primary); background: var(--color-primary-dim); }
-#toggleFeatures {
+#toggleFeatures,
+#toggleComparison,
+#toggleFaq {
   border-color: rgba(255,255,255,0.35);
   background: rgba(255,255,255,0.06);
   color: var(--color-text);
 }
-#toggleFeatures:hover {
+#toggleFeatures:hover,
+#toggleComparison:hover,
+#toggleFaq:hover {
   border-color: var(--color-primary);
   background: var(--color-primary-dim);
   color: var(--color-primary);
 }
-[data-theme="light"] #toggleFeatures {
+[data-theme="light"] #toggleFeatures,
+[data-theme="light"] #toggleComparison,
+[data-theme="light"] #toggleFaq {
   border-color: rgba(17,24,39,0.35);
   background: var(--color-surface-2);
 }
@@ -2371,3 +2379,113 @@ footer {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--color-bg); }
 ::-webkit-scrollbar-thumb { background: var(--color-surface-3); border-radius: 3px; }
+
+/* ── VARIANT B: CHAPTER & PILLAR TABS ── */
+.chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+.chapter-tabs--left {
+  justify-content: flex-start;
+  margin-bottom: var(--space-6);
+}
+.chapter-tab {
+  appearance: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.chapter-tab:hover {
+  color: var(--color-text);
+  border-color: rgba(62, 207, 178, 0.35);
+}
+.chapter-tab[aria-selected="true"],
+.chapter-tab.active {
+  background: var(--color-primary-dim);
+  color: var(--color-primary);
+  border-color: rgba(62, 207, 178, 0.45);
+}
+.tab-panel[hidden] {
+  display: none !important;
+}
+
+/* Fixed 16:10 showcase frame so all chapter screenshots keep consistent height */
+.showcase-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--color-surface);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 0 0 1px rgba(62,207,178,0.08),
+    0 24px 80px rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.showcase-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* 4-column concrete workflow strip */
+.workflow-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-10);
+}
+.workflow-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+.workflow-card h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+.workflow-card p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+/* Collapsible comparison rows & FAQs */
+.is-collapsed-row,
+.is-collapsed-faq {
+  display: none !important;
+}
+.expand-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+.ab-variant-link {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  font-size: var(--text-xs);
+}
+@media (max-width: 768px) {
+  .showcase-frame {
+    border-radius: var(--radius-xl);
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<script>
+(function(){
+  var stored=localStorage.getItem('theme');
+  if(stored){document.documentElement.setAttribute('data-theme',stored);}
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches){
+    document.documentElement.setAttribute('data-theme','light');
+  }
+})();
+</script>
+<script src="js/ab-test.js"></script>
+
+<!-- Google Ads -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6449563648591184"
+     crossorigin="anonymous"></script>
+
+<title>Sorana — Local Desktop AI Workspace</title>
+<meta name="description" content="Organize folders and archives on a visual canvas, chat with your documents, and run multi-step agents locally or with your own API key.">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://tetramatrix.github.io/Sorana/">
+<meta name="theme-color" content="#0e0f11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<!-- NAV -->
+<nav aria-label="Primary">
+  <div class="nav-brand">
+    <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="14" cy="14" r="12" stroke="#3ecfb2" stroke-width="1.5" fill="none"/>
+      <circle cx="14" cy="14" r="5" fill="#3ecfb2" opacity="0.8"/>
+      <circle cx="14" cy="5" r="2" fill="#3ecfb2"/>
+      <circle cx="21.5" cy="10" r="2" fill="#3ecfb2" opacity="0.5"/>
+      <circle cx="21.5" cy="18" r="2" fill="#3ecfb2" opacity="0.5"/>
+      <circle cx="14" cy="23" r="2" fill="#3ecfb2" opacity="0.3"/>
+      <circle cx="6.5" cy="18" r="2" fill="#3ecfb2" opacity="0.5"/>
+      <circle cx="6.5" cy="10" r="2" fill="#3ecfb2" opacity="0.5"/>
+    </svg>
+    Sorana
+    </a>
+    <span class="version-pill" title="Current Sorana version">v1.1.27</span>
+  </div>
+  <button id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" style="display:none;background:none;border:none;color:var(--color-text);cursor:pointer;font-size:var(--text-xl);padding:var(--space-2);">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#features">Features</a>
+    <a href="#mcp">MCP</a>
+    <a href="#models">Models</a>
+    <a href="#providers">Providers</a>
+    <a href="#setup">Setup</a>
+    <a href="#discover">Discover</a>
+    <a href="support.html">Support</a>
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana.exe" data-download="windows" class="btn-primary" aria-label="Download Sorana for Windows">Windows</a>
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana" data-download="linux-portable" class="btn-primary" data-linux-download aria-haspopup="dialog" aria-controls="linuxDownloadModal" aria-label="Download Sorana for Linux">Linux</a>
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="macos" class="btn-primary" aria-label="Download Sorana for MacOS">MacOS</a>
+    <button id="themeToggle" type="button" aria-label="Switch to light mode" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;font-size:var(--text-lg);padding:var(--space-2);">🌙</button>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow-row">
+    <div class="hero-eyebrow">
+      Desktop AI Workspace · Local or Bring-Your-Own-Key · Windows, Linux &amp; MacOS
+    </div>
+    <span class="version-pill" id="versionPill" title="Current Sorana version">v1.1.27</span>
+  </div>
+  <h1>Your files, notes, and AI tools in one local workspace.<br><em>That remembers everything.</em></h1>
+  <p class="hero-sub">
+    Organize folders and archives on a visual canvas, chat with your documents, and run multi-step agents across files, web, email, and calendar. Bring your own API key or run local models—your data stays on your machine.
+  </p>
+  <div class="hero-actions">
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana.exe" data-download="windows" class="btn-primary">Download Windows</a>
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana" data-download="linux-portable" class="btn-primary" data-linux-download aria-haspopup="dialog" aria-controls="linuxDownloadModal">Download Linux</a>
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="macos" class="btn-primary">Download MacOS</a>
+    <a href="https://apps.microsoft.com/detail/9n8c43pzc1rn" target="_blank" rel="noopener noreferrer" class="btn-store" aria-label="Get Sorana from Microsoft Store">
+      <img src="ms-store.svg" alt="Get it from Microsoft" loading="lazy" width="180" height="40">
+    </a>
+    <a href="#features" class="btn-outline">Explore capabilities ↓</a>
+  </div>
+
+  <div class="showcase" data-tabs-group="hero-showcase">
+    <div class="chapter-tabs" role="tablist" aria-label="Product views">
+      <button type="button" class="chapter-tab" role="tab" aria-selected="true" data-tab-target="hero-canvas">Canvas &amp; Archives</button>
+      <button type="button" class="chapter-tab" role="tab" aria-selected="false" data-tab-target="hero-graphs">3D Knowledge Graphs</button>
+      <button type="button" class="chapter-tab" role="tab" aria-selected="false" data-tab-target="hero-panel">Right Panel &amp; Browser</button>
+      <button type="button" class="chapter-tab" role="tab" aria-selected="false" data-tab-target="hero-sync">Agent Sync</button>
+      <button type="button" class="chapter-tab" role="tab" aria-selected="false" data-tab-target="hero-themes">Themes &amp; Rich Answers</button>
+    </div>
+
+    <div class="tab-panel" id="hero-canvas" role="tabpanel">
+      <div class="showcase-frame">
+        <picture><source srcset="grouping_movies_example.webp" type="image/webp"><img src="grouping_movies_example.png" alt="Sorana workspace canvas with 2090+ movie files grouped into genres" width="1140" height="820" fetchpriority="high"></picture>
+      </div>
+      <p class="screenshot-caption">Classify and group large folders, media archives, Git repositories, or research papers onto one spatial 2D canvas.</p>
+    </div>
+
+    <div class="tab-panel" id="hero-graphs" role="tabpanel" hidden>
+      <div class="showcase-frame">
+        <img src="workspace_graph_1.png" alt="Sorana Workspace Graph: a grouped folder drawn as a 3D scene with one hub per category" width="1180" height="925" loading="lazy">
+      </div>
+      <p class="screenshot-caption">Explore files, memories, entities, and listening or commit history as an interactive 3D graph with live filters and an inspector.</p>
+    </div>
+
+    <div class="tab-panel" id="hero-panel" role="tabpanel" hidden>
+      <div class="showcase-frame">
+        <picture><source srcset="right_panel_files.webp" type="image/webp"><img src="right_panel_files.png" alt="Sorana right panel File explorer with a filter field, workspace folder tree, and quick actions" width="481" height="1017" loading="lazy"></picture>
+      </div>
+      <p class="screenshot-caption">A docked right panel puts a file explorer, local browser (with profile/cookie import), terminal, and Git log beside your chat.</p>
+    </div>
+
+    <div class="tab-panel" id="hero-sync" role="tabpanel" hidden>
+      <div class="showcase-frame">
+        <img src="agent_sync_link.png" alt="Sorana Agent Sync Constellation linking System, workspace, and project agents" width="1109" height="874" loading="lazy">
+      </div>
+      <p class="screenshot-caption">Link your System, workspace, and project agents into a constellation and sync memories, documents, or chats locally on a schedule.</p>
+    </div>
+
+    <div class="tab-panel" id="hero-themes" role="tabpanel" hidden>
+      <div class="showcase-frame">
+        <picture><source srcset="render_path_rich.webp" type="image/webp"><img src="render_path_rich.png" alt="Sorana chat with Rich answer style showing stat cards, checklist, tabs, steps, and callout" width="1200" height="900" loading="lazy"></picture>
+      </div>
+      <p class="screenshot-caption">Switch between clean Markdown (Text) and interactive OpenUI cards (Rich) beside the composer, styled across 12 theme identities.</p>
+    </div>
+  </div>
+
+  <div class="hero-badge" style="gap:var(--space-3);margin-top:var(--space-4);">
+    <span class="badge cloud"><span class="badge-dot"></span> 25+ cloud providers</span>
+    <span class="badge local"><span class="badge-dot"></span> Local models</span>
+    <span class="badge free"><span class="badge-dot"></span> $0/mo with free-tier or local models</span>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-number">$0</span>
+      <span class="stat-label">BYOK &amp; Local Forever</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">25+</span>
+      <span class="stat-label">Providers</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">90+</span>
+      <span class="stat-label">Built-in Tools</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">Local &amp; Private</span>
+    </div>
+  </div>
+</section>
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="section-header split">
+    <h2>What Sorana <em>actually does.</em></h2>
+    <p>No cloud lock-in, no re-explaining your projects every morning. Four core loops in one native desktop app.</p>
+  </div>
+  <div class="workflow-strip">
+    <div class="workflow-card">
+      <h3>Organize &amp; Visualize</h3>
+      <p>Drop in messy folders, movie archives, Git repos, or Spotify exports. Sorana classifies items into boards and lets you inspect them in 3D graphs.</p>
+    </div>
+    <div class="workflow-card">
+      <h3>Chat with Documents</h3>
+      <p>Ask questions across hundreds of PDFs, notes, and scanned images (with built-in OCR and vision fallback) and get source-cited answers.</p>
+    </div>
+    <div class="workflow-card">
+      <h3>Run Agents with Guardrails</h3>
+      <p>Give Sorana a multi-step goal. It plans, dispatches parallel subagents across files, web, Gmail, and Calendar, and asks before sensitive actions.</p>
+    </div>
+    <div class="workflow-card">
+      <h3>Keep It Local</h3>
+      <p>Run models locally via Lemonade, Ollama, LM Studio, or Llama.cpp, or connect 25+ cloud providers with automatic Backup and Spare failover.</p>
+    </div>
+  </div>
+  <div class="overview-grid">
+    <div class="overview-text">
+      <p><strong>Persistent memory that carries across sessions.</strong> Sorana remembers your projects, preferences, and declined actions—and quietly condenses older turns so long-running work stays fast.</p>
+      <p><strong>Built to run anywhere.</strong> Built in Rust and Tauri for Windows, Linux, and MacOS. Run it as a portable executable from a USB stick with no account required, or install via the Microsoft Store.</p>
+    </div>
+    <div class="overview-video">
+      <iframe src="https://www.youtube.com/embed/IItG9BwXkqo" title="Sorana demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+<!-- AD SPOT A -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:728px;height:90px"
+       data-ad-client="ca-pub-6449563648591184"
+       data-ad-slot="8924662119"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- HOW SORANA WORKS -->
+<section class="section" id="how-it-works">
+  <div class="section-header split">
+    <h2>How Sorana <em>works.</em></h2>
+    <p>Give your workspace a goal. This is the harness loop: Sorana plans the work, dispatches specialized subagents, web research, and code analysis, acts across your files, email, calendar, and knowledge base, then reviews the results. All on your machine.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Plan</h3>
+      <p>Breaks your goal into ordered steps, picks the right tools and models for each part, and decides what can run in parallel.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Dispatch</h3>
+      <p>Sends specialized subagents, web research, code analysis, fact-check or review, to work on parts in parallel, each with its own budget and scope.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Act</h3>
+      <p>Runs the steps across your files, web, email, and calendar. The primary agent stays in control while specialized workers handle their assigned parts.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3>Review &amp; correct</h3>
+      <p>Checks its own results, retries on failure, then assembles the final answer. You see the full trace of what was done and why.</p>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-4);margin-top:var(--space-10);">
+    <figure style="max-width:520px;margin:0;">
+      <picture><source srcset="Sorana_Multi_Agent_Pipeline.webp" type="image/webp"><img src="Sorana_Multi_Agent_Pipeline.png" alt="A primary agent dispatching specialized subagents" loading="lazy" width="640" height="400" style="width:100%;border-radius:8px;"></picture>
+      <figcaption style="text-align:center;margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);">A primary agent dispatching specialized subagents.</figcaption>
+    </figure>
+    <figure style="max-width:520px;margin:0;">
+      <picture><source srcset="Agent%20Process%20Trace.webp" type="image/webp"><img src="Agent%20Process%20Trace.png" alt="Every step planned, acted, and reviewed, traceable" loading="lazy" width="640" height="400" style="width:100%;border-radius:8px;"></picture>
+      <figcaption style="text-align:center;margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted);">Every step planned, acted, and reviewed, traceable.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <a class="fb-adbar" href="https://freebuff.com/?ref=ref-79a3f30b-4b6a-4572-a271-29a2eb21761b" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="fb-adbody">
+      <span class="fb-adhead"><span class="fb-adlink">Free AI coding agent with GPT, DeepSeek, MiMo &amp; more. No subscription, no API key.</span></span>
+      <span class="fb-addesc">Freebuff runs in your terminal with GPT, Luna, MiMo 2.5, DeepSeek, GLM 5.2 and more. Zero setup, frontier models included.</span>
+      <span class="fb-adurl">https://<b>freebuff.com</b>/</span>
+    </span>
+    <span class="fb-adbtn">Try it free &rarr;</span>
+  </a>
+</div>
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-header">
+    <h2>Capabilities by <em>pillar.</em></h2>
+    <p>Browse by area instead of scrolling through thirty cards. Everything runs in one native workspace.</p>
+  </div>
+
+  <div data-tabs-group="feature-pillars">
+    <div class="chapter-tabs chapter-tabs--left" role="tablist" aria-label="Feature categories">
+      <button type="button" class="chapter-tab" role="tab" aria-selected="true" data-tab-target="pillar-workspace">Workspace &amp; Canvas</button>
+      <button type="button" class="chapter-tab" role="tab" aria-selected="false" data-tab-target="pillar-agents">Memory &amp; Agents</button>
+      <button type="button" class="chapter-tab" role="tab" aria-selected="false" data-tab-target="pillar-graphs">3D Graphs &amp; Sources</button>
+      <button type="button" class="chapter-tab" role="tab" aria-selected="false" data-tab-target="pillar-mcp">Research &amp; Feeds (MCP)</button>
+      <button type="button" class="chapter-tab" role="tab" aria-selected="false" data-tab-target="pillar-themes">Themes &amp; Answers</button>
+    </div>
+
+    <div class="tab-panel" id="pillar-workspace" role="tabpanel">
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Docked Right Panel</h3>
+          <p>Keep a File Explorer (filter, rename, reveal, open in VS Code), a Local Browser (profiles, private tabs, DevTools, cookie/extension import), a workspace Terminal, and Git uncommitted changes right beside your chat.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Projects Canvas</h3>
+          <p>A dedicated canvas alongside your main Workspace where every project gets its own card, its own assistant, its own managed folder, and its own notes.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Smart Archive Grouping</h3>
+          <p>Classify and group thousands of files, papers, or movie folders by topic or genre on a spatial 2D board you can pan, zoom, and reopen anytime.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Composition View</h3>
+          <p>Open multiple folder layers as frames on one canvas, joined by real containment connectors, with a corner layer map for navigation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="pillar-agents" role="tabpanel" hidden>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Agent Sync Constellation <span class="model-tag free">v1.1.27</span></h3>
+          <p>Link your System Agent, workspace agents, and project agents. Sync memories, documents, or chats in Push, Pull, or Both directions manually, with Dry Run, or on a 5-minute to daily schedule.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Prompt Queue &amp; ArrowUp History <span class="model-tag free">v1.1.27</span></h3>
+          <p>Queue follow-up prompts while a turn is running—saved per conversation and preserved across restarts. Press ArrowUp in an empty composer to edit or reuse past prompts.</p>
+        </div>
+        <div class="feature-card">
+          <h3>8 Model Roles + Auto Failover</h3>
+          <p>Assign specialized models to 8 role slots (use fast, cheap models for routine tasks) with per-role Backup and a global Spare for automatic failover when a provider hits quota.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Guardrails &amp; Full Trace</h3>
+          <p>Approve sensitive actions before they run, inspect the full Plan → Dispatch → Act → Review trace, and rely on automatic context condensation for multi-month projects.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="pillar-graphs" role="tabpanel" hidden>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Workspace Graph 3D</h3>
+          <p>View any grouped folder, installed app list, or composition as a 3D scene with one hub per category, filters for size, age, and media runtime, and a node inspector.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Memory Graph 3D</h3>
+          <p>Inspect your agent's memories, entities, and tags as a typed 3D force layout. Edit, link, and prune memories directly from the inspector.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Git History &amp; System Logs</h3>
+          <p>Open local or remote Git repositories and Windows/platform system logs as grouped boards and 3D graphs to ask what changed, what failed, and when.</p>
+        </div>
+        <div class="feature-card">
+          <h3>OS &amp; App Boards</h3>
+          <p>Group Open Windows (with an always-on-top Window Overview mini map), Taskbar icons, Tray app icons, and Installed apps (sized by disk usage).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="pillar-mcp" role="tabpanel" hidden>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>OpenAlex Paper Boards</h3>
+          <p>Built-in MCP server for scholarly works, authors, institutions, and citations. Group papers by topic with year, open-access, and citation filters.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Monid Social &amp; Web Search</h3>
+          <p>Search Reddit, TikTok, YouTube, LinkedIn, and the web into grouped topic boards, with Reddit threads and comments open in the side browser.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Polymarket, Spotify &amp; ListenBrainz</h3>
+          <p>Track prediction markets by narrative and risk, or import your full Spotify / ListenBrainz listening history into artist boards and 3D graphs.</p>
+        </div>
+        <div class="feature-card">
+          <h3>90+ Tools &amp; ToolForest</h3>
+          <p>Native Gmail, Google Calendar, CoinGecko, TMDB, I Ching oracle, plus the ToolForest aggregator connecting 30+ toolkits over a single MCP connection.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="pillar-themes" role="tabpanel" hidden>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>12 Theme Identities in 6 Families <span class="model-tag free">v1.1.27</span></h3>
+          <p>Each theme defines its own dark &amp; light palette, body/display/code fonts, corner shape, heading style, and background pattern—applied across chats, dialogs, and 3D graphs.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Theme Gallery Compare View</h3>
+          <p>Preview all 12 identities (from Horizon Console and Old Library to Memphis Pop) in both dark and light modes with full element specimens before applying.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Text or Rich Answer Toggle <span class="model-tag free">v1.1.27</span></h3>
+          <p>Switch beside the composer between clean Markdown (Text) and interactive OpenUI briefings (Rich) with 19 components: stat cards, tabs, steps, timelines, and callouts.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Rust &amp; Tauri Native Shell</h3>
+          <p>Rebuilt desktop interface with crisp rendering, native window management, system tray integration, and low memory overhead—even as a portable binary.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="ad-container">
+    <p class="ad-label">Sponsored</p>
+    <a class="or-adbar" href="https://openrouter.ai/models?q=free" target="_blank" rel="noopener noreferrer">
+      <span class="or-adbody">
+        <span class="or-adhead"><span class="or-adlink">openrouter/free. Auto-picks top-rated free models.</span></span>
+        <span class="or-addesc">Get a free API key in 30 seconds. OpenRouter routes you to the best available free model from its catalog. No credit card required.</span>
+        <span class="or-adurl">https://<b>openrouter.ai</b>/models?q=free</span>
+      </span>
+      <span class="or-adbtn">Try it free &rarr;</span>
+    </a>
+  </div>
+<!-- COMPARISON -->
+<section class="section section-alt" id="comparison">
+  <div class="section-header split">
+    <h2 id="comparison-title">How Sorana <em>compares.</em></h2>
+    <p>Compare Sorana with note apps, cloud assistants, and other self-hosted AI workspaces.</p>
+  </div>
+  <div class="comparison-scroll" role="region" aria-labelledby="comparison-title" tabindex="0" style="overflow-x: auto; display: block;">
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>What you get</th>
+        <th>Sorana</th>
+        <th>Odysseus</th>
+        <th>Obsidian / Notion</th>
+        <th>ChatGPT / Claude / others</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Native desktop app. Runs fully offline &amp; private</th><td class="win">Native desktop app for Windows, Linux, and MacOS, portable or installed from the Microsoft Store on Windows. Runs on your machine with your data. Cloud only when you explicitly connect an API key.</td><td>Self-hosted web app. Local-first and no telemetry.</td><td>Obsidian local-first. Notion cloud-hosted.</td><td>Cloud-only. Your data on their servers.</td></tr>
+      <tr><th scope="row">Model flexibility</th><td class="win">Cloud and unlimited local models via Lemonade, Ollama, Llama.cpp, and LM Studio. 25+ providers plus capability probing on any model. Browse, favorite, and probe before you commit.</td><td>Bring your own models. Local or external endpoints with 270+ catalogued models.</td><td>No native AI. Optional plugins connect external providers.</td><td>One vendor per service. Limited switching between models.</td></tr>
+      <tr><th scope="row">The right AI for each task</th><td class="win">Assign any model to eight role slots. Use smaller models for routine roles to keep cloud AI bills low, with a Backup per role plus one global Spare for automatic failover.</td><td>Choose local or external endpoints. Compare several models side-by-side.</td><td>Single model per plugin or integration. No role-based routing.</td><td>One model per session. Stronger models require plan upgrade.</td></tr>
+      <tr><th scope="row">Provider goes down or hits quota</th><td class="win">Automatic failover to your Backup or Spare model. Dead free tiers pause until reset.</td><td>Endpoint and model choice is manual. No failover behavior described.</td><td>Depends on plugin or provider. No automatic failover.</td><td>Wait, upgrade, or switch manually.</td></tr>
+      <tr><th scope="row">Multi-agent orchestration</th><td class="win">A primary agent plans your work, dispatches specialized subagents in parallel, and reviews their results before answering.</td><td>Autonomous agents plan, call tools, and work through tasks.</td><td>Simple automations and community plugins.</td><td>Basic workflows and skills available with paid plans.</td></tr>
+      <tr><th scope="row">See how answers are built</th><td class="win">See the full trace of every step planned, searched, and reviewed to reach the answer.</td><td>Agent tracing is not described on the current site.</td><td>Plugin-dependent transparency. Limited by design.</td><td>Agent tracing varies by service and plan.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Sources you can verify</th><td class="win">Every answer lists the web pages and documents it used, with relevance-filtered citations you can verify.</td><td>Deep Research gathers, reads, and cites sources.</td><td>Plugin-dependent citation support.</td><td>Citations vary by service and plan.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Portable</th><td class="win">Portable executable for Windows, Linux, and MacOS. Runs from a USB stick with no installation, no account, and no registry changes.</td><td>Self-hosted web app. No portable-desktop claim.</td><td>Obsidian local files. Notion requires account and sync.</td><td>Cloud and web only. Limited desktop applications.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">AI takes action</th><td class="win">Built-in automation across files, web, email, and calendar.</td><td>Tools, MCP, email, research, and autonomous agents.</td><td>View and edit. Limited native AI actions.</td><td>Paid connectors with separate setup.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Goal-driven autonomy</th><td class="win">Plans multi-step work, dispatches specialized subagents in parallel, acts with 90+ tools, and reviews its own work before answering.</td><td>Autonomous agents plan, call tools, and work through tasks.</td><td>Workflow plugins available. No native autonomous agent.</td><td>Agent modes and workflows available with paid plans.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Visual knowledge canvas</th><td class="win">AI-organised 2D spatial canvas for visual knowledge management.</td><td>Visual canvas is not described on the current site.</td><td>Obsidian Canvas (manual). Notion database views.</td><td>Chat-first interface. Canvas features limited or absent.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Chat with documents</th><td class="win">Chat with hundreds of papers, books, and scanned notes across your whole workspace.</td><td>Document editor. Document-chat scope is not described.</td><td>Community plugins for document chat.</td><td>Project uploads and per-session context.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Image OCR &amp; Vision AI</th><td class="win">Built-in OCR with AI vision fallback for images and documents.</td><td>Image gallery. OCR and vision are not described.</td><td>External tools or plugins required.</td><td>Vision features vary by service.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Tool integrations</th><td class="win">Built in MCP servers (memory, files, web search including Monid, Monid social and LinkedIn search, Gmail, Google Calendar, ListenBrainz and Spotify music history, I Ching oracle, Polymarket tools, OpenAlex scholarly search and paper boards) plus the ToolForest aggregator with 30+ toolkits over one connection, keyless CoinGecko crypto market data, and the TMDB movie and TV database.</td><td>Built-in tools plus any MCP server you connect.</td><td>Plugin marketplace. No native AI agents.</td><td>Connector marketplaces vary by service.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Calendar &amp; Scheduling</th><td class="win">Manage Gmail and Google Calendar through natural chat.</td><td>Calendar and scheduling are not described.</td><td>View-only calendar plugins.</td><td>Calendar connectors vary by service.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">AI remembers you</th><td class="win">Persistent memory that remembers your projects, preferences, and decisions.</td><td>Persistent memory across all conversations.</td><td>Manual notes and tags. No persistent AI memory.</td><td>Memory features vary by service and plan.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Stays useful over months</th><td class="win">Quietly condenses older conversations while keeping the important context for months of continued work.</td><td>Persistent memory across conversations. Retention period not stated.</td><td>Manual organization. No AI context retention.</td><td>Context retention varies by service.</td></tr>
+      <tr class="is-collapsed-row" data-comp-extra><th scope="row">Cost</th><td class="win">Free to use. $0/mo with free-tier cloud models or local models. Your choice.</td><td>Open source and free. Self-hosted.</td><td>Free tier available. Paid tiers for collaboration and sync.</td><td>Subscription pricing varies by model and provider.</td></tr>
+    </tbody>
+  </table>
+  <div class="expand-toggle-wrap">
+    <button type="button" class="btn-outline" id="toggleComparison" aria-expanded="false">Show all 18 comparisons ↓</button>
+  </div>
+  <p id="cost-note" style="font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-2);">*Publicly disclosed approximate cost as of 2026; Sorana lets you use those same models without subscription if you already have API credits, or swap in free-tier and local models instead. Odysseus cells reflect its public website as checked on 2026-09-09; "not described" means the current site does not claim that capability.</p>
+  </div>
+</section>
+
+<!-- AD SPOT B -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:468px;height:60px"
+       data-ad-client="ca-pub-6449563648591184"
+       data-ad-slot="6119369521"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- TRUSTED BY -->
+<section class="section section-alt" id="testimonials">
+  <div class="section-header">
+    <h2>Trusted by the <em>community.</em></h2>
+    <p>Reviewed and recommended by publications and communities across the AI and software space.</p>
+    <p class="aggregate-rating">Average rating: <span class="stars">4.3 out of 5</span> from 3 rated reviews, 10 reviews in total</p>
+  </div>
+      <div class="testimonials-band">
+    <button type="button" class="testimonial-arrow prev" id="testimonialPrev" aria-label="Scroll testimonials left">‹</button>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <img src="majorgeeks.gif" alt="MajorGeeks" class="testimonial-logo" loading="lazy" width="140" height="56">
+        <div class="testimonial-source">MajorGeeks · ★ 5/5</div>
+        <p class="testimonial-quote">"A smart, slightly odd, and genuinely interesting Windows tool for organizing files with AI. The canvas, document chat, OCR, and local AI support give it a real purpose."</p>
+        <a href="https://www.majorgeeks.com/files/details/sorana.html" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="softpedia.png" alt="Softpedia" class="testimonial-logo" loading="lazy" width="140" height="56">
+        <div class="testimonial-source">Softpedia · ★ 4/5</div>
+        <p class="testimonial-quote">"Sorana is essentially an AI assistant combined with a file organizer, research tool, project workspace, automation system and model manager. The only thing is that you need to dedicate some time to set it up first."</p>
+        <a href="https://www.softpedia.com/get/System/File-Management/Sorana.shtml" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="trishtech-logo.png" alt="TrishTech" class="testimonial-logo logo-light-bg" loading="lazy" width="140" height="56">
+        <div class="testimonial-source">TrishTech</div>
+        <p class="testimonial-quote">"A capable, memory-persistent, privacy-respecting AI workspace that fits on a USB drive and costs nothing to run."</p>
+        <a href="https://www.trishtech.com/2026/05/sorana-the-private-ai-workspace-that-never-forgets-you/" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="poweredbyai-logo.svg" alt="PoweredByAI" class="testimonial-logo" loading="lazy" width="140" height="56">
+        <div class="testimonial-source">PoweredByAI</div>
+        <p class="testimonial-quote">"An innovative AI-powered visual workspace that revolutionizes the way individuals and teams organize, process, and interact with digital files."</p>
+        <a href="https://poweredbyai.app/project/sorana" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="mcpmarketlogo.png" alt="MCPMarket" class="testimonial-logo" loading="lazy" width="140" height="56">
+        <div class="testimonial-source">MCPMarket</div>
+        <p class="testimonial-quote">"Redefines digital organization by transforming traditional file management into an intelligent, visual AI workspace. Replaces rigid folders and forgetful chatbots with a persistent 2D canvas."</p>
+        <a href="https://mcpmarket.com/es/server/sorana" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="warp2search-logo.png" alt="Warp2Search" class="testimonial-logo" loading="lazy" width="140" height="56">
+        <div class="testimonial-source">Warp2Search</div>
+        <p class="testimonial-quote">"A bold step in the evolution of file organization tools, a free AI-powered visual workspace whose canvas, document chat, OCR, and flexible local or cloud AI support set it apart from traditional file management."</p>
+        <a href="https://www.warp2search.net/story/sorana-10770-released/" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="chip-logo.svg" alt="CHIP" class="testimonial-logo" loading="lazy" width="140" height="56">
+        <div class="testimonial-source">CHIP · ★ 4/5</div>
+        <p class="testimonial-quote">"Sorana brings order to cluttered files, documents, and projects with an AI powered interface. A useful tool for anyone managing many digital contents who wants to explore new ways of file organization with AI support."</p>
+        <a href="https://www.chip.de/download/office-produktivitaet-finanzen/sorana_58681706-33e8-4241-b0d2-7c59e561efc9.html" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="wischtig-logo.svg" alt="wischtig.de" class="testimonial-logo" loading="lazy" width="64" height="64">
+        <div class="testimonial-source">wischtig.de</div>
+        <p class="testimonial-quote">"Sorana is a desktop program that connects an AI assistant to your own files. You can tell it in plain language to go through a folder, rename files or group them by topic."</p>
+        <a href="https://wischtig.de/blog/dateien-mit-sorana-sortieren" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="malwaretips-logo.png" alt="MalwareTips" class="testimonial-logo" loading="lazy" width="56" height="56">
+        <div class="testimonial-source">MalwareTips Forums</div>
+        <p class="testimonial-quote">"Sorana is more ambitious than another AI chat wrapper: it combines document chat/RAG, persistent project memory, local or cloud models, and agents that can interact with files, the web, email, calendars and MCP tools. Promising and unusually feature-rich."</p>
+        <a href="https://malwaretips.com/threads/sorana-the-desktop-ai-knowledge-workspace-free.148839/" class="testimonial-link" target="_blank" rel="noopener">Read the thread →</a>
+      </div>
+      <div class="testimonial-card">
+        <img src="netfox2-logo.png" alt="NetFox2" class="testimonial-logo" loading="lazy" width="140" height="38">
+        <div class="testimonial-source">NetFox2</div>
+        <p class="testimonial-quote">"Sorana offers an original approach to artificial intelligence, bringing together a personal assistant, document manager and workspace in a single application — aimed at anyone who regularly handles documents, projects, research files or large amounts of information."</p>
+        <a href="https://www.netfox2.net/modules/wfdownloads/singlefile.php?cid=269&lid=2487" class="testimonial-link" target="_blank" rel="noopener">Read full review →</a>
+      </div>
+    </div>
+    <button type="button" class="testimonial-arrow next" id="testimonialNext" aria-label="Scroll testimonials right">›</button>
+  </div></section>
+
+<!-- AD SPOT E -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:728px;height:90px"
+       data-ad-client="ca-pub-6449563648591184"
+       data-ad-slot="8476391393"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- WHO USES -->
+<section class="section" id="who-uses">
+  <div class="section-header">
+    <h2>Built for <em>knowledge workers.</em></h2>
+    <p>Researchers, writers, consultants, students, job hunters, and anyone managing personal admin, landlords, energy, telecom, repairs, doctors, banking, and more.</p><p style="margin-top: var(--space-4); color:var(--color-text-muted); font-size:var(--text-sm);">No matter your role, the same core toolkit works for you: ask questions across your documents and files, research the web, manage Gmail and Google Calendar, and switch the AI’s working style for any task. Because you can keep everything local and use private models, it is just as useful for sensitive everyday tasks as it is for work.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+      <h3>Researchers &amp; academics</h3>
+      <p>Chat with hundreds of papers, books, and scanned notes in one place.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+      <h3>Writers &amp; journalists</h3>
+      <p>Build a living reference library that remembers your style, sources, and ideas.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 2l-4 4-4-4"/></svg></div>
+      <h3>Consultants &amp; freelancers</h3>
+      <p>Maintain full AI context across multiple long-running client projects.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-4 2"/><path d="M6 12v5l6 3 6-3v-5"/></svg></div>
+      <h3>Students</h3>
+      <p>Turn notes, PDFs, and lecture slides into a personal knowledge base you can talk to.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM12 2h4v3h-4V2z"/></svg></div>
+      <h3>Job hunters</h3>
+      <p>Learn about companies and hiring teams on the web, then use your own files and notes to tailor your CV and cover letter. Draft applications and follow-up emails, save everything, send them straight from Gmail, and add interviews to your calendar.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
+      <h3>Household &amp; personal admin</h3>
+      <p>Manage landlords, energy, telecom, repairs, doctors, and banking. Keep sensitive letters, bills, and health records off the cloud by switching to private, local models.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <h3>Obsidian &amp; Notion users</h3>
+      <p>Add an AI layer that learns from your vault and can act on it.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <h3>Privacy-conscious professionals</h3>
+      <p>Full AI power with zero data leaving your machine.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-4-4-6 6-4-4-6 6 4 4 6-6 4 4z"/></svg></div>
+      <h3>Coders &amp; programmers</h3>
+      <p>Search, read, and analyze any codebase through conversation. Understand your projects like a teammate who already knows the code.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AD SPOT F -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:336px;height:280px"
+       data-ad-client="ca-pub-6449563648591184"
+       data-ad-slot="8429838091"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- PROVIDERS -->
+<section class="providers-section" id="providers">
+  <p class="section-label">Supported providers</p>
+  <p class="section-label providers-sub-label">Cloud Providers</p>
+  <div class="providers-grid">
+    <a class="provider-chip" href="https://openrouter.ai/models?q=free" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><circle cx="8" cy="8" r="7" fill="none" stroke="#8a8f98" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#8a8f98"/></svg>
+      OpenRouter <span class="provider-tier provider-tier-openrouter">FREE-TIER</span>
+    </a>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 24 24" fill="#8a8f98" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+      OpenAI
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><path d="M8 1L1 4v8l7 3 7-3V4L8 1z" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      Grok
+    </div>
+    <div class="provider-chip">
+      <img src="https://cdn.simpleicons.org/nvidia/8a8f98" class="icon" alt="" aria-hidden="true">
+      Nvidia <span class="provider-tier provider-tier-nvidia">FREE-TIER</span>
+    </div>
+    <div class="provider-chip">
+      <img src="https://cdn.simpleicons.org/mistralai/8a8f98" class="icon" alt="" aria-hidden="true">
+      Mistral <span class="provider-tier provider-tier-mistral">FREE-TIER</span>
+    </div>
+    <div class="provider-chip">
+      <img src="https://cdn.simpleicons.org/google/8a8f98" class="icon" alt="" aria-hidden="true">
+      Google (Gemma) <span class="provider-tier provider-tier-google">FREE-TIER</span>
+    </div>
+    <div class="provider-chip">
+      <img src="https://cdn.simpleicons.org/meta/8a8f98" class="icon" alt="" aria-hidden="true">
+      Meta (Llama)
+    </div>
+    <div class="provider-chip">
+      <img src="https://cdn.simpleicons.org/deepseek/8a8f98" class="icon" alt="" aria-hidden="true">
+      DeepSeek
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      Stepfun
+    </div>
+    <div class="provider-chip">
+      <img src="https://cdn.simpleicons.org/alibabadotcom/8a8f98" class="icon" alt="" aria-hidden="true">
+      Qwen / Baidu
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><polygon points="8,1 15,8 8,15 1,8" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      Minimax
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><circle cx="8" cy="8" r="7" fill="none" stroke="#8a8f98" stroke-width="1.5"/><path d="M5 8h6" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      MoonshotAI
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><rect x="3" y="3" width="10" height="10" rx="2" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      GLM
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><path d="M8 1L14 8L8 15L2 8L8 1Z" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      AgentRouter
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><circle cx="8" cy="8" r="7" fill="none" stroke="#8a8f98" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      Hcnsec
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><path d="M2 2h12v12H2z" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      TokenRouter
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><path d="M8 1L15 4V12L8 15L1 12V4L8 1Z" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      NousResearch
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><path d="M2 8h12M8 2v12" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      CommandCode
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><circle cx="8" cy="8" r="7" fill="none" stroke="#8a8f98" stroke-width="1.5"/><path d="M4 8h8" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      BadTheoryLabs
+    </div>
+    <div class="provider-chip">
+      <img src="https://cdn.simpleicons.org/huggingface/8a8f98" class="icon" alt="" aria-hidden="true">
+      HuggingFace
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><path d="M8 1L14 8L8 15L2 8L8 1Z" fill="none" stroke="#8a8f98" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#8a8f98"/></svg>
+      Mimo
+    </div>
+  </div>
+  <p class="section-label providers-sub-label">Local models</p>
+  <div class="providers-grid">
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><circle cx="8" cy="8" r="6" fill="none" stroke="#8a8f98" stroke-width="1.5"/><circle cx="8" cy="8" r="2.5" fill="#8a8f98"/></svg>
+      Lemonade
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><path d="M8 1L14 8L8 15L2 8L8 1Z" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      Ollama
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><rect x="2" y="2" width="12" height="12" rx="2" fill="none" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      LM Studio
+    </div>
+    <div class="provider-chip">
+      <svg class="icon" viewBox="0 0 16 16" fill="#8a8f98"><path d="M2 8h12M8 2v12" stroke="#8a8f98" stroke-width="1.5"/></svg>
+      Llama.cpp
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORED: Freebuff (affiliate) -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <a class="fb-adbar" href="https://freebuff.com/?ref=ref-79a3f30b-4b6a-4572-a271-29a2eb21761b" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="fb-adbody">
+      <span class="fb-adhead"><span class="fb-adlink">Free AI coding agent with GPT, DeepSeek, MiMo &amp; more. No subscription, no API key.</span></span>
+      <span class="fb-addesc">Freebuff runs in your terminal with GPT, Luna, MiMo 2.5, DeepSeek, GLM 5.2 and more. Zero setup, frontier models included.</span>
+      <span class="fb-adurl">https://<b>freebuff.com</b>/</span>
+    </span>
+    <span class="fb-adbtn">Try it free &rarr;</span>
+  </a>
+</div>
+
+<!-- MODEL PREVIEW -->
+
+<section class="model-preview" id="models">
+  <div class="model-preview-inner">
+    <div class="section-header" style="margin-bottom: var(--space-8);">
+      <h2>A taste of <em>what's inside.</em></h2>
+      <p>30+ free cloud models from every major provider, plus unlimited local models.</p>
+    </div>
+    <div class="model-rows">
+      <div class="model-row">
+        <span class="model-provider">Nvidia</span>
+        <span class="model-name">nvidia/nemotron-3-super-120b</span>
+        <span class="model-desc">Nvidia's 120B parameter instruction model</span>
+        <span class="model-tag free">100% FREE</span>
+      </div>
+      <div class="model-row">
+        <span class="model-provider">Mistral</span>
+        <span class="model-name">devstral-2512</span>
+        <span class="model-desc">Mistral AI's most capable open foundation</span>
+        <span class="model-tag free">100% FREE</span>
+      </div>
+      <div class="model-row model-row-featured" style="border-color:rgba(6,182,212,0.25);">
+        <span class="model-provider">OpenRouter</span>
+        <span class="model-name">openrouter/free</span>
+         <span class="model-desc">Auto-selects top-rated free models. Free API key at openrouter.ai, no credit card</span>
+        <span class="model-tag free">100% FREE</span>
+      </div>
+      <div class="model-row">
+        <span class="model-provider">Lemonade (Local)</span>
+        <span class="model-name">Qwen3.6-35B-A3B-UD-IQ2_M</span>
+        <span class="model-desc">A local quantised model that runs entirely on your hardware, free forever</span>
+        <span class="model-tag free">FREE · LOCAL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP -->
+<!-- SPONSORED: CheaperInference (affiliate) -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <a class="ci-adbar" href="https://cheaperinference.com/?ref=IED5pC6EJx" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="ci-adbody">
+      <span class="ci-adhead"><span class="ci-adlink">Every provider on one bill at the cheapest rate.</span></span>
+      <span class="ci-addesc">Stop juggling API keys and price sheets. CheaperInference aggregates the popular models below retail.</span>
+      <span class="ci-adurl">https://<b>cheaperinference.com</b>/</span>
+    </span>
+    <span class="ci-adbtn">Check your model &rarr;</span>
+  </a>
+</div>
+<section class="section" id="setup">
+  <div class="section-header split">
+    <h2>Get started in <em>minutes.</em></h2>
+    <p>Download and run, or install from the Microsoft Store.</p>
+  </div>
+  <div class="setup-grid">
+    <div class="setup-card">
+      <h3>Download</h3>
+      <p>Grab the latest executable from GitHub and run it directly from any folder, even a USB drive, or install Sorana from the Microsoft Store to keep it updated automatically.</p>
+    </div>
+    <div class="setup-card">
+      <h3>Choose a model</h3>
+      <p>Use a free cloud model with your own API key &mdash; including OpenRouter's free tier &mdash; or run local models through Lemonade, Ollama, or LM Studio.</p>
+    </div>
+    <div class="setup-card">
+      <h3>Start working</h3>
+      <p>Add your files, then give Sorana a goal. It plans the steps and works through them across files, web, email, and calendar &mdash; while remembering your projects and preferences.</p>
+    </div>
+  </div>
+  <div class="cta-section" style="padding: var(--space-12) 0 0; max-width: none;">
+    <div class="cta-actions">
+      <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana.exe" data-download="windows" class="btn-primary">Download Windows</a>
+      <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana" data-download="linux-portable" class="btn-primary" data-linux-download aria-haspopup="dialog" aria-controls="linuxDownloadModal">Download Linux</a>
+      <a href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="macos" class="btn-primary">Download MacOS</a>
+      <a href="https://github.com/Tetramatrix/Sorana" class="btn-outline">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <a class="ci-adbar" href="https://cheaperinference.com/?ref=IED5pC6EJx" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="ci-adbody">
+      <span class="ci-adhead"><span class="ci-adlink">Same frontier models. Smaller invoice.</span></span>
+      <span class="ci-addesc">Cut your GPT / Claude / Gemini spend without switching tooling. Drop-in OpenAI-compatible API.</span>
+      <span class="ci-adurl">https://<b>cheaperinference.com</b>/</span>
+    </span>
+    <span class="ci-adbtn">See the savings &rarr;</span>
+  </a>
+</div>
+<!-- SUPPORT -->
+<section class="section section-alt" id="support">
+  <div class="section-header split">
+    <h2>Need <em>help?</em></h2>
+    <p>Join the community, leave a review, or support the project.</p>
+  </div>
+  <div class="setup-grid">
+    <div class="setup-card">
+      <h3>Community</h3>
+      <p>Join the Discord server to ask questions, share workflows, and get help from other Sorana users.</p>
+      <a href="https://discord.gg/4QkQSfSATF" target="_blank" class="btn-outline" style="margin-top: var(--space-4);">Join Discord</a>
+    </div>
+    <div class="setup-card">
+      <h3>Feedback</h3>
+      <p>Have a question, suggestion, or bug report? Open a discussion or issue on GitHub.</p>
+      <a href="https://github.com/Tetramatrix/Sorana" class="btn-outline" style="margin-top: var(--space-4);">GitHub Feedback</a>
+    </div>
+    <div class="setup-card">
+      <h3>Support development</h3>
+      <p>Donations via PayPal or Bitcoin Cash help keep the project moving. Visit the support page for all options.</p>
+      <a href="support.html" class="btn-outline" style="margin-top: var(--space-4);">Support &amp; Donate</a>
+    </div>
+    <div class="setup-card">
+      <h3>Feedback on AlternativeTo</h3>
+      <p>Leave feedback on AlternativeTo to help others discover Sorana.</p>
+      <a href="https://alternativeto.net/software/sorana/about/" target="_blank" rel="noopener noreferrer" class="btn-outline" style="margin-top: var(--space-4);">AlternativeTo Feedback</a>
+    </div>
+    <div class="setup-card">
+      <h3>Feedback on MajorGeeks</h3>
+      <p>Leave feedback on MajorGeeks to share your experience and help others discover Sorana.</p>
+      <a href="https://www.majorgeeks.com/files/details/sorana.html" target="_blank" rel="noopener noreferrer" class="btn-outline" style="margin-top: var(--space-4);">MajorGeeks Feedback</a>
+    </div>
+    <div class="setup-card">
+      <h3>Feedback on Softpedia</h3>
+      <p>Leave feedback on Softpedia to let other users know what you think.</p>
+      <a href="https://www.softpedia.com/get/System/File-Management/Sorana.shtml" target="_blank" rel="noopener noreferrer" class="btn-outline" style="margin-top: var(--space-4);">Softpedia Feedback</a>
+    </div>
+  </div>
+</section>
+
+<!-- AD SPOT D -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:300px;height:250px"
+       data-ad-client="ca-pub-6449563648591184"
+       data-ad-slot="3798779788"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-header split">
+    <h2>Simple <em>pricing.</em></h2>
+    <p>Sorana is fully free today. A planned premium option is coming for users who want extra support.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card pricing-card--accent">
+      <div class="pricing-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3 class="pricing-name">Free</h3>
+      <div class="pricing-price">$0</div>
+      <p class="pricing-desc">Unlimited use during public preview. Bring your own API key or run local models. No account, no trial clock.</p>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21v-2"/><path d="M4 17V3"/><path d="M12 21v-6"/><path d="M12 11V3"/><path d="M20 21V13"/><path d="M20 9V3"/></svg>
+      </div>
+      <h3 class="pricing-name">Premium Support &amp; Early Access</h3>
+      <div class="pricing-price">Coming soon</div>
+      <p class="pricing-desc">Optional paid tier. Priority setup help, early access to new integrations, and direct feedback channel. All current features remain available in the free tier.</p>
+      <p class="pricing-note">Not yet available. Join Discord for updates.</p>
+      <a href="https://discord.gg/4QkQSfSATF" target="_blank" rel="noopener" class="btn-outline pricing-cta">Join Discord for updates</a>
+    </div>
+  </div>
+</section>
+
+<!-- AD SPOT G -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+	<ins class="adsbygoogle"
+	     style="display:inline-block;width:728px;height:90px"
+	     data-ad-client="ca-pub-6449563648591184"
+	     data-ad-slot="3783483244"></ins>
+	<script>
+	     (adsbygoogle = window.adsbygoogle || []).push({});
+	</script>
+</div>
+
+<!-- DISCOVER -->
+<section class="section section-alt" id="discover">
+  <div class="section-header split">
+    <h2>Discover <em>more apps.</em></h2>
+    <p>Other tools from Tetramatrix for productivity, gaming, and AI-powered workflows.</p>
+  </div>
+  <div class="discover-grid">
+    <div class="discover-card">
+      <img src="250516_ezgif.com-optimize.gif" alt="New Spaceship retro arcade game" loading="lazy" width="640" height="400">
+      <div class="discover-card-body">
+        <h3>New Spaceship</h3>
+        <p>Retro Arcade 2D side-scroller bullet-hell shmup game.</p>
+        <div class="discover-links">
+          <a href="https://tetramatrix.github.io/spaceship" target="_blank" rel="noopener">Website</a>
+          <a href="https://tetramatrix.itch.io/old-school-retro-mini-game-spaceship" target="_blank" rel="noopener">itch.io</a>
+          <a href="https://www.indiedb.com/games/new-spaceship" target="_blank" rel="noopener">IndieDB</a>
+        </div>
+      </div>
+    </div>
+    <div class="discover-card">
+      <picture><source srcset="Audrix_Settings.webp" type="image/webp"><img src="Audrix_Settings.png" alt="Audrix real-time transcription settings" loading="lazy" width="640" height="400"></picture>
+      <div class="discover-card-body">
+        <h3>Audrix</h3>
+        <p>Real-time speech-to-text engine. Capture microphone or system audio, transcribe instantly with noise suppression and crosstalk detection. Runs entirely offline on Windows.</p>
+        <div class="discover-links">
+          <a href="https://tetramatrix.github.io/Audrix" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </div>
+    <div class="discover-card">
+      <picture><source srcset="tabneuron.webp" type="image/webp"><img src="tabneuron.png" alt="TabNeuron AI spatial tab manager" loading="lazy" width="640" height="400"></picture>
+      <div class="discover-card-body">
+        <h3>TabNeuron</h3>
+        <p>AI Spatial Tab Manager &amp; Research Workspace. Maps browser tabs onto a 2D canvas, AI groups them by content, chat with any page or the live internet, deploy no-code research agents, and sync back to Chrome Tab Groups.</p>
+        <div class="discover-links">
+          <a href="https://tetramatrix.github.io/TabNeuron" target="_blank" rel="noopener">Website</a>
+          <a href="https://discord.gg/4QkQSfSATF" target="_blank" rel="noopener">Discord</a>
+          <a href="https://apps.microsoft.com/detail/9n8c43pzc1rn" target="_blank" rel="noopener">Microsoft Store</a>
+        </div>
+      </div>
+    </div>
+    <div class="discover-card">
+      <picture><source srcset="RyzenZPilot_3.1.3.webp" type="image/webp"><img src="RyzenZPilot_3.1.3.png" alt="RyzenZPilot AMD power management" loading="lazy" width="640" height="400"></picture>
+      <div class="discover-card-body">
+        <h3>RyzenZPilot</h3>
+        <p>Powerful tool for managing AMD Ryzen processor power settings on Windows. Adjust CPU performance, power limits, and thermal configurations.</p>
+        <div class="discover-links">
+          <a href="https://tetramatrix.github.io/RyzenZPilot" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </div>
+    <div class="discover-card">
+      <picture><source srcset="main.webp" type="image/webp"><img src="main.png" alt="Aicono AI desktop icon organizer" loading="lazy" width="640" height="400"></picture>
+      <div class="discover-card-body">
+        <h3>Aicono</h3>
+        <p>AI Intelligent Desktop Icon Autopilot. Automatically organizes your cluttered Windows desktop using AI. Group icons intelligently, arrange them neatly.</p>
+        <div class="discover-links">
+          <a href="https://tetramatrix.github.io/Aicono" target="_blank" rel="noopener">Website</a>
+          <a href="https://apps.microsoft.com/store/detail/9NGFC27J1VBX" target="_blank" rel="noopener">Microsoft Store</a>
+          <a href="https://www.softpedia.com/get/Desktop-Enhancements/Other-Desktop-Enhancements/Aicono.shtml" target="_blank" rel="noopener">Softpedia</a>
+          <a href="https://alternativeto.net/software/aicono" target="_blank" rel="noopener">AlternativeTo</a>
+          <a href="https://www.producthunt.com/products/aicono" target="_blank" rel="noopener">Product Hunt</a>
+        </div>
+      </div>
+    </div>
+    <div class="discover-card">
+      <img src="iching.png" alt="I Ging bilingual I Ching oracle" loading="lazy" width="640" height="400">
+      <div class="discover-card-body">
+        <h3>I Ging</h3>
+        <p>Bilingual I Ching oracle. Cast hexagrams, browse all 64 hexagrams in three text editions, keep a journal, read the Chinese sexagenary clock.</p>
+        <div class="discover-links">
+          <a href="https://tetramatrix.github.io/hexagram" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPENROUTER FREE BANNER -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+  <a class="or-adbar" href="https://openrouter.ai/models?q=free" target="_blank" rel="noopener noreferrer">
+    <span class="or-adbody">
+      <span class="or-adhead"><span class="or-adlink">openrouter/free. Auto-picks top-rated free models.</span></span>
+      <span class="or-addesc">Get a free API key in 30 seconds. OpenRouter routes you to the best available free model from its catalog. No credit card required.</span>
+      <span class="or-adurl">https://<b>openrouter.ai</b>/models?q=free</span>
+    </span>
+    <span class="or-adbtn">Try it free &rarr;</span>
+  </a>
+</div>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-header split">
+    <h2>Common <em>questions.</em></h2>
+    <p>Quick answers before you download.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:var(--space-4);max-width:760px;margin:0 auto;">
+    <details class="faq-item">
+      <summary>Is Sorana a desktop AI knowledge workspace and agent harness?</summary>
+      <p>Yes. Sorana is a personal desktop AI knowledge workspace and agent harness for Windows, Linux and MacOS. It runs as a portable executable with no browser, account or installation needed. It works on your local files and only uses cloud providers when you explicitly connect an API key. Inside the workspace, you can chat with documents, dispatch autonomous AI agents, manage email and calendar, browse the web, run local models, and use 90+ tools and integrations. Put folders, music archives, Git history, system logs, source boards, calendar, documents, chat history and browser tabs on one canvas, then explore them in Workspace Graph 3D and Memory Graph 3D.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does Sorana cost anything?</summary>
+      <p>Sorana is free to download and use today; a planned premium option will add extra support while all current features remain available in the free tier. You can pair it with free cloud models (OpenRouter, Nvidia, Mistral, etc.) using your own API key, or run completely offline with local models via Lemonade, Ollama, or LM Studio &mdash; OpenRouter's free tier is a zero-cost way to start with cloud models. Assign smaller models to routine roles to keep paid cloud API bills lower.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does my data leave my machine?</summary>
+      <p>By default, everything stays local. Sorana runs on your machine and stores its workspace data in a local <code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;font-size:0.8rem;background:var(--color-surface-2);padding:2px 6px;border-radius:4px;">.sorana/</code> folder. Cloud providers are only used when you explicitly connect an API key.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I run it from a USB stick?</summary>
+      <p>Yes. Sorana is a portable executable. Run it directly. No installation, no registry changes, no admin rights required.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is there an installed version for Windows?</summary>
+      <p>Yes. The Microsoft Store offers a signed package that installs Sorana like a normal Windows app: it appears in the Start menu and in Apps and features, and it updates itself. It is the same application as the portable executable. Choose the portable .exe when you want to run Sorana from any folder or from a USB stick with no installation. Get the installed build from the <a href="https://apps.microsoft.com/detail/9n8c43pzc1rn" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What models are supported?</summary>
+      <p>25+ providers including OpenAI, Grok, OpenRouter, Mistral, DeepSeek, Nvidia, Google, Meta, Alibaba, and more. Local models run through Lemonade, Ollama, Llama.cpp, or LM Studio. Assign any model to eight roles with a Backup per role and one global Spare for automatic failover. The Model Manager lets you browse, favorite, and probe models to discover their capabilities.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which providers have free tiers?</summary>
+      <p>Several providers let you use AI models for free. Here is how each one works:</p>
+      <p><strong>OpenRouter</strong> is the easiest way to start. Sign up at openrouter.ai, grab a free API key (no credit card needed), then open Sorana's Model Manager, find "openrouter/free", and set it as your Primary model or for all roles if you don't have other models.       OpenRouter automatically picks top-rated free models from its catalog for every request.</p>
+      <p><strong>Nvidia</strong> offers multiple models for free, including nemotron-3-super-120b. Sign up at build.nvidia.com, grab an API key, and add it in the Model Manager under Nvidia. Browse all free models at <a href="https://build.nvidia.com" target="_blank" rel="noopener noreferrer">build.nvidia.com</a>.</p>
+      <p><strong>Mistral</strong> offers devstral-2512 for free. Create an account at mistral.ai, grab your API key, and connect it in Sorana's Model Manager.</p>
+      <p><strong>Google</strong> offers Gemma models for free. Get an API key at ai.google.dev and add it under Google in the Model Manager.</p>
+      <p>All of these are free. No credit card is required for any of them. You can try them all and see which one works best for your needs.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is Sorana really an autonomous AI agent?</summary>
+      <p>Yes. Give Sorana a goal and it plans the steps, picks the right tools, and works through them on its own. Reading files, searching the web, and querying your knowledge base happen automatically. Writes to your filesystem and external actions like email and calendar pause for your approval first, and you decide per action, and you can set persistent allow/deny rules. Every step is traceable in the agent trace, and nothing leaves your machine unless you connect a provider.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Does Sorana use multiple AI agents?</summary>
+      <p>When a task needs it, Sorana dispatches specialized subagents: a web researcher, a code analyst, a fact-check or review agent each with its own budget, running parts of the work in parallel. The workspace assembles and reviews the results before answering.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Is Sorana an agent harness?</summary>
+      <p>Yes. A harness is the runtime that turns a model into an agent: it reads files, runs tools, keeps a plan, and keeps working. Sorana is a private desktop harness — give it a goal and it plans the steps, dispatches specialized subagents in parallel with per-agent budgets, acts across files, web, email and calendar with 90+ tools, and reviews its own work. It is model-agnostic (25+ cloud providers plus local models) and everything runs on your machine.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>How do I chat with my music history?</summary>
+      <p>Open a Spotify export through Open Workspace and it becomes a local listening history to answer from, imported alongside its artist classification and grouping. Ask for top artists, now-playing, or recent listens directly. For a full ListenBrainz history, enable the built-in server and paste your ListenBrainz user token in the Configure dialog, then ask for an export: Sorana queues it as a background job, imports the archive locally, and answers across years of listening.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can I open a music archive in Sorana?</summary>
+      <p>Yes. Point Open Workspace at a Spotify export and Sorana reads the zips where they are, keeps every artist, classifies them, and lays the groups out on the workspace canvas. A ListenBrainz history archive opens from its folder the same way. You can drag the board, rename groups, compare and edit the categories before grouping, and reopen it later; an Update keeps the names you reviewed. The same Spotify import becomes a listening history you can query in plain language, such as "Who are my top 20 artists this year?" or "Show my listening and skip statistics for the last month."</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can I open more than one folder at once?</summary>
+      <p>Yes. Open Workspace holds more than one folder at a time: Add folder... puts another folder beside the root, and every visible folder is drawn as its own complete frame with its own groups, grid, agent cards, grouping context and intel, so nothing is merged, copied or overwritten. Folders inside one another are joined by a folder connector, and the layer map jumps to any frame. Composition view keeps every frame on screen with one shared camera and lets you drag whole groups and agent cards inside any writable frame; Open layer gives one folder its own full view. The Graph button opens the whole composition as one 3D graph with layer nodes and inter-layer links, or a single layer's own graph when you pick one.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can I explore my workspace and memories in 3D?</summary>
+      <p>Yes. Workspace Graph 3D turns a grouped folder into a 3D scene with one hub per category, files and folders shaded from their hub, and filters for size, age, and media runtime. Click any node to inspect it, or double click to open it. Memory Graph 3D maps an agent's memories, entities, and tags as a typed force layout, so clusters, orphans, and duplicates are easy to see, with full editing and an inspector for every node.</p>
+    </details>
+
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can Sorana analyze Git repositories?</summary>
+      <p>Yes. Open a local Git repository in place, or paste a remote https, ssh, git or file URL and Sorana keeps a local clone. It reads the commit history, classifies commits by the area of the codebase or the kind of work they describe and groups them, and lays them out as a workspace board. Reopen the board later, inspect it in the 3D graph, and ask which area changed most, when a feature landed, or what a release contained.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can Sorana analyze system logs?</summary>
+      <p>Yes. Open a log file, a folder of logs, or a platform system log such as Windows System, Windows Application, journald, or macOS. Sorana aggregates thousands of events, classifies them by event kind and groups them, and turns the raw stream into a workspace board. You can ask what failed, what changed, or when a service last restarted, with the event details attached.</p>
+    </details>
+
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>What does ToolForest add?</summary>
+      <p>ToolForest is a hosted MCP aggregator with 30+ toolkits over a single connection: Google Workspace, prediction markets like Polymarket, global news via GDELT, Reddit, X, fitness trackers, flashcards and more. Add your API key, authorize toolkits at app.toolforest.io, and ask normally. Its tools are separate from Sorana's built in Gmail, Google Calendar, ListenBrainz, Monid, OpenAlex, and Polymarket servers.</p>
+    </details>
+
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>What does the Monid integration add?</summary>
+      <p>Monid is a built in MCP server and workspace source in Sorana. Add a free Monid API key in MCP settings under Monid, then ask for Reddit, TikTok or YouTube posts, LinkedIn people search, or a web search. You can also open a Monid social board, where Sorana classifies and groups the posts by topic. Every fetch saves a local snapshot, and Rebuild or Update reads it without another Monid call. Sorana uses only the free Monid endpoints.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>How does OpenAlex work in Sorana?</summary>
+      <p>OpenAlex is a built in MCP server and workspace source. Add a free OpenAlex API key in MCP settings, then search scholarly works, read one with its authors, abstract, topics and citations, follow citing and referenced papers, or find authors, institutions, journals and topics. You can also open an OpenAlex papers board, where Sorana groups papers into research topics from a saved local snapshot. Filter by title or author, year, access and citations, then double click a paper to read its work page in the local browser; the card menu opens the free full text or a PDF.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>How does Polymarket work in Sorana?</summary>
+      <p>Polymarket is a built in MCP server and workspace source. Eight read only tools cover the public Gamma API with no wallet, account, or API key, and every fetch saves a timestamped local snapshot so later questions read the snapshot instead of the network. You can also open a Polymarket market board, where Sorana groups markets by narrative and risk so sports, monetary policy, crypto, geopolitics, and tail risks become groups you can rename, reopen, inspect, and place beside other sources in Composition view.</p>
+    </details>
+
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can I check crypto prices in chat?</summary>
+      <p>Yes. Add the CoinGecko server from the MCP Marketplace and then ask in plain language: "What is bitcoin's price in USD right now?" or "What is Bitcoin Cash trading at right now?". It needs no account and no API key. It covers prices, market caps, trading volumes and coin metadata for Bitcoin, Bitcoin Cash, Ethereum and thousands of coins besides.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can I look up movies and TV shows in chat?</summary>
+      <p>Yes. Add the TMDB server from the MCP Marketplace and ask in plain language: "What is trending this week?" or "Where can I stream Dune Part Two in Germany?". It searches movies, shows and people and returns cast and crew, ratings, trailers and recommendations, discovers titles by genre, date or rating, and tells you where a title streams in your region. Setup needs a free TMDB read access token from the TMDB settings page and Node.js 24 or newer.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>How does the I Ching oracle work?</summary>
+      <p>Ask a question in plain language, or start from one of the oracle badges on the empty chat. The built in I Ching server ships enabled, with nothing to download, no setup step and no API key. The assistant casts the reading and reads it back: the hexagram that came up, what it says about your situation, where the moving lines are heading, and one step worth taking next. It covers yarrow draws, derived and changing hexagrams, the sexagenary clock for a date and place, and the probability tables behind the draw. Everything runs from a bundled library on your machine, with no account and no network call. The Wilhelm and Talis English translations and the German classic text are included for reading the source yourself.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>What happens to long conversations?</summary>
+      <p>Sorana quietly condenses older parts of a conversation while keeping the important context, so conversations that span weeks or months stay fast and easy to continue.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can I switch between Text and Rich answers?</summary>
+      <p>Yes. A toggle beside the chat composer switches the answer style between Text and Rich. Text returns clean Markdown with headings, lists, links, and tables. Rich returns an interactive layout built from 19 OpenUI components such as cards, stats, tabs, accordions, steps, progress bars, callouts, timelines, and buttons. New answers follow the selected style, earlier answers keep the format they arrived in, and the choice is saved for the next session.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>What does an Agent Sync link connect?</summary>
+      <p>A link joins one anchor agent to one or more members: the System Agent and every project agent are listed automatically, and a workspace agent joins once you point at its folder. Members are not linked to each other.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>What are streams, and which way do they flow?</summary>
+      <p>A link can carry memory, documents, and chat sessions, in any combination, with memory as the recommended default. Each stream pushes from the anchor to its members, pulls from a member into the anchor, or runs both ways, and a member can override the direction.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>How do manual and scheduled syncs work?</summary>
+      <p>Run now syncs a link immediately and Dry run previews what would move. Sync automatically keeps it current every 5 minutes up to once a day in the background, even with the Agent Sync window closed, and every run reports copied, updated, skipped, and error counts.</p>
+    </details>
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Does Sorana have a file explorer, local browser, terminal, and Git log in the right panel?</summary>
+      <p>Yes. Sorana has a docked right panel beside the chat in the main window and in agent chat windows. Open it from the title bar and choose File explorer, Local browser, Terminal, or Git log for each tab; the tab menu adds, switches and closes tabs. Drag the divider to resize the panel, and it remembers its width, open tabs and active tab between sessions. File explorer filters the workspace tree and creates files and folders. Local browser keeps back and forward history, profiles, recent pages, DevTools and cookie, sign in and extension import. Terminal runs commands in the workspace folder with Stop, Restart and Clear controls, and Git log lists uncommitted changes and recent commits.</p>
+    </details>
+
+    <details class="faq-item is-collapsed-faq" data-faq-extra>
+      <summary>Can I queue prompts and reopen my prompt history?</summary>
+      <p>Yes. You can queue prompts from the composer while a turn is running. Queues are saved per conversation and survive an application restart, and Clear and Delete offer undo. Press ArrowUp in an empty composer to open prompt history, where you can edit or delete a stored prompt.</p>
+    </details>
+  </div>
+  <div class="expand-toggle-wrap">
+    <button type="button" class="btn-outline" id="toggleFaq" aria-expanded="false">Show 22 more questions ↓</button>
+  </div>
+</section>
+
+<!-- AD SPOT H -->
+<div class="ad-container">
+  <p class="ad-label">Sponsored</p>
+	<ins class="adsbygoogle"
+	     style="display:inline-block;width:728px;height:90px"
+	     data-ad-client="ca-pub-6449563648591184"
+	     data-ad-slot="9816026248"></ins>
+	<script>
+	     (adsbygoogle = window.adsbygoogle || []).push({});
+	</script>
+</div>
+
+<!-- FOOTER CTA -->
+<section class="cta-section">
+  <h2>Start using top-rated free models <em>today.</em></h2>
+  <p>Download Sorana and get instant access to 30+ free models from every major provider. Private by design and built for serious AI work.</p>
+  <p class="cta-fr">
+    <a class="or-cta" href="https://openrouter.ai/models?q=free" target="_blank" rel="noopener noreferrer">
+      <span class="or-model">openrouter/free<span class="or-model-tag">100% FREE</span></span>
+      <span class="or-text"><span class="or-provider">OpenRouter</span> &middot; free API key, top-rated free models</span>
+      <span class="or-key-btn">Browse free models &rarr;</span>
+    </a>
+  </p>
+  <p class="cta-fr" style="margin-top:var(--space-3);display:flex;justify-content:center;">
+    <a class="ci-cta" href="https://cheaperinference.com/?ref=IED5pC6EJx" target="_blank" rel="sponsored noopener noreferrer">
+      <span class="ci-model">GPT &middot; Claude &middot; Gemini<span class="ci-model-tag">CHEAPER API</span></span>
+      <span class="ci-text"><span class="ci-provider">CheaperInference</span> &middot; cheaper API</span>
+      <span class="ci-key-btn">Compare prices &rarr;</span>
+    </a>
+  </p>
+  <div class="cta-actions">
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana.exe" data-download="windows" class="btn-primary">Download Windows</a>
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana" data-download="linux-portable" class="btn-primary" data-linux-download aria-haspopup="dialog" aria-controls="linuxDownloadModal">Download Linux</a>
+    <a href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="macos" class="btn-primary">Download MacOS</a>
+    <a href="https://apps.microsoft.com/detail/9n8c43pzc1rn" target="_blank" rel="noopener noreferrer" class="btn-store" aria-label="Get Sorana from Microsoft Store">
+      <img src="ms-store.svg" alt="Get it from Microsoft" loading="lazy" width="180" height="40">
+    </a>
+    <a href="https://github.com/Tetramatrix/Sorana" class="btn-outline">View on GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;">
+    <span>© 2026 Sorana: your personal desktop AI knowledge workspace and agent harness for Windows, Linux, &amp; MacOS.</span>
+    <span class="version-pill" title="Current Sorana version">v1.1.27</span>
+    <a href="Changelog.html" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">Changelog</a>
+    <a href="index.html?variant=a" data-ab-switch="A" class="ab-variant-link">Classic view (Variant A)</a>
+    <a href="https://github.com/Tetramatrix/Sorana/issues" target="_blank" rel="noopener" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">GitHub Issues</a>
+    <a href="https://github.com/Tetramatrix/Sorana" target="_blank" rel="noopener" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">GitHub Repository</a>
+  </div>
+  <div style="margin-top:var(--space-3);font-size:var(--text-xs);color:var(--color-text-faint);">
+    Discover more apps: <a href="https://tetramatrix.github.io/spaceship" target="_blank" rel="noopener" style="color:var(--color-text-muted);">New Spaceship</a> · <a href="https://tetramatrix.github.io/Audrix" target="_blank" rel="noopener" style="color:var(--color-text-muted);">Audrix</a> · <a href="https://tetramatrix.github.io/TabNeuron" target="_blank" rel="noopener" style="color:var(--color-text-muted);">TabNeuron</a> · <a href="https://tetramatrix.github.io/RyzenZPilot" target="_blank" rel="noopener" style="color:var(--color-text-muted);">RyzenZPilot</a> · <a href="https://tetramatrix.github.io/Aicono" target="_blank" rel="noopener" style="color:var(--color-text-muted);">Aicono</a>
+  </div>
+  <span style="margin-top:var(--space-2);display:block;">Supports 25+ providers including OpenAI, Grok, OpenRouter, Mistral, DeepSeek, Nvidia, Ollama, LM Studio and more</span>
+</footer>
+
+<noscript>
+  <div style="text-align:center;padding:var(--space-8);color:var(--color-text-muted);font-size:var(--text-sm);">
+    Sorana runs entirely on your machine. If you find it useful, consider supporting via the links in the footer.
+  </div>
+</noscript>
+
+<button id="backToTop" title="Back to top" aria-label="Back to top">↑</button>
+
+
+
+
+
+
+
+
+<!-- LINUX DOWNLOAD CHOOSER -->
+<div class="linux-modal-overlay" id="linuxDownloadModal" hidden>
+<div class="linux-modal" role="dialog" aria-modal="true" aria-labelledby="linuxModalTitle">
+  <div class="linux-modal-head">
+    <h2 id="linuxModalTitle">Download Linux</h2>
+    <button type="button" class="linux-modal-close" data-linux-modal-close aria-label="Close dialog">×</button>
+  </div>
+  <p class="linux-modal-intro">Pick the package that fits your distribution, or use the portable build and run it from any folder.</p>
+  <div class="linux-options">
+    <a class="linux-option" href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana" data-download="linux-portable">
+      <span class="linux-option-top"><strong>Portable (ELF)</strong><span class="linux-option-cta">Download →</span></span>
+      <span>Run directly from any folder or USB stick. No installation.</span>
+    </a>
+    <a class="linux-option" href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="linux-deb">
+      <span class="linux-option-top"><strong>.deb package</strong><span class="linux-option-cta">Download →</span></span>
+      <span>Debian, Ubuntu, Linux Mint and other apt-based distributions.</span>
+    </a>
+    <a class="linux-option" href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="linux-rpm">
+      <span class="linux-option-top"><strong>.rpm package</strong><span class="linux-option-cta">Download →</span></span>
+      <span>Fedora, openSUSE, RHEL and other rpm-based distributions.</span>
+    </a>
+  </div>
+  <details class="linux-checksums" id="linuxChecksums" style="display:none">
+    <summary>SHA-256 checksums for <span data-release-version>the latest release</span></summary>
+    <ul data-release-checksums></ul>
+  </details>
+  <p class="linux-modal-foot">All Linux builds come from the latest release. Verify a download with <code>sha256sum</code>, or see the checksums on the <a href="https://github.com/Tetramatrix/Sorana/releases/latest" target="_blank" rel="noopener">release page</a>.</p>
+</div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/downloads.js"></script>
+</body>
+</html>

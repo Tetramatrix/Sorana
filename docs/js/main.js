@@ -447,3 +447,64 @@
   document.addEventListener('focusin', sync);
   document.addEventListener('focusout', sync);
 })();
+
+/* ===== Variant B: Chapter / Pillar Tabs & Expand Toggles ===== */
+(function() {
+  'use strict';
+  document.querySelectorAll('[data-tabs-group]').forEach(function(group) {
+    var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(group.querySelectorAll('[role="tabpanel"]'));
+    if (!tabs.length || !panels.length) return;
+
+    function activate(tab) {
+      var targetId = tab.getAttribute('data-tab-target');
+      tabs.forEach(function(t) {
+        var isActive = t === tab;
+        t.setAttribute('aria-selected', String(isActive));
+        t.classList.toggle('active', isActive);
+      });
+      panels.forEach(function(p) {
+        p.hidden = p.id !== targetId;
+      });
+    }
+
+    tabs.forEach(function(tab, idx) {
+      tab.addEventListener('click', function() { activate(tab); });
+      tab.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var dir = e.key === 'ArrowRight' ? 1 : -1;
+          var next = tabs[(idx + dir + tabs.length) % tabs.length];
+          next.focus();
+          activate(next);
+        }
+      });
+    });
+  });
+
+  var compBtn = document.getElementById('toggleComparison');
+  if (compBtn) {
+    compBtn.addEventListener('click', function() {
+      var extras = document.querySelectorAll('[data-comp-extra]');
+      var expanded = compBtn.getAttribute('aria-expanded') === 'true';
+      extras.forEach(function(row) {
+        row.classList.toggle('is-collapsed-row', expanded);
+      });
+      compBtn.setAttribute('aria-expanded', String(!expanded));
+      compBtn.textContent = expanded ? 'Show all 18 comparisons ↓' : 'Show fewer comparisons ↑';
+    });
+  }
+
+  var faqBtn = document.getElementById('toggleFaq');
+  if (faqBtn) {
+    faqBtn.addEventListener('click', function() {
+      var extras = document.querySelectorAll('[data-faq-extra]');
+      var expanded = faqBtn.getAttribute('aria-expanded') === 'true';
+      extras.forEach(function(item) {
+        item.classList.toggle('is-collapsed-faq', expanded);
+      });
+      faqBtn.setAttribute('aria-expanded', String(!expanded));
+      faqBtn.textContent = expanded ? 'Show 22 more questions ↓' : 'Show fewer questions ↑';
+    });
+  }
+})();
