@@ -6,7 +6,7 @@
 
 **Open windows is a source on Windows.** It reads the visible windows, classifies and groups them, then applies the arrangement back. The tray Window Overview keeps the saved board on top so you can navigate a messy desktop and bring any window to the front.
 
-**Installed apps is a source on Windows, Linux and MacOS.** Sorana reads the apps installed on your computer, groups them on a board from the canvas menu or the toolbar, and shows each app in the graph by the size it takes on disk. **Tray app icons is a source too.** It reads the icons in your tray area onto a board where you can back up the current order, move icons into a new order in an order dialog, apply it, or restore the old one.
+**Installed apps is a source on Windows, Linux and MacOS.** Sorana reads the apps installed on your computer, groups them on a board from the canvas menu or the toolbar, and shows each app in the graph by the size it takes on disk. **Tray app icons is a source on Windows.** It reads the icons in your tray area onto a board where you can back up the current order, move icons into a new order in an order dialog, apply it, or restore the old one.
 
 **OpenAlex is a built in MCP server and workspace source.** Add a free OpenAlex API key in MCP settings under OpenAlex, ask scholarly questions about works, authors, institutions and citations, or open an OpenAlex papers board that groups papers into research topics. Every fetch saves a local snapshot, and the board filters papers by title or author, year, access and citations.
 
@@ -115,7 +115,7 @@ Sorana breaks complex requests into step-by-step plans, runs searches and file r
 A second canvas beside your Workspace board. Every project gets its own card, its own assistant, its own folder that Sorana keeps and looks after, and its own notes. Right-click the canvas to start a project, right-click a card to open or chat with it. Each canvas keeps its own view, zoom, pan, grid density, and remembered positions, and each one comes back exactly the way you left it.
 
 ### Desktop & Folder Classification and Grouping
-Each board keeps its own classification and grouping, so a desktop scan no longer wipes a folder's categories and forces a full rebuild. Start an update or a rebuild straight from the Desktop tab, watch live progress while it runs, and read the item and group counts in the toolbar for the board you are looking at.
+Each board keeps its own classification and grouping, so a desktop scan no longer wipes a folder's categories and forces a full rebuild. Start an update or a rebuild straight from the Desktop tab, watch live progress while it runs, and read the item and group counts in the toolbar for the board you are looking at. Desktop icons are writable on Windows and on Linux with GNOME Desktop Icons NG, or with XFCE and a supported layout file. On other Linux desktops they are read only, and MacOS has no desktop icons.
 
 ### Music Archive Classification and Grouping
 Open a Spotify export folder through Open Workspace and it behaves like any other folder. Sorana reads the zips where they are, keeps every artist, consolidates and classifies them, and lays the groups out on the canvas. A ListenBrainz history archive opens from its folder the same way. Review the categories before grouping, compare them with the original findings, and rename or drop what does not fit. When a folder already holds a board, choose Rebuild or Update, and an Update keeps the names you reviewed. A Spotify import also becomes a listening history you can question in plain language, answered from the archive itself with no account to connect.
@@ -126,7 +126,7 @@ Sorana reads the apps installed on your computer on Windows, Linux and MacOS. Op
 
 ![Sorana Workspace Graph of installed apps: 183 apps in 8 groups, node size by disk size](installed_apps.png)
 
-### Tray App Icons Classification and Grouping
+### Tray App Icons Classification and Grouping (Windows only)
 
 A new board reads the icons in your tray area and groups them on a canvas. You can back up the current order, check that the icons belong together, and move them into a new order in an order dialog. You can apply the new order or restore the old one.
 
@@ -445,6 +445,21 @@ Linux package names carry the version, so their SHA-256 values change on every r
 | RAM | 4 GB (8 GB+ recommended for local AI models) |
 | Storage | 2 GB (app + model) + `.sorana/` data folder |
 | AI | Built-in offline model included; local or cloud AI optional |
+
+## Platform Support
+
+Sorana runs on Windows 11, Linux and macOS. Chat, agents, documents, the right panel, Git, logs, files and the workspace canvas work on all three. The operating system sources below depend on what each platform exposes.
+
+| Source or action | Windows 11 | Linux | macOS |
+|---|---|---|---|
+| Open windows | Yes, fully supported | No | No |
+| Taskbar icons | Yes, fully supported | No | No |
+| Tray app icons | Yes, fully supported | No | No |
+| Desktop icons | Yes, fully supported | Writable only on Linux with GNOME Desktop Icons NG or with XFCE and a supported layout file. Read only on other Linux desktops. | No |
+| Driver Store | Yes, fully supported | No | No |
+| Installed apps | Yes | Yes | Yes |
+
+Windows 11 supports every source above. Linux supports Installed apps and desktop icons: desktop icons are writable only with GNOME Desktop Icons NG or with XFCE and a supported layout file, and read only elsewhere. macOS supports Installed apps only.
 
 ### AI Model Options
 - **Built-in model** (~806 MB), works fully offline out of the box

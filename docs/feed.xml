@@ -18,7 +18,7 @@
       <link>https://github.com/Tetramatrix/Sorana/releases</link>
       <guid isPermaLink="false">sorana-1.1.20</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0100</pubDate>
-      <description>Open windows as a source: read the visible windows into cards, classify and group them on the canvas, and write the finished arrangement back to the real desktop, with a Window Overview in the tray that keeps the saved board in view. Desktop icon management now works on Linux for GNOME with Desktop Icons NG and XFCE. The Model Manager can download a managed model without activating it, window cards and the workspace graph size by real footprint, and window positions can be recaptured while the saved groups are kept.</description>
+      <description>Open windows as a source: read the visible windows into cards, classify and group them on the canvas, and write the finished arrangement back to the real desktop, with a Window Overview in the tray that keeps the saved board in view. Desktop icon management now works on Linux for GNOME with Desktop Icons NG and XFCE with a supported layout file. The Model Manager can download a managed model without activating it, window cards and the workspace graph size by real footprint, and window positions can be recaptured while the saved groups are kept.</description>
     </item>
     <item>
       <title>Sorana 1.1.19</title>
