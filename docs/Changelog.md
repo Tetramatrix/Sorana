@@ -1,4 +1,27 @@
-📋 Changelog 📋
+﻿📋 Changelog 📋
+
+📅 26.12.26 - Version 1.1.29
+
+🆕 New Features
+🆕 Read Documents In The Right Panel Browser: text, HTML, Markdown, image and PDF files now open inside the local browser in the right panel. Markdown renders as a styled page, plain text and configuration files show in a formatted block, HTML files keep their own layout in a sandboxed frame, images scale to the page and PDF files open in a PDF frame. The page follows the light and dark theme, supports real links between local documents, and reloads when the file changes on disk or when the window gets focus again. A file over the read limit shows a notice that the file is longer than shown, and a failed read offers Open in default app and Try again.
+🆕 Open Documents From Files And Canvas Cards: clicking a supported document in the right panel file explorer, or a document card on the workspace canvas, opens it in a browser tab in the right panel instead of the default app. Other file types still open in the default app.
+🆕 Search Engine Roles, Fallback Tiers And Live Quota: the Search Engines wizard and the health card show each engine role (primary, fallback or manual), its fallback tier, the calls left this turn and its live quota state (ok, cooling, quota dead or unconfigured). You can save the fallback order, and fallback engines that are disabled or out of quota show why they did not run. A quota dead marker survives a restart, follows the provider reset time and clears when the API key changes.
+
+🔄 Improvements & Changes
+🔄 One List Of Supported Document Types: the panel file explorer, the panel browser and the canvas card handler now share one list of document types and one title helper, so the same file opens the same way from every entry point.
+🔄 The File Explorer Has A Folder Path And Reveal: the right panel file explorer has a Folder path field, a Go to folder action and a Choose folder button. A row menu offers Open in Explorer and Open external viewer, and the panel opens the agent folder when the Workspace tab shows a managed source folder.
+🔄 Web Search Records Skipped Fallback Engines: the tool call ledger (schema version 6) and the search result report list every fallback engine that was skipped and why (enough results, budget, quota dead, cooling or time budget). Chat web fetch and the MCP web server share one recovery path: a short page shows the SPA warning, a blocked page shows the 403 hint, and Firecrawl replaces it when configured.
+🔄 Reviewer Evidence Fits Its Prompt Budget: reviewer evidence rows share one digest budget, a long numeric tool result can use the spare room, rows that still overflow keep both ends, and the reviewer prompt stays under a measured character ceiling. Evidence that was cut short is grouped behind one neutral note instead of appearing as a warning.
+🔄 Memory Reads Stay Current: a tiny newer profile stub no longer hides a rich older profile, a self recall prompt keeps its readback hits ahead of background profiles, pending extraction and review entries now stay for 90 days instead of 14, and stale running extraction rows are closed as interrupted.
+
+🐛 Bug Fixes
+🐛 Numeric Answers Cite The Tool Payload: CoinGecko price rows cited an unrelated audit document and validation ran for five minutes. A single shared period word such as day no longer arms a document, a cue must point at the document name, rounded figures bind to the tool payload that holds them, every checkable figure in a claim must match evidence, signed figures keep their sign, and computed summaries (average, median, high to low decline, recovery, daily change, first to last change, total, range and ratio) are checked against the tool series. A numeric failure now records the written figure and a cause code (sign, rounding, field, date, value or computed).
+🐛 Superseded Memories Stay Out Of Every Read Path: memory tools, prompts, profiles, review evidence, consolidation, retention, sync, staleness detection, search and stats now skip rows marked superseded. A superseded preference or style rule no longer blocks storing a new rule, and the agent sync memory count ignores superseded rows. A pending extraction entry now survives a close for 90 days.
+🐛 A Refused Web Fetch Is Not Also A Search Snippet: a fetch that failed no longer appears in the Searched (not fetched) bucket, so the footer lists the URL once, in the Fetch failed bucket.
+🐛 A Logging Failure Does Not Cost A Turn: a quality or review log call that raises is caught, so it cannot stop the answer or skip the quality state write.
+🐛 Stray Tool Closing Tags Stay Out Of Answers: closing tags from an XML tool call whose opener never appeared no longer reach the reader or the claim reviewer.
+🐛 Memory Profile Consolidation Turns Reasoning Fallback Off: single shot and iterative profile consolidation now disable the reasoning fallback, so a reasoning only reply no longer becomes an empty profile.
+🐛 Right Panel State Stays In Its Window: each window now keeps its own right panel open state, width, tabs and browser history. The main, workspace agent and project windows no longer share or overwrite each other's panel tabs and recent pages, and the main window keeps the panel state saved by earlier versions.
 
 📅 24.12.26 - Version 1.1.28
 
