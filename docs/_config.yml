@@ -6,7 +6,7 @@
 # meta description. Setting them here makes the generated pages describe
 # the product instead.
 title: Sorana
-description: Free, private desktop AI workspace for Windows, Linux and MacOS with prompt queue, right panel, Text and Rich answers, Agent Sync, 3D graphs, themes, Monid and OpenAlex.
+description: Free, private desktop AI workspace for Windows, Linux and MacOS with prompt manager, prompt queue, right panel, Text and Rich answers, Agent Sync, 3D graphs, themes, Monid and OpenAlex.
 
 # Keep the hand-written pages as they are: only files with YAML front
 # matter are processed by Jekyll, and none of the HTML pages have any.
