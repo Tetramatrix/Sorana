@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-variant="club" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,7 +31,8 @@
   <link rel="alternate" type="application/rss+xml" title="Sorana releases" href="https://tetramatrix.github.io/Sorana/feed.xml">
   <link rel="manifest" href="site.webmanifest">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0e0f11">
+  <meta name="theme-color" content="#030810" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e2e8f1" media="(prefers-color-scheme: light)">
 <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -57,6 +58,7 @@
 </script>
 
 <link rel="stylesheet" href="css/support.css">
+<link rel="stylesheet" href="css/landing-theme.css">
 </head>
 <body>
 
@@ -65,29 +67,29 @@
 <!-- NAV -->
 <nav aria-label="Primary">
   <div class="nav-brand">
-    <a href="index.html" class="nav-logo">
+    <a href="landing-club.html" class="nav-logo">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="14" cy="14" r="12" stroke="#3ecfb2" stroke-width="1.5" fill="none"/>
-      <circle cx="14" cy="14" r="5" fill="#3ecfb2" opacity="0.8"/>
-      <circle cx="14" cy="5" r="2" fill="#3ecfb2"/>
-      <circle cx="21.5" cy="10" r="2" fill="#3ecfb2" opacity="0.5"/>
-      <circle cx="21.5" cy="18" r="2" fill="#3ecfb2" opacity="0.5"/>
-      <circle cx="14" cy="23" r="2" fill="#3ecfb2" opacity="0.3"/>
-      <circle cx="6.5" cy="18" r="2" fill="#3ecfb2" opacity="0.5"/>
-      <circle cx="6.5" cy="10" r="2" fill="#3ecfb2" opacity="0.5"/>
+      <circle cx="14" cy="14" r="12" style="stroke:var(--color-primary)" stroke-width="1.5" fill="none"/>
+      <circle cx="14" cy="14" r="5" style="fill:var(--color-primary)" opacity="0.8"/>
+      <circle cx="14" cy="5" r="2" style="fill:var(--color-primary)"/>
+      <circle cx="21.5" cy="10" r="2" style="fill:var(--color-primary)" opacity="0.5"/>
+      <circle cx="21.5" cy="18" r="2" style="fill:var(--color-primary)" opacity="0.5"/>
+      <circle cx="14" cy="23" r="2" style="fill:var(--color-primary)" opacity="0.3"/>
+      <circle cx="6.5" cy="18" r="2" style="fill:var(--color-primary)" opacity="0.5"/>
+      <circle cx="6.5" cy="10" r="2" style="fill:var(--color-primary)" opacity="0.5"/>
     </svg>
     Sorana
     </a>
-    <span class="version-pill" title="Current Sorana version">v1.1.21</span>
+    <span class="version-pill" title="Current Sorana version">v1.1.30</span>
   </div>
   <button id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks" style="display:none;background:none;border:none;color:var(--color-text);cursor:pointer;font-size:var(--text-xl);padding:var(--space-2);">☰</button>
   <div class="nav-links" id="navLinks">
-    <a href="index.html">Home</a>
-    <a href="index.html#features">Features</a>
-    <a href="index.html#models">Models</a>
-    <a href="index.html#providers">Providers</a>
-    <a href="index.html#setup">Setup</a>
-    <a href="index.html#discover">Discover</a>
+    <a href="landing-club.html">Home</a>
+    <a href="landing-club.html#how">How it works</a>
+    <a href="landing-club.html#sources">Sources</a>
+    <a href="landing-club.html#models">Models</a>
+    <a href="landing-club.html#pricing">Pricing</a>
+    <a href="landing-club.html#faq">FAQ</a>
     <a href="support.html" aria-current="page">Support</a>
     <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana.exe" data-download="windows" class="btn-primary" aria-label="Download Sorana for Windows">Windows</a>
     <a href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana" data-download="linux-portable" class="btn-primary" aria-label="Download Sorana for Linux">Linux</a>
@@ -100,7 +102,6 @@
 
 <!-- HERO -->
 <section class="hero">
-  <span class="version-pill" title="Current Sorana version">v1.1.21</span>
   <h1>Support <em>Sorana.</em></h1>
   <p class="hero-sub">
     Join the community, share feedback, or help keep the project alive with a donation.
@@ -209,13 +210,52 @@
 
 <!-- FOOTER -->
 <footer>
-  <span>© 2026 Sorana. Built for AI explorers.</span>
+  <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;">
+    <span>© 2026 Sorana: your personal desktop AI knowledge workspace and agent harness for Windows, Linux, &amp; MacOS.</span>
+    <a href="Changelog.html" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">Changelog</a>
+    <a href="index.html" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">Classic view</a>
+    <a href="workspace.html" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">Tabbed view</a>
+    <a href="https://github.com/Tetramatrix/Sorana/issues" target="_blank" rel="noopener" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">GitHub Issues</a>
+    <a href="https://github.com/Tetramatrix/Sorana" target="_blank" rel="noopener" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">GitHub Repository</a>
+  </div>
+  <div style="margin-top:var(--space-3);font-size:var(--text-xs);color:var(--color-text-faint);">
+    Discover more apps: <a href="https://tetramatrix.github.io/spaceship" target="_blank" rel="noopener" style="color:var(--color-text-muted);">New Spaceship</a> · <a href="https://tetramatrix.github.io/Audrix" target="_blank" rel="noopener" style="color:var(--color-text-muted);">Audrix</a> · <a href="https://tetramatrix.github.io/TabNeuron" target="_blank" rel="noopener" style="color:var(--color-text-muted);">TabNeuron</a> · <a href="https://tetramatrix.github.io/RyzenZPilot" target="_blank" rel="noopener" style="color:var(--color-text-muted);">RyzenZPilot</a> · <a href="https://tetramatrix.github.io/Aicono" target="_blank" rel="noopener" style="color:var(--color-text-muted);">Aicono</a>
+  </div>
 </footer>
 
 
 
 
 
+
+<div class="linux-modal-overlay" id="linuxDownloadModal" hidden>
+<div class="linux-modal" role="dialog" aria-modal="true" aria-labelledby="linuxModalTitle">
+  <div class="linux-modal-head">
+    <h2 id="linuxModalTitle">Download Linux</h2>
+    <button type="button" class="linux-modal-close" data-linux-modal-close aria-label="Close dialog">×</button>
+  </div>
+  <p class="linux-modal-intro">Pick the package that fits your distribution, or use the portable build and run it from any folder.</p>
+  <div class="linux-options">
+    <a class="linux-option" href="https://github.com/Tetramatrix/Sorana/releases/latest/download/Sorana" data-download="linux-portable">
+      <span class="linux-option-top"><strong>Portable (ELF)</strong><span class="linux-option-cta">Download →</span></span>
+      <span>Run directly from any folder or USB stick. No installation.</span>
+    </a>
+    <a class="linux-option" href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="linux-deb">
+      <span class="linux-option-top"><strong>.deb package</strong><span class="linux-option-cta">Download →</span></span>
+      <span>Debian, Ubuntu, Linux Mint and other distributions that use apt.</span>
+    </a>
+    <a class="linux-option" href="https://github.com/Tetramatrix/Sorana/releases/latest" data-download="linux-rpm">
+      <span class="linux-option-top"><strong>.rpm package</strong><span class="linux-option-cta">Download →</span></span>
+      <span>Fedora, openSUSE, RHEL and other distributions that use rpm.</span>
+    </a>
+  </div>
+  <details class="linux-checksums" id="linuxChecksums" style="display:none">
+    <summary>SHA-256 checksums for <span data-release-version>the latest release</span></summary>
+    <ul data-release-checksums></ul>
+  </details>
+  <p class="linux-modal-foot">All Linux builds come from the latest release. Verify a download with <code>sha256sum</code>, or see the checksums on the <a href="https://github.com/Tetramatrix/Sorana/releases/latest" target="_blank" rel="noopener">release page</a>.</p>
+</div>
+</div>
 
 <script src="js/main.js"></script>
 <script src="js/downloads.js"></script>

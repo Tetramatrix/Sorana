@@ -34,14 +34,14 @@
   <div class="nav-brand">
     <a href="landing-club.html" class="nav-logo">
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="14" cy="14" r="12" stroke="#3ecfb2" stroke-width="1.5" fill="none"/>
-      <circle cx="14" cy="14" r="5" fill="#3ecfb2" opacity="0.8"/>
-      <circle cx="14" cy="5" r="2" fill="#3ecfb2"/>
-      <circle cx="21.5" cy="10" r="2" fill="#3ecfb2" opacity="0.5"/>
-      <circle cx="21.5" cy="18" r="2" fill="#3ecfb2" opacity="0.5"/>
-      <circle cx="14" cy="23" r="2" fill="#3ecfb2" opacity="0.3"/>
-      <circle cx="6.5" cy="18" r="2" fill="#3ecfb2" opacity="0.5"/>
-      <circle cx="6.5" cy="10" r="2" fill="#3ecfb2" opacity="0.5"/>
+      <circle cx="14" cy="14" r="12" style="stroke:var(--color-primary)" stroke-width="1.5" fill="none"/>
+      <circle cx="14" cy="14" r="5" style="fill:var(--color-primary)" opacity="0.8"/>
+      <circle cx="14" cy="5" r="2" style="fill:var(--color-primary)"/>
+      <circle cx="21.5" cy="10" r="2" style="fill:var(--color-primary)" opacity="0.5"/>
+      <circle cx="21.5" cy="18" r="2" style="fill:var(--color-primary)" opacity="0.5"/>
+      <circle cx="14" cy="23" r="2" style="fill:var(--color-primary)" opacity="0.3"/>
+      <circle cx="6.5" cy="18" r="2" style="fill:var(--color-primary)" opacity="0.5"/>
+      <circle cx="6.5" cy="10" r="2" style="fill:var(--color-primary)" opacity="0.5"/>
     </svg>
     Sorana
     </a>
@@ -567,35 +567,49 @@
     </div>
     <p class="section-label">Cloud providers</p>
     <div class="providers-grid" style="margin-bottom:var(--space-6);">
-      <a class="provider-chip" href="https://openrouter.ai/models?q=free" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">OpenRouter <span class="provider-tier provider-tier-openrouter">FREE TIER</span></a>
-      <div class="provider-chip">OpenAI</div><div class="provider-chip">Grok</div>
-      <div class="provider-chip">Nvidia <span class="provider-tier provider-tier-nvidia">FREE TIER</span></div>
-      <div class="provider-chip">Mistral <span class="provider-tier provider-tier-mistral">FREE TIER</span></div>
-      <div class="provider-chip">Google (Gemma) <span class="provider-tier provider-tier-google">FREE TIER</span></div>
-      <div class="provider-chip">Meta (Llama)</div><div class="provider-chip">DeepSeek</div>
-      <div class="provider-chip">Qwen</div><div class="provider-chip">HuggingFace</div>
-      <div class="provider-chip">+ more in the Model Manager</div>
-    </div>
+    <a class="provider-chip" href="https://openrouter.ai/models?q=free" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">OpenRouter <span class="provider-tier provider-tier-openrouter">FREE TIER</span></a>
+    <div class="provider-chip">CheaperInference</div>
+    <div class="provider-chip">OpenAI</div>
+    <div class="provider-chip">Anthropic (Claude)</div>
+    <div class="provider-chip">Grok</div>
+    <div class="provider-chip">Nvidia <span class="provider-tier provider-tier-nvidia">FREE TIER</span></div>
+    <div class="provider-chip">Mistral <span class="provider-tier provider-tier-mistral">FREE TIER</span></div>
+    <div class="provider-chip">Google (Gemini, Gemma) <span class="provider-tier provider-tier-google">FREE TIER</span></div>
+    <div class="provider-chip">Meta (Llama)</div>
+    <div class="provider-chip">DeepSeek</div>
+    <div class="provider-chip">Stepfun</div>
+    <div class="provider-chip">Stepfun Plan</div>
+    <div class="provider-chip">Qwen</div>
+    <div class="provider-chip">Minimax</div>
+    <div class="provider-chip">MoonshotAI</div>
+    <div class="provider-chip">GLM</div>
+    <div class="provider-chip">AgentRouter</div>
+    <div class="provider-chip">Hcnsec</div>
+    <div class="provider-chip">TokenRouter</div>
+    <div class="provider-chip">NousResearch</div>
+    <div class="provider-chip">CommandCode</div>
+    <div class="provider-chip">BadTheoryLabs</div>
+    <div class="provider-chip">HuggingFace</div>
+    <div class="provider-chip">Mimo</div>
+    <div class="provider-chip">TabiToken</div>
+    <div class="provider-chip">ExperientAllLabs</div>
+    <div class="provider-chip">Spacebunny</div>
+  </div>
     <p class="section-label providers-sub-label">Local models</p>
     <div class="providers-grid" style="margin-bottom:var(--space-8);">
-      <div class="provider-chip">Lemonade</div><div class="provider-chip">Ollama</div><div class="provider-chip">LM Studio</div><div class="provider-chip">Llama.cpp</div>
-    </div>
-    <div class="ad-container">
-      <p class="ad-label">Sponsored</p>
-      <a class="ci-adbar" href="https://cheaperinference.com/?ref=IED5pC6EJx" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="ci-adbody">
-          <span class="ci-adhead"><span class="ci-adlink">Every provider on one bill at the cheapest rate.</span></span>
-          <span class="ci-addesc">Stop juggling API keys and price sheets. CheaperInference aggregates the popular models below retail.</span>
-          <span class="ci-adurl">https://<b>cheaperinference.com</b>/</span>
-        </span>
-        <span class="ci-adbtn">Check your model →</span>
-      </a>
+    <div class="provider-chip">Lemonade</div>
+    <div class="provider-chip">Ollama</div>
+    <div class="provider-chip">LM Studio</div>
+    <div class="provider-chip">Llama.cpp</div>
+    <div class="provider-chip">LocalAI</div>
+    <div class="provider-chip">KoboldCpp</div>
+    <div class="provider-chip">oobabooga</div>
     </div>
     <div class="model-rows">
-      <div class="model-row"><span class="model-provider">Nvidia</span><span class="model-name">nvidia/nemotron-3-super-120b</span><span class="model-desc">120B instruction model, free tier</span></div>
+      <div class="model-row"><span class="model-provider">Nvidia</span><span class="model-name">nvidia/nemotron-3-super-120b</span><span class="model-desc">Nvidia's 120B parameter instruction model</span></div>
       <div class="model-row"><span class="model-provider">CheaperInference</span><span class="model-name">beam-contributor</span><span class="model-desc">Beam 1.0 Contributor: 501B total and 23B active parameters, 1M context, free under contributor terms. Fast at roughly 100 to 200 tokens per second on CheaperInference, with structured output that suits Classify and group.</span></div>
-      <div class="model-row"><span class="model-provider">OpenRouter</span><span class="model-name">openrouter/free</span><span class="model-desc">Auto-selects top rated free models; free key, no credit card</span></div>
-      <div class="model-row"><span class="model-provider">Lemonade (Local)</span><span class="model-name">Qwen3.6-35B-A3B-UD-IQ2_M</span><span class="model-desc">Runs entirely on your hardware</span></div>
+      <div class="model-row"><span class="model-provider">OpenRouter</span><span class="model-name">openrouter/free</span><span class="model-desc">Auto-selects top rated free models. Free API key at openrouter.ai, no credit card</span></div>
+      <div class="model-row"><span class="model-provider">Lemonade (Local)</span><span class="model-name">Qwen3.6-35B-A3B-UD-IQ2_M</span><span class="model-desc">A local quantised model that runs entirely on your hardware</span></div>
     </div>
   </div>
 </section>
@@ -723,7 +737,6 @@
     <a href="Changelog.html" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">Changelog</a>
     <a href="index.html" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">Classic view</a>
     <a href="workspace.html" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">Tabbed view</a>
-    <a href="landing-hybrid.html" data-sibling-variant style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">Hybrid version →</a>
     <a href="https://github.com/Tetramatrix/Sorana/issues" target="_blank" rel="noopener" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">GitHub Issues</a>
     <a href="https://github.com/Tetramatrix/Sorana" target="_blank" rel="noopener" style="color:var(--color-text-muted);text-decoration:none;font-size:var(--text-xs);">GitHub Repository</a>
   </div>
