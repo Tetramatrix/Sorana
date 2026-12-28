@@ -237,7 +237,7 @@ Sorana keeps a docked right panel beside the chat in the main window and in agen
 
 The panel stays beside the board, so an OpenAlex work page, a Monid Reddit thread, or a local page sits next to the items it came from. In the main window the panel follows the active agent folder, and an agent chat window uses its own agent folder.
 
-![Sorana right panel File explorer with a filter field, workspace folder tree, and a menu to open an item in Visual Studio Code, Command Prompt, File Explorer, or copy its path](right_panel_files.png)
+![Sorana right panel empty tab with a view chooser for File explorer, Terminal, Local browser and Git log](right_panel_empty_tab.png)
 
 ![Sorana right panel Local browser with an address bar and the Import browser data dialog for Chrome cookies and extensions](right_panel_browser.png)
 

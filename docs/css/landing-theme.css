@@ -1,0 +1,195 @@
+/* Landing variant — Club Marquee (techno) theme match.
+   Loaded only by landing-club.html, after main.css.
+   Shared layer: Club Marquee neutrals, borders, text ladder, radii, marquee
+   dot pattern (FileManager-v2 frontend/src/theme/generated/tokens.css).
+   Accent layer: [data-variant="club"] makes Club acid the primary. */
+
+/* ── Shared Club Marquee neutrals (dark) ── */
+:root[data-variant],
+:root[data-variant][data-theme="dark"] {
+  --color-bg:             #030810;
+  --color-surface:        #0b121b;
+  --color-surface-2:      #171d26;
+  --color-surface-3:      #1e252f;
+  --color-border:         #29323e;
+  --color-text:           #e7ecf1;
+  --color-text-muted:     #a0a5ab;
+  --color-text-faint:     #91969c;
+  --color-primary-glow:   color-mix(in srgb, var(--color-primary) 6%, transparent);
+  --radius-sm:            10px;
+  --radius-md:            14px;
+  --radius-lg:            20px;
+  --radius-xl:            20px;
+  --radius-2xl:           24px;
+  --c-border-strong:      #3f4752;
+  --c-sunken:             #010206;
+  --c-spark:              #9db55b;
+  --c-spark-hover:        #acc56b;
+  --c-on-spark:           #1a1c15;
+  --c-spark-soft:         #232e2a;
+  --font-mono:            "Cascadia Code", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", ui-monospace, monospace;
+}
+
+/* ── Shared Club Marquee neutrals (light) ── */
+:root[data-variant][data-theme="light"] {
+  --color-bg:             #e2e8f1;
+  --color-surface:        #f0f6fe;
+  --color-surface-2:      #f6faff;
+  --color-surface-3:      #e4eaf1;
+  --color-border:         #adb3bc;
+  --color-text:           #191b1d;
+  --color-text-muted:     #46484b;
+  --color-text-faint:     #515357;
+  --color-primary-glow:   color-mix(in srgb, var(--color-primary) 5%, transparent);
+  --c-border-strong:      #949aa2;
+  --c-sunken:             #d9dee6;
+  --c-spark:              #536700;
+  --c-spark-hover:        #445500;
+  --c-on-spark:           #f4f7ee;
+  --c-spark-soft:         #ced8ce;
+}
+
+/* ── Club accent: acid gold primary ── */
+:root[data-variant="club"] {
+  --color-primary:        #9db55b;
+  --color-primary-hover:  #acc56b;
+  --color-primary-dim:    color-mix(in srgb, #9db55b 14%, transparent);
+  --color-on-primary:     #1a1c15;
+}
+:root[data-variant="club"][data-theme="light"] {
+  --color-primary:        #536700;
+  --color-primary-hover:  #445500;
+  --color-primary-dim:    color-mix(in srgb, #536700 10%, transparent);
+  --color-on-primary:     #f4f7ee;
+}
+
+/* ── Marquee dots instead of the blurred orb (Club --graphic-pattern) ── */
+.hero::before {
+  background:
+    radial-gradient(ellipse at 30% 18%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 55%),
+    radial-gradient(circle, color-mix(in srgb, var(--c-spark) 26%, transparent) 0 1.4px, transparent 1.5px);
+  background-size: auto, 22px 22px;
+  filter: none;
+  animation: none;
+  opacity: 0.55;
+}
+[data-theme="light"] .hero::before { opacity: 0.35; }
+
+nav.scrolled { box-shadow: 0 1px 24px rgba(0, 0, 0, 0.35); }
+[data-theme="light"] nav.scrolled { box-shadow: 0 1px 24px rgba(25, 27, 29, 0.18); }
+::-webkit-scrollbar-thumb { background: var(--c-border-strong); }
+::-webkit-scrollbar-track { background: var(--c-sunken); }
+
+/* Mono accents follow Club's mono stack */
+.version-pill, .model-name, .model-provider, .c-proofline .c-sep { font-family: var(--font-mono); }
+
+/* ── Variant-only components ── */
+
+/* One plain proof line under hero actions (no pills, no stat row) */
+.c-proofline {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-5);
+  color: var(--color-text-muted); font-size: var(--text-sm);
+}
+.c-proofline strong { color: var(--color-text); font-weight: 600; }
+.c-proofline .c-sep { color: var(--c-spark); font-size: var(--text-xs); }
+
+/* Acid NEW pill — the only place the spark colour is a background */
+.c-new {
+  display: inline-block; vertical-align: middle;
+  margin-left: var(--space-2);
+  padding: 1px 8px; border-radius: var(--radius-full);
+  background: var(--c-spark-soft); color: var(--c-spark);
+  font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em;
+}
+[data-variant="club"] .c-new { background: var(--color-primary-dim); color: var(--color-primary); }
+/* Spark on its light soft tint is 4.33:1 — use the darker hover tone for text */
+:root[data-variant][data-theme="light"] .c-new { color: var(--color-primary-hover); }
+
+/* Source rows: text + one screenshot, alternating sides on wide screens */
+.c-source {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8);
+  align-items: center; margin-bottom: var(--space-12);
+}
+.c-source:last-child { margin-bottom: 0; }
+.c-source--flip .c-source-media { order: 2; }
+.c-source-media img {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--c-border-strong); border-radius: var(--radius-lg);
+  background: var(--c-sunken);
+}
+.c-source h3 { margin-bottom: var(--space-3); }
+.c-source p { color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.c-source p strong { color: var(--color-text); }
+@media (max-width: 860px) {
+  .c-source { grid-template-columns: 1fr; gap: var(--space-4); margin-bottom: var(--space-8); }
+  .c-source--flip .c-source-media { order: 0; }
+}
+
+/* Group headings inside the Tools section */
+.c-group {
+  margin: var(--space-8) 0 var(--space-4);
+  color: var(--color-text);
+}
+.c-group:first-of-type { margin-top: 0; }
+
+/* Mechanism label above a source row (canvas pipeline or chat tools) */
+.c-mech {
+  font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-spark);
+  margin-bottom: var(--space-2);
+}
+
+/* Example prompt or canvas action shown inside a source row */
+.c-prompt, .c-action {
+  border-left: 3px solid var(--c-spark);
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  color: var(--color-text-muted); font-style: italic;
+}
+.c-prompt strong, .c-action strong { color: var(--color-text); font-style: normal; }
+.c-mech a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Figures inside feature cards (one screenshot each, no repeats) */
+.c-fig { margin-top: var(--space-4); }
+.c-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--c-border-strong); border-radius: var(--radius-lg); }
+.c-fig figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-faint); }
+
+/* Right panel: portrait screenshot at reading size, not letterboxed */
+.c-panel-layout { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: var(--space-8); align-items: start; }
+.c-panel-shot img {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--c-border-strong); border-radius: var(--radius-lg); background: var(--c-sunken);
+}
+.c-tabs-list { list-style: none; display: grid; gap: var(--space-4); }
+.c-tabs-list li { color: var(--color-text-muted); }
+.c-tabs-list strong { color: var(--color-text); }
+@media (max-width: 860px) { .c-panel-layout { grid-template-columns: 1fr; } .c-panel-shot { max-width: 340px; } }
+
+/* Text/Rich pair and theme strip */
+.c-shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-6); }
+.c-shot-pair figure { margin: 0; }
+.c-shot-pair img { width: 100%; height: auto; display: block; border: 1px solid var(--c-border-strong); border-radius: var(--radius-lg); }
+.c-shot-pair figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-faint); }
+@media (max-width: 700px) { .c-shot-pair { grid-template-columns: 1fr; } }
+
+/* Two explanatory figures (pipeline / trace) */
+.c-fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-6); }
+.c-fig-row figure { margin: 0; }
+.c-fig-row img { width: 100%; height: auto; display: block; border: 1px solid var(--c-border-strong); border-radius: var(--radius-lg); }
+.c-fig-row figcaption { margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-faint); text-align: center; }
+@media (max-width: 700px) { .c-fig-row { grid-template-columns: 1fr; } }
+
+/* Inline text links inside muted paragraphs stay readable on Club surfaces */
+.c-source p a, .feature-card p a { color: var(--color-primary); }
+
+/* Screenshot frames on periwinkle light bg need the stronger border */
+[data-theme="light"] .c-source-media img,
+[data-theme="light"] .c-fig img,
+[data-theme="light"] .c-shot-pair img,
+[data-theme="light"] .c-fig-row img,
+[data-theme="light"] .c-panel-shot img { border-color: var(--c-border-strong); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before { animation: none; }
+}
