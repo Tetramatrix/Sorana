@@ -2,13 +2,13 @@
 
 > Sorana is a personal desktop AI spatial knowledge workspace and agent harness: it learns from your documents, conversations, and actions and uses that memory to chat, dispatch autonomous AI agents, manage email and calendar, browse the web, and run local models all in one private workspace. Give it a goal and the harness plans the steps, dispatches specialized subagents, acts with 90+ tools and the integrations you can activate, such as Gmail and Google Calendar, Spotify, TMDB, CoinGecko, Monid, OpenAlex and Polymarket, and reviews its own work. It runs on your machine and never forgets a project, preference, or decision. Put folders, music archives, Git history, system logs, Monid social boards, OpenAlex paper boards, Polymarket market boards, Google Calendar, the Library, chat history, browser tabs, Open windows, Taskbar icons, Installed apps and Tray app icons on one canvas. Agent Sync links agents so their memory, documents, and chat sessions stay in step, on demand or on a schedule. Workspace Graph 3D and Memory Graph 3D turn grouped sources and agent memories into interactive 3D views. Choose from 12 theme identities in six families, each with a dark and a light mode, and read Markdown and rich OpenUI answers with clear headings, tables, callouts, and steps. Open the right panel beside the chat for a file explorer, a local browser, a terminal, and Git changes on tabs.
 >
-> **Start for $0**, OpenRouter's free tier gives you a free API key (no subscription, no credits) and auto-picks the best free model for every request. Pair it with Sorana and put the agentic AI to work before adding anything else.
+> **Start for $0**, OpenRouter's free tier gives you a free API key (no subscription, no credits) and auto-picks the best free model for every request. Pair it with Sorana and put the agentic AI to work before adding anything else. CheaperInference also lists beam-contributor free: a 501B total reasoning model with 1M context and structured output, free under contributor terms and suited to Classify and group work.
 
 **Open windows is a source on Windows.** It reads the visible windows, classifies and groups them, then applies the arrangement back. The tray Window Overview keeps the saved board on top so you can navigate a messy desktop and bring any window to the front.
 
 **Installed apps is a source on Windows, Linux and MacOS.** Sorana reads the apps installed on your computer, groups them on a board from the canvas menu or the toolbar, and shows each app in the graph by the size it takes on disk. **Tray app icons is a source on Windows.** It reads the icons in your tray area onto a board where you can back up the current order, move icons into a new order in an order dialog, apply it, or restore the old one.
 
-**OpenAlex is a built in MCP server and workspace source.** Add a free OpenAlex API key in MCP settings under OpenAlex, ask scholarly questions about works, authors, institutions and citations, or open an OpenAlex papers board that groups papers into research topics. Every fetch saves a local snapshot, and the board filters papers by title or author, year, access and citations.
+**OpenAlex is a built in tool server you enable in MCP settings, plus a workspace source.** Add a free OpenAlex API key in MCP settings under OpenAlex, ask scholarly questions about works, authors, institutions and citations, or open an OpenAlex papers board that groups papers into research topics. Every fetch saves a local snapshot, and the board filters papers by title or author, year, access and citations.
 
 **The right panel is a docked tool panel.** Open it from the title bar in the main window or an agent chat window. Add tabs for File explorer, Local browser, Terminal, and Git log, switch or close tabs from the menu in the window title bar, and drag the divider to resize the panel. The panel remembers its width, open tabs, and active tab between sessions.
 
@@ -411,7 +411,7 @@ Real things you can say to Sorana. No special syntax, no prompts to craft.
 | Visual knowledge canvas | AI-organised 2D canvas | Manual (Obsidian Canvas) | Chat only |
 | Chat with documents | Workspace-wide RAG indexing | Plugin required | Project uploads + per-session |
 | Image OCR & Vision AI | Built-in OCR + AI fallback | External tools required | Cloud-only vision |
-| Tool integrations | Built in MCP servers incl. Spotify and ListenBrainz music history, the I Ching oracle, Monid social search, OpenAlex scholarly search, and Polymarket tools, plus ToolForest with 30+ toolkits over one connection, keyless CoinGecko crypto market data, and the TMDB movie and TV database | No native AI agents | Connector marketplaces (paid) |
+| Tool integrations | Built in tool servers for Spotify and ListenBrainz music history, the I Ching oracle, Monid social search, OpenAlex scholarly search, and Polymarket tools. External MCP servers from the marketplace: ToolForest with 30+ toolkits over one connection, keyless CoinGecko crypto market data, and the TMDB movie and TV database | No native AI agents | Connector marketplaces (paid) |
 | Calendar & Scheduling | Manage via chat | View-only plugins | Connector (paid) |
 | AI remembers you | Automatic memory across sessions, all categories free | Manual notes only | Basic free notes only; full memory paid |
 | Stays fast over months | Auto-compaction | No AI context | Varies (Claude yes, others no) |
@@ -462,7 +462,7 @@ Windows 11 supports every source above. Linux supports Installed apps and deskto
 ### AI Model Options
 - **Built-in model** (~806 MB), works fully offline out of the box
 - **Recommended**: Llama 3.1 8B Instruct or higher for best results (requires 8 GB RAM / 4 GB VRAM)
-- **Cloud**: OpenAI, Mistral, Gemini, DeepSeek, NVIDIA, OpenRouter (free tiers available), no local hardware required
+- **Cloud**: OpenAI, Anthropic, Mistral, Gemini, DeepSeek, NVIDIA, OpenRouter and CheaperInference (free tiers available), no local hardware required
 - **Local servers**: Lemonade (NPU acceleration), Ollama, LM Studio, Llama.cpp
 
 **30+ free cloud models** from every major provider, plus unlimited local models. Just add your API key.
@@ -538,9 +538,9 @@ The reading is offered as a mirror for reflection rather than a forecast you sho
 
 ### Polymarket (built-in, new)
 
-Polymarket is a built in MCP server and workspace source. Ask for live prediction markets, odds, correlated markets, high volume markets that resolve soon, or a grouped market board. Eight read only tools cover the public Gamma API. Every fetch saves a timestamped local snapshot, so later questions read the snapshot instead of the network. There is no wallet, account, or API key.
+Polymarket is a built in tool server you enable in MCP settings, plus a workspace source. Ask for live prediction markets, odds, correlated markets, high volume markets that resolve soon, or a grouped market board. Eight read only tools cover the public Gamma API. Every fetch saves a timestamped local snapshot, so later questions read the snapshot instead of the network. There is no wallet, account, or API key.
 
-- **Tools:** live markets, odds, correlated markets, high volume markets, and grouped boards from eight read only MCP tools
+- **Tools:** live markets, odds, correlated markets, high volume markets, and grouped boards from eight tools that only read
 - **Local snapshots:** every fetch is saved locally, so follow up questions do not need another network call
 - **Market boards:** Sorana groups markets by narrative and risk, so sports, monetary policy, crypto, geopolitics, and tail risks become groups you can rename, reopen, and inspect in the graph
 - **Composition view:** place a Polymarket board beside your other sources and ask across the board in plain language
@@ -549,7 +549,7 @@ Ask things like "What are the odds of a government shutdown?", "Which high volum
 
 ### Monid (built-in, new)
 
-Monid is a built in MCP server and workspace source. One free Monid API key connects Sorana to public Reddit, TikTok and YouTube posts, LinkedIn people search, and TinyFish web search. Sorana calls only the free Monid endpoints. Get a free key at [app.monid.ai/access/api-keys](https://app.monid.ai/access/api-keys) and add it in MCP settings under Monid.
+Monid is a built in tool server you enable in MCP settings, plus a workspace source. One free Monid API key connects Sorana to public Reddit, TikTok and YouTube posts, LinkedIn people search, and TinyFish web search. Sorana calls only the free Monid endpoints. Get a free key at [app.monid.ai/access/api-keys](https://app.monid.ai/access/api-keys) and add it in MCP settings under Monid.
 
 - **Tools:** search Reddit, TikTok, YouTube, and LinkedIn, search the web, and group social posts into a workspace board
 - **Social boards:** Sorana classifies and groups posts by topic, and keeps the original post links
@@ -560,7 +560,7 @@ Ask things like "Find trending Reddit posts about local AI models.", "Group this
 
 ### OpenAlex (built-in, new)
 
-OpenAlex is a built in MCP server and workspace source. Add a free OpenAlex API key in MCP settings under OpenAlex, and Sorana can search an open catalog of scholarly works, authors, institutions, journals and topics. It shares one key across the MCP server and the workspace source.
+OpenAlex is a built in tool server you enable in MCP settings, plus a workspace source. Add a free OpenAlex API key in MCP settings under OpenAlex, and Sorana can search an open catalog of scholarly works, authors, institutions, journals and topics. It shares one key across the tool server and the workspace source.
 
 - **Tools:** search works by keyword, year, open access and work type, read one work with its authors, abstract, topics and citation links, follow citing, referenced and related works, find authors, institutions, journals and topics, and count works grouped by field
 - **Paper boards:** open an OpenAlex papers board from the Open Workspace research menu, or ask the assistant to group papers on a topic. Sorana saves a local snapshot, then classifies and groups the papers into research topics on the canvas
