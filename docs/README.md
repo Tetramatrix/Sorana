@@ -239,9 +239,7 @@ The panel stays beside the board, so an OpenAlex work page, a Monid Reddit threa
 
 ![Sorana right panel empty tab with a view chooser for File explorer, Terminal, Local browser and Git log](right_panel_empty_tab.png)
 
-![Sorana right panel Local browser with an address bar and the Import browser data dialog for Chrome cookies and extensions](right_panel_browser.png)
 
-![Sorana right panel Git log listing uncommitted changed files with added and removed line counts and a file filter](right_panel_changes.png)
 
 ### Agent Trace & Debug
 Watch your AI think step by step. See what it searched, what it found, and why it chose each answer. Helps you trust the result or tweak the approach.
