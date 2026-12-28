@@ -4,15 +4,14 @@
 
 🆕 New Features
 🆕 Fallback Chains In The Health Dashboard: the Fallback Chains card groups rows into Chat, Routing, Quality and Status tabs. Each row has a stable role key and issue count, each tab shows a badge, and the selected tab resets when it is missing. All eight roles are listed, the judge default fallback links are added, and the binding check covers every role slot. Loading, error and empty states use the shared loader, and switching a tab keeps panels mounted.
-🆕 Linux And macOS Support: on Linux the desktop folder and the installed app location resolve from XDG paths, launchers show names without the .desktop suffix, and Open Terminal supports ptyxis, kgx and other emulators with the selected folder. macOS builds convert a brand .ico or .png to .icns, pad a non square icon instead of stretching it, and find Cargo and Tesseract in Homebrew paths. The Aicono macOS build target appears in the build menu and workflow and deploys the Aicono version file.
-🆕 Aicono Sources And Panel Folder: the Aicono build hides Monid and OpenAlex sources. The picked folder is shared across the right panel views.
+🆕 Linux And macOS Support: on Linux the desktop folder and the installed app location resolve from XDG paths, launchers show names without the .desktop suffix, and Open Terminal supports ptyxis, kgx and other emulators with the selected folder. macOS builds convert a brand .ico or .png to .icns, pad a non square icon instead of stretching it, and find Cargo and Tesseract in Homebrew paths. 
 
 🔄 Improvements & Changes
-🔄 Shipped macOS App Name Follows The Brand: the app ships as Sorana.app, Aicono.app or TabNeuron.app, and Info.plist uses the brand name. Tier and mode stay in the build folder path and the log.
+🔄 Shipped macOS App Name Follows The Brand: the app ships as Sorana.app, and Info.plist uses the brand name. Tier and mode stay in the build folder path and the log.
 🔄 Chat Chrome And Memory Queue Health: the chat sidebar toggle moves into the top chrome for the main shell and chat windows, and chat window titles use a middle dot. Memory queue leases are hardened, and memory queue health shows in memory settings and agent memory tabs.
-🔄 macOS Build Tooling: macos_ci.py reads the Actions quota, warns when the balance is low, supports --dry-run for local checks, checks the Aicono token before a production trigger, and stores the last run per edition. The macOS workflow restores ccache, Cargo, pip and npm caches, with the ccache key following the source hash and a 2G CI cap.
+🔄 macOS Build Tooling: macos_ci.py reads the Actions quota, warns when the balance is low, supports --dry-run for local checks, and stores the last run per edition. The macOS workflow restores ccache, Cargo, pip and npm caches, with the ccache key following the source hash and a 2G CI cap.
 🔄 macOS Fetch Keeps Each Edition: fetching a macOS artifact writes to its own dist-macos/<brand>-<tier>-<mode> folder and clears only that folder, so fetching one edition keeps the others.
-🔄 Aicono Public Docs Publish Limited To Production Builds: local builds skip the public repo copy, and only a production Aicono workflow run checks the token, checks out the public repo and publishes VER_Aicono.txt. A stale macOS fetch now says the artifact was downloaded and only the version check failed.
+🔄 A stale macOS fetch now says the artifact was downloaded and only the version check failed.
 🔄 Forced Thinking And Reasoning Reserves: forced final answer rounds follow the user's thinking setting while tools stay suppressed, and the explicit force disable thinking path is kept. OpenUI and native reasoning reserves are added, retry and truncation caps are fixed, reasoning token usage is extracted, fallback notices are scoped from background jobs, the memory subgraph includes message_count, and empty provider responses are reported. Background memory workers share one job target helper, and the status and empty reply clauses combine without repeating a host.
 🔄 OpenUI Schema Rules Come From The Shared Spec: the backend schema table is generated from the shared prompt spec, and the prompt no longer states Badge word limits, List item limits, or Table row and column limits that the schema does not enforce. A malformed program records a stable fallback reason code.
 🔄 Build Script Version Step: the Windows build script asks for the brand version before a shell or Linux full build (auto increment patch, custom, or keep) and writes the version only after you confirm.
@@ -26,9 +25,6 @@
 🐛 A Repaired OpenUI Program Keeps Its Answer: an optional prop type mismatch or a pruned array item that the parser already repaired now renders the repaired program instead of replacing the whole answer with the raw source fallback. A required prop, nested path, parse, or runtime error still uses the Markdown fallback. The prompt checks the Card variant rule and the component variable rule, and the library check repairs safe parser mismatches.
 🐛 Malformed OpenUI Programs Are Blocked Before Delivery: the OpenUI schema check runs before review and on every terminal, extraction, timeout, recursion and late fallback path, so malformed output cannot reach chat. A late response replacement runs the guard again, and the fallback marker cannot bypass schema rejection.
 🐛 Trace Window Stops Its Update Loop: the TraceWindow canvas and SVG keep 100 percent width, and the resize observer compares each measurement with the current width, so a scrollbar width change no longer causes a repeated update loop or maximum update depth.
-
-🛡️ Security & Stability
-🛡️ Aicono Publish Writes Stay In Production: the Aicono public repo copy runs only in production Aicono builds, so a local development build cannot write to the public repo.
 
 📅 26.12.26 - Version 1.1.29
 
