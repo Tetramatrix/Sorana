@@ -45,3 +45,7 @@ temp/
 *.tmp
 
 .sorana
+
+# Local server and checker state
+*.pid
+/check_faq_jsonld.py
