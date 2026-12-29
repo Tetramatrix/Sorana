@@ -1,5 +1,17 @@
 ﻿📋 Changelog 📋
 
+📅 29.12.26 - Version 1.1.31
+
+🔄 Improvements & Changes
+🔄 OpenUI Validation Contract Shared With The Renderer: the frontend validates identifiers, strings, numbers, references, cycles, action lists and orphaned definitions from a shared contract, and splits raw helper programs. Backend and renderer checks run against the same contract.
+🔄 OpenUI Repair Traces Are Counted Once: each OpenUI repair is recorded once per turn and rule with stage counts. Recovery counts are kept in fallback logs, trace metadata, delivery status and response metadata.
+
+🐛 Bug Fixes
+🐛 Recovered OpenUI Answers Keep Readable Content: malformed OpenUI programs are recovered as readable Markdown, and raw OpenUI statements are stripped from recovered prose and claim footers. Inline code and URL paths stay intact.
+🐛 Raw Helper Programs And Parenthesized Footers Are Detected: raw helper programs and parenthesized footers no longer cause false schema errors. When direct finalization cannot recover content, the fixed OpenUI fallback notice is used.
+🐛 Valid Content Stays Beside A Malformed Block: valid prose and valid OpenUI blocks remain when another block is malformed. The block notice appears only for the failed block. A valid raw OpenUI program is kept when a later fenced block is malformed, including when prose comes first, and only the malformed fence is replaced with the notice.
+🐛 Mixed OpenUI Content Renders In Visible And Claim Views: prose and valid OpenUI blocks show together in visible and claim views, and the block notice shows only for failed blocks. The fallback status and reason code are recorded at each mutation boundary.
+
 📅 27.12.26 - Version 1.1.30
 
 🆕 New Features
