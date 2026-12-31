@@ -658,6 +658,7 @@ Independent reviews of Sorana, with the score each outlet gives where it publish
 
 | Outlet | Date | Score |
 |---|---|---|
+| [NeTTieS.be](https://www.netties.be/Software/sorana-orde-in-je-documenten/43573) | 2026-11-16 | not scored |
 | [MalwareTips Forums](https://malwaretips.com/threads/sorana-the-desktop-ai-knowledge-workspace-free.148839/) | 2026-11-14 | not scored |
 | [MajorGeeks](https://www.majorgeeks.com/files/details/sorana.html) | 2026-11-11 | 5/5 |
 | [CHIP](https://www.chip.de/download/office-produktivitaet-finanzen/sorana_58681706-33e8-4241-b0d2-7c59e561efc9.html) | 2026-11-11 | 4/5 |
