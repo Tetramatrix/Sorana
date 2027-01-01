@@ -1,5 +1,35 @@
 ﻿📋 Changelog 📋
 
+📅 01.01.27 - Version 1.1.32
+
+🆕 New Features
+🆕 MCP Onboarding Checks And Rejected Capabilities: the MCP tab shows a plain checklist for each server: Connection, Handshake, Sign in, Server reachable, Tools found, Tool schemas and Capabilities. Each check shows as passed or needs attention. The tab also lists each capability the server rejected or did not offer in plain words, for example that a long task must finish in a single request, that progress is not shown while a tool runs, or that a running tool cannot be stopped from the app. Older server reports stay readable.
+🆕 Missed Chat Events Replay After A Reconnect: the chat stream now acknowledges each turn event it shows. After a reconnect, only the events that were not acknowledged are replayed, and the app resumes its session. An unknown event id is ignored with one warning.
+
+🔄 Improvements & Changes
+🔄 The Prompt Queue Fits The Chat Layout: while prompts wait for the current turn, the prompt queue window now sits in the layout flow, so chat content and the status line move up instead of being covered. Rows keep the drag grip, the prompt text and the Apply, Edit and Delete buttons. The top grip resizes the window and remembers its height, and rows reorder by pointer drag or with the arrow keys.
+🔄 OpenUI Answers Repair Before The Markdown Fallback: when an OpenUI answer has no valid program, simple Markdown is first converted to one OpenUI program. If that fails, one model repair runs per turn with a token cap and the remaining turn time. A repaired answer must keep the exact words and numbers of the original, pass the schema check and go through review. When repair fails, the answer downgrades to the default Markdown view and the turn is marked as a fallback.
+🔄 A Write Reminder Only For A Real Save Ask: the write reminder is added only when the turn has a workspace, a write tool, no write receipt and either an explicit save request or an approved pending write action. Plain chat requests get no reminder, an approved write action keeps the reminder after an earlier attempt, and pasted content such as code, quotes and email quote headers is ignored when the request is checked. Save words cover English, German, Spanish and French.
+🔄 Code Search Ranks The Definition First: code search skips matches inside strings and comments, ranks the declared symbol above other hits and rebuilds a stale index after a miss.
+🔄 Window Corners And The Region Selector Follow The Theme: the window chrome corner cutout and edge follow the theme radius, the region selector backdrop and selection follow the theme colours, and the chat screenshot border and the icon rail follow the theme.
+
+🐛 Bug Fixes
+🐛 Web Research Stays On The Request: a web lookup turn no longer arms memory search or opens an unrelated library document. Single word library stems and trigger phrases need a direct cue, trigger phrases match whole words only, and memory triggers and document names are matched only in the current request and not inside pasted text. The changelog.md file name stays in the library read vocabulary. A memory search result now has the same shape as other tool results, so a turn that reads memory no longer fails.
+🐛 A Failed Turn Answers Through The Recovery Model: when a turn fails before the answer finishes, the recovery model writes an answer through the delivery gate and the OpenUI guard instead of only the generic failure notice. A raised turn error takes the same recovery path, and the research evidence notice runs on the recovered answer before it is published.
+🐛 Code Claims Cite The File And Line They Name: a file or symbol name in a claim now decides which code record supports it, a claim with no matching code anchor is no longer accepted, and each code search hit keeps its own file and line as the evidence location.
+🐛 An OpenUI Turn Without A Program Uses The Default View: a new delivery check sends an OpenUI turn without a valid program to the default Markdown view and records the missing program. The reviewer and delivery checks share one format rule, and repeated review retries for the same missing format answer stop.
+🐛 MCP Servers Complete The Handshake Without A Session Header: after a successful initialize, the server receives the initialized notification, with the session header only when the server supplied one. A resumed session does not send it again, a reconnect that initializes again does, and an initialize error fails the handshake without sending it.
+🐛 Packaged Builds Carry Monid And OpenAlex MCP Servers: the Monid and OpenAlex server files and tool schema files now ship in the packaged app, so both MCP families are available in an install.
+🐛 The Server Starts Without Tkinter: the server no longer loads the Tkinter library when it starts, so a headless or minimal system starts without the desktop library.
+🐛 The Tray Order Check Confirms The Seen Icons: after an apply or a restore, the tray order is marked as verified only when the moved icons were read back in the requested order, and an empty read back is rejected.
+🐛 A Tool Word Pulls Only Its Own Tool: a family pattern on an MCP server no longer credits sibling tools, so a word that belongs to one tool does not pull a different tool from the same server into the answer.
+
+🛡️ Security & Stability
+🛡️ Logs Stay Free Of User Text: log lines show lengths, counts and exception class names instead of message text, file names, queries and raw error messages, and a few noisy third party loggers stay at WARNING.
+🛡️ The Trace Archive Redacts Prompt Fields: the trace archive now redacts the turn message, the run summary objective and any trace span that echoes the message; memory readback spans keep only a length. Route warnings include the trace id.
+🛡️ Approvals Bind To The Arguments That Run: the final approval check uses the normalized arguments the tool receives, so an approval for the raw call no longer covers repaired arguments. A mixed batch of reads and writes is blocked as a unit.
+🛡️ An Uncertain Tool Side Effect Is Not Sent Twice: after a timeout or a crash, a stale write claim settles as outcome unknown unless the provider supports deduplication or reconciliation proved the write did not run. A confirmed outcome is replayed instead of sent again, so a write is not repeated blindly.
+
 📅 29.12.26 - Version 1.1.31
 
 🔄 Improvements & Changes
